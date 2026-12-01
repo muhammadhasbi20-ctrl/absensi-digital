@@ -65,7 +65,7 @@
     }
   </script>
 
-  <!-- Custom Tactile 3D & Full-Page Blogger Wrapper Styling -->
+  <!-- Custom Tactile 3D Toy-Block & Full-Page Blogger Wrapper Styling -->
   <style>
     /* Full-Page Overlay agar menutupi template bawaan Blogger tanpa edit XML */
     #bloggerAppRoot {
@@ -73,6 +73,9 @@
       inset: 0;
       z-index: 999999;
       background-color: #F7F4EC;
+      background-image:
+        radial-gradient(circle at 18px 18px, rgba(214, 207, 194, 0.35) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
       color: #1E293B;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-y: auto;
@@ -89,34 +92,66 @@
     /* Tactile 3D Card (Fisher-Price Toy-Block Style) */
     .tactile-card {
       background: #FFFFFF;
-      border: 2px solid #E5DFD3;
-      border-radius: 1.25rem;
-      box-shadow: 0 4px 0 #E5DFD3;
+      border: 2.5px solid #E5DFD3;
+      border-radius: 1.35rem;
+      box-shadow: 0 5px 0 #D6CFC2, inset 0 2px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    /* Glossy Blue Toy Header Bar */
+    .toy-header-bar {
+      background: linear-gradient(180deg, #3B82F6 0%, #2563EB 58%, #1D4ED8 100%);
+      border-bottom: 4px solid #1E40AF;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    /* Glossy 3D Toy Icon Tile */
+    .toy-icon-tile {
+      position: relative;
+      border-radius: 1rem;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.14s ease;
+    }
+    .toy-icon-tile::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 6px;
+      right: 6px;
+      height: 36%;
+      border-radius: 0.75rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.42), rgba(255,255,255,0));
+      pointer-events: none;
     }
 
     /* Tactile 3D Button */
     .btn-tactile {
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease, filter 0.15s ease;
+      position: relative;
+    }
+    .btn-tactile:hover:not(:disabled) {
+      filter: brightness(1.03);
     }
     .btn-tactile:active:not(:disabled) {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22) !important;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25) !important;
     }
 
-    /* Sidebar Item Active Pill */
+    /* Sidebar Item Tactile Pill */
     .nav-item {
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
       border: 2px solid transparent;
     }
     .nav-item.active {
-      background-color: #FFFFFF;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
       color: #1D4ED8;
       border-color: #BFDBFE;
-      box-shadow: 0 3px 0 #1E40AF;
+      box-shadow: 0 4px 0 #1E40AF, inset 0 1px 0 #FFFFFF;
       font-weight: 800;
     }
     .nav-item:not(.active):hover {
-      background-color: rgba(255, 255, 255, 0.16);
+      background-color: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.25);
     }
 
     /* Sidebar Collapsed State (Desktop) */
@@ -146,18 +181,18 @@
 
     /* Flash Highlight for QR Scan */
     @keyframes scanFlash {
-      0% { background-color: #DCFCE7; }
-      100% { background-color: #FFFFFF; }
+      0% { background-color: #DCFCE7; transform: scale(1.01); }
+      100% { background-color: #FFFFFF; transform: scale(1); }
     }
     .scan-flash {
-      animation: scanFlash 0.9s ease-out;
+      animation: scanFlash 0.85s ease-out;
     }
 
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: #F1ECE1; }
-    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    ::-webkit-scrollbar-track { background: #EFEAE0; }
+    ::-webkit-scrollbar-thumb { background: #C4BCAE; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9E9587; }
 
     /* SweetAlert2 above Blogger Wrapper */
     .swal2-container {
@@ -166,7 +201,7 @@
 
     /* Print Styling */
     @media print {
-      #bloggerAppRoot { position: static !important; overflow: visible !important; }
+      #bloggerAppRoot { position: static !important; overflow: visible !important; background: #FFF !important; }
       #sidebar, #topHeader, .no-print, #pwaInstallBanner { display: none !important; }
       #mainContent { margin: 0 !important; padding: 0 !important; width: 100% !important; }
       .tactile-card { box-shadow: none !important; border: 1px solid #CBD5E1 !important; }
@@ -177,19 +212,19 @@
 
 <div id="bloggerAppRoot">
   <!-- ==================== GLOBAL LOADING OVERLAY ==================== -->
-  <div id="loadingOverlay" class="fixed inset-0 z-[1000001] hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm">
+  <div id="loadingOverlay" class="fixed inset-0 z-[1000001] hidden items-center justify-center bg-slate-900/45 backdrop-blur-sm">
     <div class="tactile-card px-7 py-6 flex flex-col items-center gap-3 max-w-xs mx-4">
-      <div class="w-12 h-12 rounded-2xl bg-blue-100 border-2 border-blue-300 flex items-center justify-center">
-        <i class="fas fa-spinner fa-spin text-2xl text-blue-600"></i>
+      <div class="toy-icon-tile w-14 h-14 bg-blue-600 text-white flex items-center justify-center">
+        <i class="fas fa-spinner fa-spin text-2xl"></i>
       </div>
-      <p id="loadingText" class="text-sm font-bold text-slate-700 text-center">Memuat data...</p>
+      <p id="loadingText" class="text-sm font-extrabold text-slate-700 text-center">Memuat data...</p>
     </div>
   </div>
 
   <!-- ==================== PWA INSTALL BANNER ==================== -->
   <div id="pwaInstallBanner" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 hidden fade-in">
-    <div class="tactile-card p-4 bg-white border-2 border-blue-300 shadow-[0_5px_0_#93C5FD] flex items-center gap-3">
-      <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-[0_3px_0_#1E40AF]">
+    <div class="tactile-card p-4 bg-white border-2 border-blue-300 shadow-[0_6px_0_#93C5FD] flex items-center gap-3">
+      <div class="toy-icon-tile w-12 h-12 bg-blue-600 text-white flex items-center justify-center shrink-0">
         <i class="fas fa-mobile-screen-button text-xl"></i>
       </div>
       <div class="flex-1 min-w-0">
@@ -197,7 +232,7 @@
         <p class="text-xs text-slate-500">Akses cepat dari layar utama HP/Desktop.</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btnInstallPwa" class="btn-tactile px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-[0_3px_0_#1E40AF]">
+        <button id="btnInstallPwa" class="btn-tactile px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-[0_3px_0_#1E40AF]">
           Instal
         </button>
         <button id="btnDismissPwa" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center" title="Tutup">
@@ -208,38 +243,39 @@
   </div>
 
   <!-- ==================== LOGIN SCREEN ==================== -->
-  <section id="loginSection" class="min-h-screen flex items-center justify-center p-4 bg-[#F7F4EC] relative overflow-hidden">
-    <!-- Decorative Tactile Shapes -->
-    <div class="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-blue-200/40 pointer-events-none"></div>
-    <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-yellow-200/50 pointer-events-none"></div>
-    <div class="absolute top-1/4 right-10 w-16 h-16 rounded-2xl rotate-12 bg-orange-200/50 pointer-events-none hidden md:block"></div>
+  <section id="loginSection" class="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+    <!-- Decorative Tactile Toy Blocks -->
+    <div class="absolute -top-16 -left-16 w-72 h-72 rounded-full bg-blue-300/30 pointer-events-none"></div>
+    <div class="absolute -bottom-20 -right-20 w-80 h-80 rounded-full bg-yellow-300/40 pointer-events-none"></div>
+    <div class="absolute top-12 right-12 w-16 h-16 rounded-2xl rotate-12 bg-orange-400/25 border-2 border-orange-300/50 pointer-events-none hidden md:block"></div>
+    <div class="absolute bottom-14 left-14 w-14 h-14 rounded-2xl -rotate-12 bg-green-400/25 border-2 border-green-300/50 pointer-events-none hidden md:block"></div>
 
     <div class="w-full max-w-md relative z-10 fade-in">
-      <div class="tactile-card p-6 sm:p-8 rounded-3xl shadow-[0_6px_0_#D6CFC2] bg-white/95 backdrop-blur-md">
+      <div class="tactile-card p-6 sm:p-8 rounded-3xl shadow-[0_8px_0_#D6CFC2] bg-white">
         <!-- School Header -->
         <div class="text-center mb-6">
-          <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-[0_4px_0_#1E40AF] border-2 border-blue-400">
+          <div class="toy-icon-tile w-16 h-16 mx-auto mb-3 bg-blue-600 text-white flex items-center justify-center border-2 border-blue-400">
             <i class="fas fa-qrcode text-3xl"></i>
           </div>
-          <span class="inline-block px-3 py-1 rounded-full bg-yellow-100 border border-yellow-300 text-yellow-800 text-[11px] font-extrabold uppercase tracking-wider mb-1">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-yellow-300 border-2 border-yellow-400 text-slate-900 text-[11px] font-extrabold uppercase tracking-wider mb-1.5 shadow-[0_2px_0_#CA8A04]">
             Sistem Absensi Digital
           </span>
           <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight">UPTD SDN 271 MARIO</h1>
-          <p class="text-xs font-medium text-slate-500 mt-0.5">Silakan masuk sesuai peran akun Anda</p>
+          <p class="text-xs font-semibold text-slate-500 mt-0.5">Silakan masuk sesuai peran akun Anda</p>
         </div>
 
-        <!-- Preview Mode Notice (Otomatis Dihapus 100% saat IS_PREVIEW = false) -->
-        <div id="previewBadge" class="hidden mb-5 p-3 rounded-2xl bg-orange-50 border-2 border-orange-200">
+        <!-- Preview Mode Notice (Dihapus 100% saat IS_PREVIEW = false) -->
+        <div id="previewBadge" class="hidden mb-5 p-3.5 rounded-2xl bg-orange-50 border-2 border-orange-300 shadow-[0_3px_0_#FDBA74]">
           <div class="flex items-center justify-between gap-2 mb-2">
             <span class="text-[11px] font-extrabold text-orange-700 uppercase tracking-wider">
-              <i class="fas fa-flask mr-1"></i> Mode Preview Aktif (Data Dummy Lokal)
+              <i class="fas fa-flask mr-1"></i> Mode Preview Aktif (In-Memory)
             </span>
           </div>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="quickDemoLogin('admin')" class="btn-tactile px-2.5 py-1 rounded-lg bg-white border border-orange-300 text-[11px] font-bold text-slate-700 hover:bg-orange-100">Admin</button>
-            <button type="button" onclick="quickDemoLogin('guru')" class="btn-tactile px-2.5 py-1 rounded-lg bg-white border border-orange-300 text-[11px] font-bold text-slate-700 hover:bg-orange-100">Guru (1A, 2A)</button>
-            <button type="button" onclick="quickDemoLogin('wakel')" class="btn-tactile px-2.5 py-1 rounded-lg bg-white border border-orange-300 text-[11px] font-bold text-slate-700 hover:bg-orange-100">Wakel</button>
-            <button type="button" onclick="quickDemoLogin('siswa')" class="btn-tactile px-2.5 py-1 rounded-lg bg-white border border-orange-300 text-[11px] font-bold text-slate-700 hover:bg-orange-100">Siswa</button>
+            <button type="button" onclick="quickDemoLogin('admin')" class="btn-tactile px-2.5 py-1.5 rounded-xl bg-blue-600 text-white text-[11px] font-extrabold shadow-[0_2px_0_#1E40AF]">Admin</button>
+            <button type="button" onclick="quickDemoLogin('guru')" class="btn-tactile px-2.5 py-1.5 rounded-xl bg-orange-500 text-white text-[11px] font-extrabold shadow-[0_2px_0_#C2410C]">Guru (1A, 2A)</button>
+            <button type="button" onclick="quickDemoLogin('wakel')" class="btn-tactile px-2.5 py-1.5 rounded-xl bg-yellow-400 text-slate-900 text-[11px] font-extrabold shadow-[0_2px_0_#CA8A04]">Wakel</button>
+            <button type="button" onclick="quickDemoLogin('siswa')" class="btn-tactile px-2.5 py-1.5 rounded-xl bg-green-600 text-white text-[11px] font-extrabold shadow-[0_2px_0_#15803D]">Siswa</button>
           </div>
         </div>
 
@@ -267,7 +303,7 @@
             <p class="text-[11px] text-slate-400 mt-1.5">Gunakan Nomor Induk Siswa Nasional (NISN) yang terdaftar.</p>
           </div>
 
-          <button type="submit" class="btn-tactile w-full py-3.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-sm shadow-[0_4px_0_#15803D] flex items-center justify-center gap-2">
+          <button type="submit" class="btn-tactile w-full py-3.5 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-sm shadow-[0_4px_0_#15803D] flex items-center justify-center gap-2">
             <span>Masuk Portal Siswa</span>
             <i class="fas fa-arrow-right"></i>
           </button>
@@ -300,51 +336,51 @@
             </div>
           </div>
 
-          <button type="submit" class="btn-tactile w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-[0_4px_0_#1E40AF] flex items-center justify-center gap-2">
+          <button type="submit" class="btn-tactile w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-[0_4px_0_#1E40AF] flex items-center justify-center gap-2">
             <span>Masuk Aplikasi</span>
             <i class="fas fa-arrow-right"></i>
           </button>
         </form>
 
         <p class="text-center text-[11px] text-slate-400 font-semibold mt-6">
-          &copy; 2026 UPTD SDN 271 Mario &bull; Supabase &amp; PWA Ready
+          &copy; 2026 UPTD SDN 271 Mario &bull; Firebase &amp; PWA Ready
         </p>
       </div>
     </div>
   </section>
 
   <!-- ==================== MAIN APP SHELL ==================== -->
-  <div id="appShell" class="hidden min-h-screen flex bg-[#F7F4EC]">
+  <div id="appShell" class="hidden min-h-screen flex">
     <!-- Mobile Sidebar Overlay -->
     <div id="sidebarOverlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
 
     <!-- SIDEBAR (Posisi Kiri & Urutan Menu Dipertahankan 100%) -->
-    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-blue-600 text-white flex flex-col border-r-4 border-blue-800 transition-all duration-200 -translate-x-full lg:translate-x-0 shrink-0">
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-gradient-to-b from-blue-600 via-blue-600 to-blue-700 text-white flex flex-col border-r-4 border-blue-900 transition-all duration-200 -translate-x-full lg:translate-x-0 shrink-0 shadow-xl">
       <!-- Brand -->
       <div id="sidebarBrandWrap" class="h-16 px-4 flex items-center justify-between border-b-2 border-blue-500/60 shrink-0">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-yellow-400 text-blue-900 flex items-center justify-center shrink-0 shadow-[0_3px_0_#CA8A04] font-extrabold">
+          <div class="toy-icon-tile w-10 h-10 bg-yellow-400 text-blue-950 flex items-center justify-center shrink-0 font-extrabold border-2 border-yellow-200">
             <i class="fas fa-qrcode text-lg"></i>
           </div>
           <div class="sidebar-text min-w-0">
-            <h2 class="text-sm font-extrabold tracking-tight leading-tight truncate">E-ABSENSI</h2>
-            <p class="text-[10px] font-bold text-blue-200 truncate">UPTD SDN 271 MARIO</p>
+            <h2 class="text-sm font-extrabold tracking-tight leading-tight truncate drop-shadow-sm">E-ABSENSI</h2>
+            <p class="text-[10px] font-bold text-blue-100 truncate">UPTD SDN 271 MARIO</p>
           </div>
         </div>
-        <button onclick="toggleMobileSidebar(false)" class="lg:hidden w-8 h-8 rounded-lg bg-blue-700 text-white flex items-center justify-center">
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden w-8 h-8 rounded-xl bg-blue-800 text-white flex items-center justify-center">
           <i class="fas fa-times"></i>
         </button>
       </div>
 
       <!-- User Mini Card -->
       <div class="p-3 border-b-2 border-blue-500/50 shrink-0">
-        <div class="flex items-center gap-2.5 bg-blue-700/70 rounded-2xl p-2.5 border border-blue-500/60">
-          <div id="userAvatarInitial" class="w-9 h-9 rounded-xl bg-orange-400 text-white font-extrabold flex items-center justify-center shrink-0 shadow-[0_2px_0_#C2410C]">
+        <div class="flex items-center gap-2.5 bg-blue-800/75 rounded-2xl p-2.5 border-2 border-blue-400/40 shadow-[inset_0_2px_4px_rgba(0,0,0,0.18)]">
+          <div id="userAvatarInitial" class="toy-icon-tile w-9 h-9 bg-orange-500 text-white font-extrabold flex items-center justify-center shrink-0">
             A
           </div>
           <div class="sidebar-text min-w-0">
             <p id="sidebarUserName" class="text-xs font-extrabold truncate">Admin</p>
-            <p id="sidebarUserRole" class="text-[10px] font-bold text-blue-200 uppercase truncate">Administrator</p>
+            <p id="sidebarUserRole" class="text-[10px] font-bold text-yellow-300 uppercase truncate">Administrator</p>
           </div>
         </div>
       </div>
@@ -354,7 +390,7 @@
 
       <!-- Logout Footer -->
       <div class="p-3 border-t-2 border-blue-500/50 shrink-0">
-        <button onclick="logoutUser()" class="btn-tactile w-full flex items-center justify-center gap-2.5 py-2.5 px-3 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xs font-extrabold shadow-[0_3px_0_#B91C1C]">
+        <button onclick="logoutUser()" class="btn-tactile w-full flex items-center justify-center gap-2.5 py-2.5 px-3 rounded-2xl bg-red-500 hover:bg-red-600 text-white text-xs font-extrabold shadow-[0_4px_0_#B91C1C]">
           <i class="fas fa-right-from-bracket"></i>
           <span class="sidebar-text">Keluar</span>
         </button>
@@ -363,34 +399,34 @@
 
     <!-- MAIN CONTENT WRAPPER -->
     <div id="mainContent" class="flex-1 flex flex-col min-w-0">
-      <!-- Top Header -->
-      <header id="topHeader" class="sticky top-0 z-20 h-16 bg-white/95 backdrop-blur-md border-b-2 border-[#E5DFD3] px-4 md:px-6 flex items-center justify-between gap-3">
+      <!-- Top Header (Glossy Toy-Block Blue Bar) -->
+      <header id="topHeader" class="toy-header-bar sticky top-0 z-20 h-16 px-4 md:px-6 flex items-center justify-between gap-3 text-white">
         <div class="flex items-center gap-3 min-w-0">
           <!-- Mobile Menu Button -->
-          <button onclick="toggleMobileSidebar(true)" class="lg:hidden btn-tactile w-10 h-10 rounded-xl bg-[#F7F4EC] border-2 border-[#E5DFD3] text-slate-700 flex items-center justify-center">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden btn-tactile w-10 h-10 rounded-xl bg-white/20 hover:bg-white/30 border-2 border-white/35 text-white flex items-center justify-center shadow-[0_3px_0_#1E3A8A]">
             <i class="fas fa-bars"></i>
           </button>
           <!-- Desktop Collapse Button -->
-          <button onclick="toggleDesktopSidebar()" class="hidden lg:flex btn-tactile w-10 h-10 rounded-xl bg-[#F7F4EC] border-2 border-[#E5DFD3] text-slate-700 items-center justify-center hover:bg-blue-50 hover:text-blue-600" title="Perkecil/Perlebar Sidebar">
+          <button onclick="toggleDesktopSidebar()" class="hidden lg:flex btn-tactile w-10 h-10 rounded-xl bg-white/20 hover:bg-white/30 border-2 border-white/35 text-white items-center justify-center shadow-[0_3px_0_#1E3A8A]" title="Perkecil/Perlebar Sidebar">
             <i class="fas fa-bars-staggered"></i>
           </button>
           <div class="min-w-0">
-            <h1 id="pageTitle" class="text-base sm:text-lg font-extrabold text-slate-800 truncate">Dashboard</h1>
-            <p id="headerDate" class="text-[11px] font-semibold text-slate-500 truncate"></p>
+            <h1 id="pageTitle" class="text-base sm:text-lg font-extrabold text-white truncate drop-shadow-sm">Dashboard</h1>
+            <p id="headerDate" class="text-[11px] font-semibold text-blue-100 truncate"></p>
           </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-          <span id="headerPreviewPill" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-orange-100 text-orange-700 border border-orange-300">
+          <span id="headerPreviewPill" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-yellow-300 text-slate-900 border-2 border-yellow-100 shadow-[0_2px_0_#CA8A04]">
             <i class="fas fa-flask text-[10px]"></i> Preview
           </span>
-          <span id="connectionPill" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-green-100 text-green-700 border border-green-300">
-            <span class="w-2 h-2 rounded-full bg-green-500"></span> Online
+          <span id="connectionPill" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-green-500 text-white border-2 border-green-300 shadow-[0_2px_0_#15803D]">
+            <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span> Online
           </span>
-          <button onclick="refreshCurrentPage()" class="btn-tactile w-10 h-10 rounded-xl bg-[#F7F4EC] border-2 border-[#E5DFD3] text-slate-600 hover:text-blue-600 flex items-center justify-center" title="Segarkan Data">
-            <i class="fas fa-rotate-right"></i>
+          <button onclick="refreshCurrentPage()" class="btn-tactile w-10 h-10 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-900 border-2 border-yellow-200 flex items-center justify-center shadow-[0_3px_0_#CA8A04]" title="Segarkan Data">
+            <i class="fas fa-rotate-right font-bold"></i>
           </button>
-          <button onclick="logoutUser()" class="btn-tactile px-3 h-10 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xs font-extrabold shadow-[0_3px_0_#B91C1C] flex items-center gap-1.5" title="Keluar Aplikasi">
+          <button onclick="logoutUser()" class="btn-tactile px-3.5 h-10 rounded-xl bg-red-500 hover:bg-red-600 text-white border-2 border-red-300 text-xs font-extrabold shadow-[0_3px_0_#B91C1C] flex items-center gap-1.5" title="Keluar Aplikasi">
             <i class="fas fa-right-from-bracket"></i>
             <span class="hidden sm:inline">Keluar</span>
           </button>
@@ -404,10 +440,10 @@
         <div id="view-dashboard" class="page-view hidden space-y-6 fade-in">
           <!-- Admin/Wakel View -->
           <div id="dashAdminWakel" class="hidden space-y-6">
-            <!-- 5 Stat Cards -->
+            <!-- 5 Tactile Stat Cards -->
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
               <div class="tactile-card p-4 flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-blue-100 border-2 border-blue-300 text-blue-600 flex items-center justify-center shrink-0">
+                <div class="toy-icon-tile w-12 h-12 bg-blue-600 text-white flex items-center justify-center shrink-0">
                   <i class="fas fa-users text-xl"></i>
                 </div>
                 <div>
@@ -416,7 +452,7 @@
                 </div>
               </div>
               <div class="tactile-card p-4 flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-green-100 border-2 border-green-300 text-green-600 flex items-center justify-center shrink-0">
+                <div class="toy-icon-tile w-12 h-12 bg-green-600 text-white flex items-center justify-center shrink-0">
                   <i class="fas fa-check-circle text-xl"></i>
                 </div>
                 <div>
@@ -425,7 +461,7 @@
                 </div>
               </div>
               <div class="tactile-card p-4 flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-sky-100 border-2 border-sky-300 text-sky-600 flex items-center justify-center shrink-0">
+                <div class="toy-icon-tile w-12 h-12 bg-sky-500 text-white flex items-center justify-center shrink-0">
                   <i class="fas fa-envelope-open-text text-xl"></i>
                 </div>
                 <div>
@@ -434,7 +470,7 @@
                 </div>
               </div>
               <div class="tactile-card p-4 flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-yellow-100 border-2 border-yellow-300 text-yellow-600 flex items-center justify-center shrink-0">
+                <div class="toy-icon-tile w-12 h-12 bg-yellow-400 text-slate-900 flex items-center justify-center shrink-0">
                   <i class="fas fa-notes-medical text-xl"></i>
                 </div>
                 <div>
@@ -443,7 +479,7 @@
                 </div>
               </div>
               <div class="tactile-card p-4 flex items-center gap-3.5 col-span-2 sm:col-span-1">
-                <div class="w-12 h-12 rounded-2xl bg-red-100 border-2 border-red-300 text-red-600 flex items-center justify-center shrink-0">
+                <div class="toy-icon-tile w-12 h-12 bg-red-500 text-white flex items-center justify-center shrink-0">
                   <i class="fas fa-times-circle text-xl"></i>
                 </div>
                 <div>
@@ -454,9 +490,9 @@
             </div>
 
             <!-- Holiday Alert if Today is Holiday -->
-            <div id="dashHolidayBanner" class="hidden tactile-card p-4 bg-red-50 border-red-300 flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-red-500 text-white flex items-center justify-center shrink-0">
-                <i class="fas fa-calendar-xmark"></i>
+            <div id="dashHolidayBanner" class="hidden tactile-card p-4 bg-red-50 border-red-300 shadow-[0_5px_0_#FCA5A5] flex items-center gap-3.5">
+              <div class="toy-icon-tile w-11 h-11 bg-red-500 text-white flex items-center justify-center shrink-0">
+                <i class="fas fa-calendar-xmark text-lg"></i>
               </div>
               <div>
                 <p class="text-sm font-extrabold text-red-700">Hari Ini Libur Sekolah</p>
@@ -472,7 +508,7 @@
                     <h3 class="text-base font-extrabold text-slate-800">Grafik Kehadiran Per Kelas Hari Ini</h3>
                     <p class="text-xs text-slate-500">Perbandingan Hadir, Izin/Sakit, dan Alpa</p>
                   </div>
-                  <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-extrabold">Live</span>
+                  <span class="px-3.5 py-1 rounded-full bg-green-100 border-2 border-green-300 text-green-700 text-xs font-extrabold">Live</span>
                 </div>
                 <div class="h-72 relative">
                   <canvas id="chartKehadiran"></canvas>
@@ -526,33 +562,45 @@
 
           <!-- Guru Dashboard -->
           <div id="dashGuru" class="hidden space-y-6">
-            <div class="tactile-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-blue-600 to-blue-500 text-white border-blue-700 shadow-[0_4px_0_#1E40AF]">
+            <div class="tactile-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-blue-600 to-blue-500 text-white border-blue-700 shadow-[0_5px_0_#1E40AF]">
               <div>
-                <p class="text-xs font-bold text-blue-100 uppercase tracking-wider">Dashboard Wali Kelas</p>
+                <p class="text-xs font-extrabold text-yellow-300 uppercase tracking-wider">Dashboard Wali Kelas</p>
                 <h2 id="guruWelcomeName" class="text-xl font-extrabold mt-0.5">Selamat Datang, Guru</h2>
               </div>
               <div class="flex items-center gap-2">
                 <label class="text-xs font-extrabold text-blue-100">Pilih Kelas:</label>
-                <select id="guruDashKelasSelect" onchange="loadDashboard()" class="px-3.5 py-2 rounded-xl bg-white text-slate-800 font-extrabold text-sm border-2 border-blue-300 outline-none"></select>
+                <select id="guruDashKelasSelect" onchange="loadDashboard()" class="px-3.5 py-2 rounded-xl bg-white text-slate-800 font-extrabold text-sm border-2 border-blue-300 outline-none shadow-[0_3px_0_#1E3A8A]"></select>
               </div>
             </div>
 
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div class="tactile-card p-4">
-                <p class="text-[11px] font-extrabold text-slate-400 uppercase">Total Siswa</p>
-                <p id="gStatTotal" class="text-2xl font-extrabold text-slate-800 font-mono mt-1">0</p>
+              <div class="tactile-card p-4 flex items-center gap-3">
+                <div class="toy-icon-tile w-11 h-11 bg-blue-600 text-white flex items-center justify-center shrink-0"><i class="fas fa-users"></i></div>
+                <div>
+                  <p class="text-[11px] font-extrabold text-slate-400 uppercase">Total Siswa</p>
+                  <p id="gStatTotal" class="text-2xl font-extrabold text-slate-800 font-mono">0</p>
+                </div>
               </div>
-              <div class="tactile-card p-4">
-                <p class="text-[11px] font-extrabold text-slate-400 uppercase">Hadir Hari Ini</p>
-                <p id="gStatHadir" class="text-2xl font-extrabold text-green-600 font-mono mt-1">0</p>
+              <div class="tactile-card p-4 flex items-center gap-3">
+                <div class="toy-icon-tile w-11 h-11 bg-green-600 text-white flex items-center justify-center shrink-0"><i class="fas fa-check-circle"></i></div>
+                <div>
+                  <p class="text-[11px] font-extrabold text-slate-400 uppercase">Hadir Hari Ini</p>
+                  <p id="gStatHadir" class="text-2xl font-extrabold text-green-600 font-mono">0</p>
+                </div>
               </div>
-              <div class="tactile-card p-4">
-                <p class="text-[11px] font-extrabold text-slate-400 uppercase">Izin / Sakit</p>
-                <p id="gStatIzinSakit" class="text-2xl font-extrabold text-yellow-600 font-mono mt-1">0</p>
+              <div class="tactile-card p-4 flex items-center gap-3">
+                <div class="toy-icon-tile w-11 h-11 bg-yellow-400 text-slate-900 flex items-center justify-center shrink-0"><i class="fas fa-envelope-open-text"></i></div>
+                <div>
+                  <p class="text-[11px] font-extrabold text-slate-400 uppercase">Izin / Sakit</p>
+                  <p id="gStatIzinSakit" class="text-2xl font-extrabold text-yellow-600 font-mono">0</p>
+                </div>
               </div>
-              <div class="tactile-card p-4">
-                <p class="text-[11px] font-extrabold text-slate-400 uppercase">Alpa / Belum</p>
-                <p id="gStatAlpa" class="text-2xl font-extrabold text-red-600 font-mono mt-1">0</p>
+              <div class="tactile-card p-4 flex items-center gap-3">
+                <div class="toy-icon-tile w-11 h-11 bg-red-500 text-white flex items-center justify-center shrink-0"><i class="fas fa-times-circle"></i></div>
+                <div>
+                  <p class="text-[11px] font-extrabold text-slate-400 uppercase">Alpa / Belum</p>
+                  <p id="gStatAlpa" class="text-2xl font-extrabold text-red-600 font-mono">0</p>
+                </div>
               </div>
             </div>
 
@@ -574,14 +622,16 @@
 
           <!-- Siswa Dashboard -->
           <div id="dashSiswa" class="hidden space-y-6">
-            <div class="tactile-card p-6 bg-gradient-to-r from-green-600 to-emerald-500 text-white border-green-700 shadow-[0_4px_0_#15803D]">
-              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold">Portal Siswa</span>
-              <h2 id="siswaWelcomeName" class="text-2xl font-extrabold mt-2">Halo, Siswa!</h2>
+            <div class="tactile-card p-6 bg-gradient-to-r from-green-600 to-emerald-500 text-white border-green-700 shadow-[0_5px_0_#15803D]">
+              <span class="px-3.5 py-1 rounded-full bg-yellow-300 text-slate-900 text-xs font-extrabold shadow-[0_2px_0_#CA8A04]">Portal Siswa</span>
+              <h2 id="siswaWelcomeName" class="text-2xl font-extrabold mt-2.5">Halo, Siswa!</h2>
               <p id="siswaWelcomeMeta" class="text-xs font-semibold text-green-100 mt-0.5"></p>
             </div>
 
             <div id="siswaHolidayBox" class="hidden tactile-card p-4 bg-red-50 border-red-300 flex items-center gap-3">
-              <i class="fas fa-calendar-xmark text-red-500 text-xl"></i>
+              <div class="toy-icon-tile w-10 h-10 bg-red-500 text-white flex items-center justify-center shrink-0">
+                <i class="fas fa-calendar-xmark"></i>
+              </div>
               <div>
                 <p class="text-sm font-extrabold text-red-700">Hari Ini Libur</p>
                 <p id="siswaHolidayDesc" class="text-xs font-semibold text-red-600"></p>
@@ -610,28 +660,28 @@
               <div class="tactile-card p-5 space-y-4">
                 <h3 class="text-base font-extrabold text-slate-800"><i class="fas fa-chart-pie text-orange-500 mr-2"></i>Ringkasan Bulan Ini</h3>
                 <div class="grid grid-cols-4 gap-2 text-center">
-                  <div class="p-3 rounded-2xl bg-green-50 border-2 border-green-200">
+                  <div class="p-3 rounded-2xl bg-green-50 border-2 border-green-300">
                     <p class="text-[10px] font-extrabold text-green-700 uppercase">Hadir</p>
                     <p id="siswaBulanH" class="text-xl font-extrabold font-mono text-green-700 mt-1">0</p>
                   </div>
-                  <div class="p-3 rounded-2xl bg-sky-50 border-2 border-sky-200">
+                  <div class="p-3 rounded-2xl bg-sky-50 border-2 border-sky-300">
                     <p class="text-[10px] font-extrabold text-sky-700 uppercase">Izin</p>
                     <p id="siswaBulanI" class="text-xl font-extrabold font-mono text-sky-700 mt-1">0</p>
                   </div>
-                  <div class="p-3 rounded-2xl bg-yellow-50 border-2 border-yellow-200">
+                  <div class="p-3 rounded-2xl bg-yellow-50 border-2 border-yellow-300">
                     <p class="text-[10px] font-extrabold text-yellow-700 uppercase">Sakit</p>
                     <p id="siswaBulanS" class="text-xl font-extrabold font-mono text-yellow-700 mt-1">0</p>
                   </div>
-                  <div class="p-3 rounded-2xl bg-red-50 border-2 border-red-200">
+                  <div class="p-3 rounded-2xl bg-red-50 border-2 border-red-300">
                     <p class="text-[10px] font-extrabold text-red-700 uppercase">Alpa</p>
                     <p id="siswaBulanA" class="text-xl font-extrabold font-mono text-red-700 mt-1">0</p>
                   </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <button onclick="navigateTo('kartu-saya')" class="btn-tactile w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-[0_4px_0_#1E40AF]">
+                  <button onclick="navigateTo('kartu-saya')" class="btn-tactile w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-[0_4px_0_#1E40AF]">
                     <i class="fas fa-id-card mr-2"></i>Kartu &amp; QR Saya
                   </button>
-                  <button onclick="logoutUser()" class="btn-tactile w-full py-3 rounded-xl bg-red-500 hover:bg-red-600 text-white font-extrabold text-sm shadow-[0_4px_0_#B91C1C]">
+                  <button onclick="logoutUser()" class="btn-tactile w-full py-3 rounded-2xl bg-red-500 hover:bg-red-600 text-white font-extrabold text-sm shadow-[0_4px_0_#B91C1C]">
                     <i class="fas fa-right-from-bracket mr-2"></i>Keluar
                   </button>
                 </div>
@@ -661,7 +711,7 @@
                 <i class="fas fa-file-import mr-1.5"></i>Import Excel
               </button>
               <input id="importSiswaFile" type="file" accept=".xlsx,.xls" class="hidden" onchange="handleImportSiswa(event)">
-              <button onclick="downloadTemplate('siswa')" class="btn-tactile px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-[#E5DFD3] text-xs font-extrabold">
+              <button onclick="downloadTemplate('siswa')" class="btn-tactile px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-[#E5DFD3] text-xs font-extrabold shadow-[0_3px_0_#D6CFC2]">
                 <i class="fas fa-download mr-1.5"></i>Template
               </button>
               <button onclick="downloadKartuSiswaBulk()" class="btn-tactile px-3.5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-extrabold shadow-[0_3px_0_#C2410C]">
@@ -706,7 +756,7 @@
                 <i class="fas fa-file-import mr-1.5"></i>Import Excel
               </button>
               <input id="importGuruFile" type="file" accept=".xlsx,.xls" class="hidden" onchange="handleImportGuru(event)">
-              <button onclick="downloadTemplate('guru')" class="btn-tactile px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-[#E5DFD3] text-xs font-extrabold">
+              <button onclick="downloadTemplate('guru')" class="btn-tactile px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-[#E5DFD3] text-xs font-extrabold shadow-[0_3px_0_#D6CFC2]">
                 <i class="fas fa-download mr-1.5"></i>Template
               </button>
             </div>
@@ -762,7 +812,7 @@
               <button onclick="loadLaporan()" class="btn-tactile flex-1 py-2.5 px-3 rounded-xl bg-blue-600 text-white text-xs font-extrabold shadow-[0_3px_0_#1E40AF]">
                 <i class="fas fa-filter mr-1"></i>Tampilkan
               </button>
-              <button onclick="exportLaporanExcel()" class="btn-tactile py-2.5 px-3 rounded-xl bg-green-600 text-white text-xs font-extrabold shadow-[0_3px_0_#15803D]" title="Ekspor Excel">
+              <button onclick="exportLaporanExcel()" class="btn-tactile py-2.5 px-3.5 rounded-xl bg-green-600 text-white text-xs font-extrabold shadow-[0_3px_0_#15803D]" title="Ekspor Excel">
                 <i class="fas fa-file-excel"></i>
               </button>
             </div>
@@ -830,11 +880,11 @@
 
         <!-- ==================== VIEW: KENAIKAN KELAS & ARSIP ==================== -->
         <div id="view-kenaikan-kelas" class="page-view hidden space-y-5 fade-in">
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
             <button id="btnTabNaik" onclick="switchKenaikanTab('naik')" class="btn-tactile px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold shadow-[0_3px_0_#1E40AF]">
               <i class="fas fa-arrow-up-right-dots mr-1.5"></i>Proses Kenaikan / Kelulusan
             </button>
-            <button id="btnTabAlumni" onclick="switchKenaikanTab('alumni')" class="btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-600 text-xs font-extrabold">
+            <button id="btnTabAlumni" onclick="switchKenaikanTab('alumni')" class="btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-600 text-xs font-extrabold shadow-[0_3px_0_#D6CFC2]">
               <i class="fas fa-graduation-cap mr-1.5"></i>Arsip Alumni
             </button>
           </div>
@@ -860,7 +910,7 @@
             </div>
 
             <div class="tactile-card overflow-hidden">
-              <div class="p-3 bg-[#FAF8F5] border-b-2 border-[#E5DFD3] flex items-center justify-between">
+              <div class="p-3.5 bg-[#FAF8F5] border-b-2 border-[#E5DFD3] flex items-center justify-between">
                 <label class="flex items-center gap-2 text-xs font-extrabold text-slate-700 cursor-pointer">
                   <input id="checkAllNaik" type="checkbox" onchange="toggleAllNaik(this.checked)" class="w-4 h-4 rounded accent-blue-600">
                   Pilih Semua Siswa
@@ -984,7 +1034,7 @@
             <button id="btnModeQR" onclick="setAbsenMode('qr')" class="btn-tactile px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold shadow-[0_3px_0_#1E40AF]">
               <i class="fas fa-qrcode mr-1.5"></i>Scan QR Code
             </button>
-            <button id="btnModeManual" onclick="setAbsenMode('manual')" class="btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-700 text-xs font-extrabold">
+            <button id="btnModeManual" onclick="setAbsenMode('manual')" class="btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-700 text-xs font-extrabold shadow-[0_3px_0_#D6CFC2]">
               <i class="fas fa-list-check mr-1.5"></i>Input Manual Per Kelas
             </button>
           </div>
@@ -994,8 +1044,8 @@
             <div class="tactile-card p-5 space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="text-base font-extrabold text-slate-800">Pemindai QR Absensi</h3>
-                <div class="flex rounded-xl bg-[#F2EDE2] p-1 border border-[#E5DFD3]">
-                  <button id="qrTypeDatang" onclick="setQrType('datang')" class="px-3 py-1.5 rounded-lg bg-green-600 text-white text-xs font-extrabold">Datang</button>
+                <div class="flex rounded-xl bg-[#F2EDE2] p-1 border-2 border-[#E5DFD3]">
+                  <button id="qrTypeDatang" onclick="setQrType('datang')" class="px-3 py-1.5 rounded-lg bg-green-600 text-white text-xs font-extrabold shadow-[0_2px_0_#15803D]">Datang</button>
                   <button id="qrTypePulang" onclick="setQrType('pulang')" class="px-3 py-1.5 rounded-lg text-slate-600 text-xs font-extrabold">Pulang</button>
                 </div>
               </div>
@@ -1085,7 +1135,7 @@
             <button id="btnSholatInputTab" onclick="showSholatInput()" class="btn-tactile px-4 py-2.5 rounded-xl bg-green-600 text-white text-xs font-extrabold shadow-[0_3px_0_#15803D]">
               <i class="fas fa-mosque mr-1.5"></i>Input Absensi Sholat
             </button>
-            <button id="btnSholatRekapTab" onclick="loadRekapSholatView()" class="btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-700 text-xs font-extrabold">
+            <button id="btnSholatRekapTab" onclick="loadRekapSholatView()" class="btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-700 text-xs font-extrabold shadow-[0_3px_0_#D6CFC2]">
               <i class="fas fa-chart-bar mr-1.5"></i>Rekap Bulanan Sholat
             </button>
           </div>
@@ -1203,7 +1253,7 @@
         <div id="view-kartu-saya" class="page-view hidden fade-in">
           <div class="max-w-md mx-auto">
             <div id="studentDigitalCard" class="tactile-card overflow-hidden rounded-3xl border-4 border-blue-600 shadow-[0_8px_0_#1E40AF]">
-              <div class="bg-blue-600 text-white p-5 text-center relative">
+              <div class="toy-header-bar text-white p-5 text-center relative">
                 <p class="text-[10px] font-extrabold uppercase tracking-widest text-yellow-300">Kartu Pelajar Digital</p>
                 <h3 class="text-lg font-extrabold mt-0.5">UPTD SDN 271 MARIO</h3>
               </div>
@@ -1214,9 +1264,9 @@
                 <div>
                   <h4 id="cardSiswaNama" class="text-xl font-extrabold text-slate-800">-</h4>
                   <p id="cardSiswaNisn" class="text-sm font-mono font-bold text-blue-600 mt-0.5">NISN: -</p>
-                  <span id="cardSiswaKelas" class="inline-block mt-2 px-4 py-1 rounded-full bg-yellow-100 border border-yellow-300 text-yellow-800 text-xs font-extrabold">Kelas -</span>
+                  <span id="cardSiswaKelas" class="inline-block mt-2 px-4 py-1 rounded-full bg-yellow-300 border-2 border-yellow-400 text-slate-900 text-xs font-extrabold">Kelas -</span>
                 </div>
-                <button onclick="downloadMyCardPng()" class="btn-tactile w-full py-3 rounded-xl bg-green-600 text-white text-xs font-extrabold shadow-[0_4px_0_#15803D]">
+                <button onclick="downloadMyCardPng()" class="btn-tactile w-full py-3 rounded-2xl bg-green-600 text-white text-xs font-extrabold shadow-[0_4px_0_#15803D]">
                   <i class="fas fa-download mr-1.5"></i>Unduh QR Code Saya
                 </button>
               </div>
@@ -1346,25 +1396,42 @@
   </div>
 </div>
 
-<!-- ==================== APPLICATION MODULE SCRIPT (SUPABASE + PWA) ==================== -->
+<!-- ==================== APPLICATION MODULE SCRIPT (FIREBASE + PWA) ==================== -->
 <script type="module">
-  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
-
   // =========================================================================
-  // KONFIGURASI APLIKASI (SAKLAR DEPLOYMENT)
+  // KONFIGURASI APLIKASI (SAKLAR DEPLOYMENT FIREBASE)
   // Ubah IS_PREVIEW menjadi false SAAT DEPLOY agar mode preview & data dummy
-  // hilang 100% dan aplikasi langsung terhubung ke Supabase secara real-time.
+  // hilang 100% dan aplikasi langsung terhubung ke Firebase secara real-time.
   const IS_PREVIEW = false;
-  const SUPABASE_URL = "https://tcxlicpimopecijxrwab.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_-fQpUvKid00C59BORjeIkg_dRpweUAH";
+  const firebaseConfig = {
+    apiKey: "AIzaSyBhkeNE6yBV-Lu3AXKfKnutII6aK_MUrmY",
+  authDomain: "e-absensi-kelas.firebaseapp.com",
+  projectId: "e-absensi-kelas",
+  storageBucket: "e-absensi-kelas.firebasestorage.app",
+  messagingSenderId: "1069246645368",
+  appId: "1:1069246645368:web:8e24b576c217912879198d"
+  };
   // =========================================================================
 
-  // Inisialisasi Supabase Client hanya saat Mode Produksi (IS_PREVIEW === false)
-  const supabase = (!IS_PREVIEW && SUPABASE_URL && SUPABASE_ANON_KEY)
-    ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-    : null;
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+  import {
+    getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc,
+    query, where, writeBatch
+  } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-  // Global App State
+  // Inisialisasi Firebase hanya saat Mode Produksi (IS_PREVIEW === false)
+  let firebaseApp = null;
+  let auth = null;
+  let fsDb = null;
+
+  if (!IS_PREVIEW && firebaseConfig.apiKey && firebaseConfig.projectId) {
+    firebaseApp = initializeApp(firebaseConfig);
+    auth = getAuth(firebaseApp);
+    fsDb = getFirestore(firebaseApp);
+  }
+
+  // Global In-Memory App State (Tanpa localStorage/sessionStorage)
   let currentUser = null;
   let currentPage = 'dashboard';
   let allKelas = [];
@@ -1461,6 +1528,10 @@
     return currentUser.kelas.split(',').map(k => k.trim()).filter(Boolean);
   }
 
+  function sanitizeDocId(str) {
+    return String(str).trim().replace(/[\/\\#?[\]]/g, '_');
+  }
+
   // ==================== PWA SERVICE WORKER & INSTALL ====================
   function initPWA() {
     try {
@@ -1500,212 +1571,200 @@
     }
   }
 
-  // ==================== MINIMALIST PREVIEW STORE (HANYA AKTIF JIKA IS_PREVIEW = true) ====================
-  const PreviewDB = (() => {
-    if (!IS_PREVIEW) return null; // 100% nonaktif pada Mode Produksi
-    const STORAGE_KEY = 'e_absensi_sdn271_supabase_preview_v1';
+  // ==================== IN-MEMORY PREVIEW STORE (HANYA AKTIF JIKA IS_PREVIEW = true) ====================
+  // Dilarang menggunakan localStorage/sessionStorage agar bersih saat Mode Produksi.
+  const PreviewMem = (() => {
+    if (!IS_PREVIEW) return null;
     const today = getTodayStr();
-
-    function getDefault() {
-      // Data dummy minimalis (maksimal 2 baris per tabel sesuai standar Preview Mode)
-      return {
-        users_staff: [
-          { username: 'guru', password: 'edudigital', role: 'guru', kelas: '1A, 2A' },
-          { username: 'wakel', password: 'edudigital', role: 'wakel', kelas: '' }
-        ],
-        kelas: ['1A', '2A'],
-        siswa: [
-          { nama: 'Ahmad Fauzan', nisn: '1234567890', jk: 'L', tgl_lahir: '2019-05-12', agama: 'Islam', ayah: 'Budi Santoso', ibu: 'Siti Aminah', no_hp: '081234567890', kelas: '1A', alamat: 'Jl. Poros Mario No. 12' },
-          { nama: 'Naila Azzahra', nisn: '1234567891', jk: 'P', tgl_lahir: '2018-11-02', agama: 'Islam', ayah: 'Darmawan', ibu: 'Sri Wahyuni', no_hp: '081234567891', kelas: '2A', alamat: 'Dusun Mario Selatan' }
-        ],
-        absensi: [
-          { tanggal: today, nisn: '1234567890', nama: 'Ahmad Fauzan', kelas: '1A', jam_datang: '07:10', jam_pulang: '', keterangan: '', status: 'Hadir', petugas: 'admin' },
-          { tanggal: today, nisn: '1234567891', nama: 'Naila Azzahra', kelas: '2A', jam_datang: '', jam_pulang: '', keterangan: 'Izin keluarga', status: 'Izin', petugas: 'guru' }
-        ],
-        absensi_sholat: [
-          { tanggal: today, nisn: '1234567890', nama: 'Ahmad Fauzan', kelas: '1A', waktu: 'Dhuha', status: 'Sholat', keterangan: '', petugas: 'guru' }
-        ],
-        hari_libur: [
-          { tanggal: '2026-08-17', keterangan: 'Hari Kemerdekaan RI' }
-        ],
-        jadwal_harian: {
-          Senin: { aktif: true, masuk: '07:00', terlambat: '07:30', pulang: '12:30' },
-          Selasa: { aktif: true, masuk: '07:00', terlambat: '07:30', pulang: '12:30' },
-          Rabu: { aktif: true, masuk: '07:00', terlambat: '07:30', pulang: '12:30' },
-          Kamis: { aktif: true, masuk: '07:00', terlambat: '07:30', pulang: '12:30' },
-          Jumat: { aktif: true, masuk: '07:00', terlambat: '07:30', pulang: '11:00' },
-          Sabtu: { aktif: true, masuk: '07:00', terlambat: '07:30', pulang: '12:00' },
-          Minggu: { aktif: false, masuk: '07:00', terlambat: '07:30', pulang: '12:00' }
-        },
-        alumni: [
-          { tahun_lulus: '2025', nama: 'M. Iqbal Maulana', nisn: '1122334455', kelas_terakhir: '6A', jk: 'L', tgl_lahir: '2013-02-11', no_hp: '081299887766', alamat: 'Mario Selatan' }
-        ]
-      };
-    }
-
-    function load() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : getDefault();
-      } catch {
-        return getDefault();
-      }
-    }
-
-    function save(data) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    }
-
-    return { load, save };
+    const state = {
+      users_staff: [
+        { username: 'guru', password: 'edudigital', role: 'guru', kelas: '1A, 2A' },
+        { username: 'wakel', password: 'edudigital', role: 'wakel', kelas: '' }
+      ],
+      kelas: ['1A', '2A'],
+      siswa: [
+        { nama: 'Ahmad Fauzan', nisn: '1234567890', jk: 'L', tgl_lahir: '2019-05-12', agama: 'Islam', ayah: 'Budi Santoso', ibu: 'Siti Aminah', no_hp: '081234567890', kelas: '1A', alamat: 'Jl. Poros Mario No. 12' },
+        { nama: 'Naila Azzahra', nisn: '1234567891', jk: 'P', tgl_lahir: '2018-11-02', agama: 'Islam', ayah: 'Darmawan', ibu: 'Sri Wahyuni', no_hp: '081234567891', kelas: '2A', alamat: 'Dusun Mario Selatan' }
+      ],
+      absensi: [
+        { tanggal: today, nisn: '1234567890', nama: 'Ahmad Fauzan', kelas: '1A', jam_datang: '07:10', jam_pulang: '', keterangan: '', status: 'Hadir', petugas: 'admin' },
+        { tanggal: today, nisn: '1234567891', nama: 'Naila Azzahra', kelas: '2A', jam_datang: '', jam_pulang: '', keterangan: 'Izin keluarga', status: 'Izin', petugas: 'guru' }
+      ],
+      absensi_sholat: [
+        { tanggal: today, nisn: '1234567890', nama: 'Ahmad Fauzan', kelas: '1A', waktu: 'Dhuha', status: 'Sholat', keterangan: '', petugas: 'guru' }
+      ],
+      hari_libur: [
+        { tanggal: '2026-08-17', keterangan: 'Hari Kemerdekaan RI' }
+      ],
+      jadwal_harian: {
+        Senin: { aktif: true, masuk: '07:00', terlambat: '07:30', pulang: '12:30' },
+        Selasa: { aktif: true, masuk: '07:00', terlambat: '07:30', pulang: '12:30' },
+        Rabu: { aktif: true, masuk: '07:00', terlambat: '07:30', pulang: '12:30' },
+        Kamis: { aktif: true, masuk: '07:00', terlambat: '07:30', pulang: '12:30' },
+        Jumat: { aktif: true, masuk: '07:00', terlambat: '07:30', pulang: '11:00' },
+        Sabtu: { aktif: true, masuk: '07:00', terlambat: '07:30', pulang: '12:00' },
+        Minggu: { aktif: false, masuk: '07:00', terlambat: '07:30', pulang: '12:00' }
+      },
+      alumni: [
+        { tahun_lulus: '2025', nama: 'M. Iqbal Maulana', nisn: '1122334455', kelas_terakhir: '6A', jk: 'L', tgl_lahir: '2013-02-11', no_hp: '081299887766', alamat: 'Mario Selatan' }
+      ]
+    };
+    return state;
   })();
 
-  // ==================== DATA LAYER ABSTRACTION (SUPABASE REALTIME vs PREVIEW) ====================
+  // ==================== DATA LAYER ABSTRACTION (FIREBASE FIRESTORE & AUTH vs PREVIEW) ====================
   const DB = {
     async loginUser(payload) {
       if (IS_PREVIEW) {
-        const db = PreviewDB.load();
         if (payload.type === 'siswa') {
-          const s = db.siswa.find(x => String(x.nisn) === String(payload.nisn).trim());
+          const s = PreviewMem.siswa.find(x => String(x.nisn) === String(payload.nisn).trim());
           if (!s) return { success: false, message: 'NISN tidak ditemukan.' };
-          return { success: true, user: { role: 'siswa', nama: s.nama, nisn: s.nisn, kelas: s.kelas, authType: 'table' } };
+          return { success: true, user: { role: 'siswa', nama: s.nama, nisn: s.nisn, kelas: s.kelas, authType: 'firestore' } };
         }
         if (payload.username.toLowerCase() === 'admin' || payload.username.includes('@')) {
           if (payload.password === 'edudigital' || payload.password === 'admin123') {
-            return { success: true, user: { role: 'admin', nama: payload.username, username: payload.username, kelas: '', authType: 'supabase_auth' } };
+            return { success: true, user: { role: 'admin', nama: payload.username, username: payload.username, kelas: '', authType: 'firebase_auth' } };
           }
           return { success: false, message: 'Password Admin salah.' };
         }
-        const u = db.users_staff.find(x => x.username.toLowerCase() === payload.username.toLowerCase() && x.password === payload.password);
+        const u = PreviewMem.users_staff.find(x => x.username.toLowerCase() === payload.username.toLowerCase() && x.password === payload.password);
         if (!u) return { success: false, message: 'Username atau password salah.' };
-        return { success: true, user: { role: u.role, nama: u.username, username: u.username, kelas: u.kelas, authType: 'table' } };
+        return { success: true, user: { role: u.role, nama: u.username, username: u.username, kelas: u.kelas, authType: 'firestore' } };
       }
 
-      // MODE PRODUKSI: 100% TERHUBUNG KE SUPABASE (HYBRID AUTH)
-      if (!supabase) throw new Error('Konfigurasi SUPABASE_URL dan SUPABASE_ANON_KEY belum diisi.');
+      // MODE PRODUKSI: 100% TERHUBUNG KE FIREBASE (HYBRID AUTH)
+      if (!auth || !fsDb) throw new Error('Konfigurasi Firebase belum diisi pada firebaseConfig.');
 
       if (payload.type === 'siswa') {
-        const { data, error } = await supabase
-          .from('siswa')
-          .select('nisn, nama, kelas')
-          .eq('nisn', String(payload.nisn).trim())
-          .maybeSingle();
-        if (error) throw error;
-        if (!data) return { success: false, message: 'NISN tidak terdaftar di database.' };
-        return { success: true, user: { role: 'siswa', nama: data.nama, nisn: data.nisn, kelas: data.kelas, authType: 'table' } };
+        const nisnClean = String(payload.nisn).trim();
+        const snap = await getDoc(doc(fsDb, 'siswa', sanitizeDocId(nisnClean)));
+        if (!snap.exists()) {
+          // Fallback query jika doc ID berbeda dengan field nisn
+          const qSnap = await getDocs(query(collection(fsDb, 'siswa'), where('nisn', '==', nisnClean)));
+          if (qSnap.empty) return { success: false, message: 'NISN tidak terdaftar di database.' };
+          const d = qSnap.docs[0].data();
+          return { success: true, user: { role: 'siswa', nama: d.nama, nisn: d.nisn, kelas: d.kelas, authType: 'firestore' } };
+        }
+        const data = snap.data();
+        return { success: true, user: { role: 'siswa', nama: data.nama, nisn: data.nisn, kelas: data.kelas, authType: 'firestore' } };
       }
 
       // Staff / Admin Hybrid:
-      // Jika mengandung '@' -> Login Admin via Supabase Auth
+      // Jika mengandung '@' -> Login Admin via Firebase Authentication
       if (payload.username.includes('@')) {
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email: payload.username.trim(),
-          password: payload.password
-        });
-        if (error) return { success: false, message: 'Login Admin gagal: ' + error.message };
-        return {
-          success: true,
-          user: {
-            role: 'admin',
-            nama: data.user.email.split('@')[0],
-            username: data.user.email,
-            kelas: '',
-            authType: 'supabase_auth'
-          }
-        };
+        try {
+          const cred = await signInWithEmailAndPassword(auth, payload.username.trim(), payload.password);
+          return {
+            success: true,
+            user: {
+              role: 'admin',
+              nama: cred.user.email.split('@')[0],
+              username: cred.user.email,
+              kelas: '',
+              authType: 'firebase_auth'
+            }
+          };
+        } catch (err) {
+          return { success: false, message: 'Login Admin gagal: ' + (err.message || err.code) };
+        }
       }
 
-      // Selain email -> Login Guru / Wakel via tabel users_staff
-      const { data: staff, error: staffErr } = await supabase
-        .from('users_staff')
-        .select('username, role, kelas')
-        .ilike('username', payload.username.trim())
-        .eq('password', payload.password)
-        .maybeSingle();
-      if (staffErr) throw staffErr;
-      if (!staff) return { success: false, message: 'Username atau password tidak cocok.' };
+      // Selain email -> Login Guru / Wakel via koleksi Firestore `users_staff`
+      const unameInput = payload.username.trim().toLowerCase();
+      const staffSnap = await getDocs(collection(fsDb, 'users_staff'));
+      let matchedStaff = null;
+      staffSnap.forEach(docSnap => {
+        const d = docSnap.data();
+        if (String(d.username || '').trim().toLowerCase() === unameInput && d.password === payload.password) {
+          matchedStaff = d;
+        }
+      });
+
+      if (!matchedStaff) return { success: false, message: 'Username atau password tidak cocok.' };
       return {
         success: true,
         user: {
-          role: staff.role,
-          nama: staff.username,
-          username: staff.username,
-          kelas: staff.kelas || '',
-          authType: 'table'
+          role: matchedStaff.role,
+          nama: matchedStaff.username,
+          username: matchedStaff.username,
+          kelas: matchedStaff.kelas || '',
+          authType: 'firestore'
         }
       };
     },
 
     async getKelasList() {
-      if (IS_PREVIEW) return PreviewDB.load().kelas;
-      const { data, error } = await supabase.from('kelas').select('nama_kelas').order('nama_kelas', { ascending: true });
-      if (error) throw error;
-      return (data || []).map(r => r.nama_kelas);
+      if (IS_PREVIEW) return [...PreviewMem.kelas].sort((a, b) => a.localeCompare(b));
+      const snap = await getDocs(collection(fsDb, 'kelas'));
+      const list = [];
+      snap.forEach(d => {
+        const val = d.data().nama_kelas || d.id;
+        if (val) list.push(String(val));
+      });
+      return list.sort((a, b) => a.localeCompare(b));
     },
 
     async addKelas(nama) {
       const k = String(nama).trim().toUpperCase();
       if (!k) return;
       if (IS_PREVIEW) {
-        const db = PreviewDB.load();
-        if (!db.kelas.includes(k)) db.kelas.push(k);
-        PreviewDB.save(db);
+        if (!PreviewMem.kelas.includes(k)) PreviewMem.kelas.push(k);
         return;
       }
-      const { error } = await supabase.from('kelas').upsert({ nama_kelas: k }, { onConflict: 'nama_kelas' });
-      if (error) throw error;
+      await setDoc(doc(fsDb, 'kelas', sanitizeDocId(k)), { nama_kelas: k });
     },
 
     async deleteKelas(nama) {
       if (IS_PREVIEW) {
-        const db = PreviewDB.load();
-        db.kelas = db.kelas.filter(x => x !== nama);
-        PreviewDB.save(db);
+        PreviewMem.kelas = PreviewMem.kelas.filter(x => x !== nama);
         return;
       }
-      const { error } = await supabase.from('kelas').delete().eq('nama_kelas', nama);
-      if (error) throw error;
+      await deleteDoc(doc(fsDb, 'kelas', sanitizeDocId(nama)));
     },
 
     async getSiswaList() {
-      if (IS_PREVIEW) return PreviewDB.load().siswa;
-      const { data, error } = await supabase.from('siswa').select('*').order('kelas', { ascending: true }).order('nama', { ascending: true });
-      if (error) throw error;
-      return data || [];
+      if (IS_PREVIEW) return [...PreviewMem.siswa];
+      const snap = await getDocs(collection(fsDb, 'siswa'));
+      const list = [];
+      snap.forEach(d => list.push(d.data()));
+      return list.sort((a, b) =>
+        String(a.kelas || '').localeCompare(String(b.kelas || '')) ||
+        String(a.nama || '').localeCompare(String(b.nama || ''))
+      );
     },
 
     async saveSiswa(s) {
       const row = {
-        nisn: s.nisn, nama: s.nama, jk: s.jk,
-        tgl_lahir: s.tgl_lahir || null, agama: s.agama,
-        ayah: s.ayah, ibu: s.ibu, no_hp: s.no_hp,
-        kelas: s.kelas, alamat: s.alamat
+        nisn: String(s.nisn).trim(),
+        nama: String(s.nama).trim(),
+        jk: s.jk || 'L',
+        tgl_lahir: s.tgl_lahir || '',
+        agama: s.agama || 'Islam',
+        ayah: s.ayah || '',
+        ibu: s.ibu || '',
+        no_hp: String(s.no_hp || ''),
+        kelas: String(s.kelas).trim().toUpperCase(),
+        alamat: s.alamat || ''
       };
       if (IS_PREVIEW) {
-        const db = PreviewDB.load();
-        const oldNisn = s.oldNisn || s.nisn;
-        const idx = db.siswa.findIndex(x => String(x.nisn) === String(oldNisn));
-        if (idx >= 0) db.siswa[idx] = row;
-        else db.siswa.push(row);
-        PreviewDB.save(db);
+        const oldNisn = s.oldNisn || row.nisn;
+        const idx = PreviewMem.siswa.findIndex(x => String(x.nisn) === String(oldNisn));
+        if (idx >= 0) PreviewMem.siswa[idx] = row;
+        else PreviewMem.siswa.push(row);
         return;
       }
-      if (s.oldNisn && s.oldNisn !== s.nisn) {
-        const { error: delErr } = await supabase.from('siswa').delete().eq('nisn', s.oldNisn);
-        if (delErr) throw delErr;
+      if (s.oldNisn && s.oldNisn !== row.nisn) {
+        await deleteDoc(doc(fsDb, 'siswa', sanitizeDocId(s.oldNisn)));
       }
-      const { error } = await supabase.from('siswa').upsert(row, { onConflict: 'nisn' });
-      if (error) throw error;
+      await setDoc(doc(fsDb, 'siswa', sanitizeDocId(row.nisn)), row, { merge: true });
     },
 
     async deleteSiswa(nisn) {
       if (IS_PREVIEW) {
-        const db = PreviewDB.load();
-        db.siswa = db.siswa.filter(x => String(x.nisn) !== String(nisn));
-        PreviewDB.save(db);
+        PreviewMem.siswa = PreviewMem.siswa.filter(x => String(x.nisn) !== String(nisn));
         return;
       }
-      const { error } = await supabase.from('siswa').delete().eq('nisn', String(nisn));
-      if (error) throw error;
+      await deleteDoc(doc(fsDb, 'siswa', sanitizeDocId(nisn)));
     },
 
     async importSiswaBulk(rows) {
@@ -1713,7 +1772,7 @@
         nisn: String(r.nisn).trim(),
         nama: String(r.nama).trim(),
         jk: r.jk || 'L',
-        tgl_lahir: r.tgl_lahir || null,
+        tgl_lahir: r.tgl_lahir || '',
         agama: r.agama || 'Islam',
         ayah: r.ayah || '',
         ibu: r.ibu || '',
@@ -1724,60 +1783,60 @@
       if (!cleanRows.length) return 0;
 
       if (IS_PREVIEW) {
-        const db = PreviewDB.load();
         cleanRows.forEach(r => {
-          const idx = db.siswa.findIndex(x => String(x.nisn) === r.nisn);
-          if (idx >= 0) db.siswa[idx] = r;
-          else db.siswa.push(r);
+          const idx = PreviewMem.siswa.findIndex(x => String(x.nisn) === r.nisn);
+          if (idx >= 0) PreviewMem.siswa[idx] = r;
+          else PreviewMem.siswa.push(r);
         });
-        PreviewDB.save(db);
         return cleanRows.length;
       }
-      const { error } = await supabase.from('siswa').upsert(cleanRows, { onConflict: 'nisn' });
-      if (error) throw error;
+
+      // Firestore batch maksimal 500 operasi per batch
+      for (let i = 0; i < cleanRows.length; i += 450) {
+        const chunk = cleanRows.slice(i, i + 450);
+        const batch = writeBatch(fsDb);
+        chunk.forEach(r => {
+          batch.set(doc(fsDb, 'siswa', sanitizeDocId(r.nisn)), r, { merge: true });
+        });
+        await batch.commit();
+      }
       return cleanRows.length;
     },
 
     async getGuruList() {
-      if (IS_PREVIEW) return PreviewDB.load().users_staff;
-      const { data, error } = await supabase.from('users_staff').select('*').order('username', { ascending: true });
-      if (error) throw error;
-      return data || [];
+      if (IS_PREVIEW) return [...PreviewMem.users_staff];
+      const snap = await getDocs(collection(fsDb, 'users_staff'));
+      const list = [];
+      snap.forEach(d => list.push(d.data()));
+      return list.sort((a, b) => String(a.username || '').localeCompare(String(b.username || '')));
     },
 
     async saveGuru(g) {
       const row = {
-        username: g.username,
-        password: g.password,
+        username: String(g.username).trim(),
+        password: String(g.password).trim(),
         role: g.role,
-        kelas: g.kelas
+        kelas: String(g.kelas || '').trim().toUpperCase()
       };
       if (IS_PREVIEW) {
-        const db = PreviewDB.load();
-        const oldU = g.oldUsername || g.username;
-        const idx = db.users_staff.findIndex(x => x.username === oldU);
-        if (idx >= 0) db.users_staff[idx] = row;
-        else db.users_staff.push(row);
-        PreviewDB.save(db);
+        const oldU = g.oldUsername || row.username;
+        const idx = PreviewMem.users_staff.findIndex(x => x.username === oldU);
+        if (idx >= 0) PreviewMem.users_staff[idx] = row;
+        else PreviewMem.users_staff.push(row);
         return;
       }
-      if (g.oldUsername && g.oldUsername !== g.username) {
-        const { error: delErr } = await supabase.from('users_staff').delete().eq('username', g.oldUsername);
-        if (delErr) throw delErr;
+      if (g.oldUsername && g.oldUsername !== row.username) {
+        await deleteDoc(doc(fsDb, 'users_staff', sanitizeDocId(g.oldUsername)));
       }
-      const { error } = await supabase.from('users_staff').upsert(row, { onConflict: 'username' });
-      if (error) throw error;
+      await setDoc(doc(fsDb, 'users_staff', sanitizeDocId(row.username)), row, { merge: true });
     },
 
     async deleteGuru(username) {
       if (IS_PREVIEW) {
-        const db = PreviewDB.load();
-        db.users_staff = db.users_staff.filter(x => x.username !== username);
-        PreviewDB.save(db);
+        PreviewMem.users_staff = PreviewMem.users_staff.filter(x => x.username !== username);
         return;
       }
-      const { error } = await supabase.from('users_staff').delete().eq('username', username);
-      if (error) throw error;
+      await deleteDoc(doc(fsDb, 'users_staff', sanitizeDocId(username)));
     },
 
     async importGuruBulk(rows) {
@@ -1790,77 +1849,75 @@
       if (!cleanRows.length) return 0;
 
       if (IS_PREVIEW) {
-        const db = PreviewDB.load();
         cleanRows.forEach(r => {
-          const idx = db.users_staff.findIndex(x => x.username === r.username);
-          if (idx >= 0) db.users_staff[idx] = r;
-          else db.users_staff.push(r);
+          const idx = PreviewMem.users_staff.findIndex(x => x.username === r.username);
+          if (idx >= 0) PreviewMem.users_staff[idx] = r;
+          else PreviewMem.users_staff.push(r);
         });
-        PreviewDB.save(db);
         return cleanRows.length;
       }
-      const { error } = await supabase.from('users_staff').upsert(cleanRows, { onConflict: 'username' });
-      if (error) throw error;
+
+      const batch = writeBatch(fsDb);
+      cleanRows.forEach(r => {
+        batch.set(doc(fsDb, 'users_staff', sanitizeDocId(r.username)), r, { merge: true });
+      });
+      await batch.commit();
       return cleanRows.length;
     },
 
     async getKonfigurasiJadwal() {
-      if (IS_PREVIEW) return PreviewDB.load().jadwal_harian;
-      const { data, error } = await supabase.from('jadwal_harian').select('*');
-      if (error) throw error;
+      if (IS_PREVIEW) return JSON.parse(JSON.stringify(PreviewMem.jadwal_harian));
+      const snap = await getDocs(collection(fsDb, 'jadwal_harian'));
       const map = {};
-      (data || []).forEach(r => {
-        map[r.hari] = { aktif: r.aktif, masuk: r.masuk, terlambat: r.terlambat, pulang: r.pulang };
+      snap.forEach(d => {
+        const r = d.data();
+        const hari = r.hari || d.id;
+        map[hari] = { aktif: r.aktif, masuk: r.masuk, terlambat: r.terlambat, pulang: r.pulang };
       });
       return map;
     },
 
     async saveKonfigurasiJadwal(obj) {
       if (IS_PREVIEW) {
-        const db = PreviewDB.load();
-        db.jadwal_harian = obj;
-        PreviewDB.save(db);
+        PreviewMem.jadwal_harian = JSON.parse(JSON.stringify(obj));
         return;
       }
-      const rows = HARI_LIST.map(hari => ({
-        hari,
-        aktif: !!obj[hari]?.aktif,
-        masuk: obj[hari]?.masuk || '07:00',
-        terlambat: obj[hari]?.terlambat || '07:30',
-        pulang: obj[hari]?.pulang || '12:30'
-      }));
-      const { error } = await supabase.from('jadwal_harian').upsert(rows, { onConflict: 'hari' });
-      if (error) throw error;
+      const batch = writeBatch(fsDb);
+      HARI_LIST.forEach(hari => {
+        batch.set(doc(fsDb, 'jadwal_harian', hari), {
+          hari,
+          aktif: !!obj[hari]?.aktif,
+          masuk: obj[hari]?.masuk || '07:00',
+          terlambat: obj[hari]?.terlambat || '07:30',
+          pulang: obj[hari]?.pulang || '12:30'
+        }, { merge: true });
+      });
+      await batch.commit();
     },
 
     async getHariLibur() {
-      if (IS_PREVIEW) return PreviewDB.load().hari_libur.sort((a, b) => a.tanggal.localeCompare(b.tanggal));
-      const { data, error } = await supabase.from('hari_libur').select('*').order('tanggal', { ascending: true });
-      if (error) throw error;
-      return data || [];
+      if (IS_PREVIEW) return [...PreviewMem.hari_libur].sort((a, b) => a.tanggal.localeCompare(b.tanggal));
+      const snap = await getDocs(collection(fsDb, 'hari_libur'));
+      const list = [];
+      snap.forEach(d => list.push(d.data()));
+      return list.sort((a, b) => String(a.tanggal || '').localeCompare(String(b.tanggal || '')));
     },
 
     async addHariLibur(tanggal, keterangan) {
       if (IS_PREVIEW) {
-        const db = PreviewDB.load();
-        db.hari_libur = db.hari_libur.filter(h => h.tanggal !== tanggal);
-        db.hari_libur.push({ tanggal, keterangan });
-        PreviewDB.save(db);
+        PreviewMem.hari_libur = PreviewMem.hari_libur.filter(h => h.tanggal !== tanggal);
+        PreviewMem.hari_libur.push({ tanggal, keterangan });
         return;
       }
-      const { error } = await supabase.from('hari_libur').upsert({ tanggal, keterangan }, { onConflict: 'tanggal' });
-      if (error) throw error;
+      await setDoc(doc(fsDb, 'hari_libur', sanitizeDocId(tanggal)), { tanggal, keterangan });
     },
 
     async deleteHariLibur(tanggal) {
       if (IS_PREVIEW) {
-        const db = PreviewDB.load();
-        db.hari_libur = db.hari_libur.filter(h => h.tanggal !== tanggal);
-        PreviewDB.save(db);
+        PreviewMem.hari_libur = PreviewMem.hari_libur.filter(h => h.tanggal !== tanggal);
         return;
       }
-      const { error } = await supabase.from('hari_libur').delete().eq('tanggal', tanggal);
-      if (error) throw error;
+      await deleteDoc(doc(fsDb, 'hari_libur', sanitizeDocId(tanggal)));
     },
 
     async getDashboardStats(kelasFilter, tanggal) {
@@ -1900,17 +1957,17 @@
 
       let monthRecs = [];
       if (IS_PREVIEW) {
-        const db = PreviewDB.load();
-        monthRecs = db.absensi.filter(a => a.tanggal >= monthStart && a.tanggal <= today && String(a.nisn) === String(nisn));
+        monthRecs = PreviewMem.absensi.filter(a => a.tanggal >= monthStart && a.tanggal <= today && String(a.nisn) === String(nisn));
       } else {
-        const { data, error } = await supabase
-          .from('absensi')
-          .select('*')
-          .eq('nisn', String(nisn))
-          .gte('tanggal', monthStart)
-          .lte('tanggal', today);
-        if (error) throw error;
-        monthRecs = data || [];
+        const q = query(
+          collection(fsDb, 'absensi'),
+          where('nisn', '==', String(nisn))
+        );
+        const snap = await getDocs(q);
+        snap.forEach(d => {
+          const item = d.data();
+          if (item.tanggal >= monthStart && item.tanggal <= today) monthRecs.push(item);
+        });
       }
 
       const todayRec = monthRecs.find(a => a.tanggal === today) || null;
@@ -1943,28 +2000,23 @@
 
       // Cari siswa berdasarkan NISN
       let siswa = null;
+      const nisnClean = String(nisn).trim();
       if (IS_PREVIEW) {
-        siswa = PreviewDB.load().siswa.find(s => String(s.nisn) === String(nisn).trim());
+        siswa = PreviewMem.siswa.find(s => String(s.nisn) === nisnClean);
       } else {
-        const { data, error } = await supabase.from('siswa').select('nisn, nama, kelas').eq('nisn', String(nisn).trim()).maybeSingle();
-        if (error) throw error;
-        siswa = data;
+        const sSnap = await getDoc(doc(fsDb, 'siswa', sanitizeDocId(nisnClean)));
+        if (sSnap.exists()) siswa = sSnap.data();
       }
       if (!siswa) return { success: false, message: 'NISN tidak terdaftar!' };
 
       // Cek apakah sudah ada record hari ini
       let rec = null;
+      const absDocId = sanitizeDocId(`${today}_${siswa.nisn}`);
       if (IS_PREVIEW) {
-        rec = PreviewDB.load().absensi.find(a => a.tanggal === today && String(a.nisn) === String(siswa.nisn));
+        rec = PreviewMem.absensi.find(a => a.tanggal === today && String(a.nisn) === String(siswa.nisn));
       } else {
-        const { data, error } = await supabase
-          .from('absensi')
-          .select('*')
-          .eq('tanggal', today)
-          .eq('nisn', String(siswa.nisn))
-          .maybeSingle();
-        if (error) throw error;
-        rec = data;
+        const aSnap = await getDoc(doc(fsDb, 'absensi', absDocId));
+        if (aSnap.exists()) rec = aSnap.data();
       }
 
       if (mode === 'datang') {
@@ -1980,14 +2032,11 @@
         };
 
         if (IS_PREVIEW) {
-          const db = PreviewDB.load();
-          const idx = db.absensi.findIndex(a => a.tanggal === today && String(a.nisn) === String(siswa.nisn));
-          if (idx >= 0) db.absensi[idx] = row;
-          else db.absensi.push(row);
-          PreviewDB.save(db);
+          const idx = PreviewMem.absensi.findIndex(a => a.tanggal === today && String(a.nisn) === String(siswa.nisn));
+          if (idx >= 0) PreviewMem.absensi[idx] = row;
+          else PreviewMem.absensi.push(row);
         } else {
-          const { error } = await supabase.from('absensi').upsert(row, { onConflict: 'tanggal,nisn' });
-          if (error) throw error;
+          await setDoc(doc(fsDb, 'absensi', absDocId), row, { merge: true });
         }
         return { success: true, message: `${siswa.nama} (${siswa.kelas}) — ${status} pukul ${nowTime}` };
       } else {
@@ -1998,14 +2047,11 @@
           status: rec?.status || 'Hadir', petugas
         };
         if (IS_PREVIEW) {
-          const db = PreviewDB.load();
-          const idx = db.absensi.findIndex(a => a.tanggal === today && String(a.nisn) === String(siswa.nisn));
-          if (idx >= 0) db.absensi[idx] = row;
-          else db.absensi.push(row);
-          PreviewDB.save(db);
+          const idx = PreviewMem.absensi.findIndex(a => a.tanggal === today && String(a.nisn) === String(siswa.nisn));
+          if (idx >= 0) PreviewMem.absensi[idx] = row;
+          else PreviewMem.absensi.push(row);
         } else {
-          const { error } = await supabase.from('absensi').upsert(row, { onConflict: 'tanggal,nisn' });
-          if (error) throw error;
+          await setDoc(doc(fsDb, 'absensi', absDocId), row, { merge: true });
         }
         return { success: true, message: `${siswa.nama} (${siswa.kelas}) — Pulang pukul ${nowTime}` };
       }
@@ -2032,39 +2078,48 @@
       if (!rows.length) return;
 
       if (IS_PREVIEW) {
-        const db = PreviewDB.load();
         rows.forEach(row => {
-          const idx = db.absensi.findIndex(a => a.tanggal === tanggal && String(a.nisn) === row.nisn);
-          if (idx >= 0) db.absensi[idx] = { ...db.absensi[idx], ...row };
-          else db.absensi.push(row);
+          const idx = PreviewMem.absensi.findIndex(a => a.tanggal === tanggal && String(a.nisn) === row.nisn);
+          if (idx >= 0) PreviewMem.absensi[idx] = { ...PreviewMem.absensi[idx], ...row };
+          else PreviewMem.absensi.push(row);
         });
-        PreviewDB.save(db);
         return;
       }
-      const { error } = await supabase.from('absensi').upsert(rows, { onConflict: 'tanggal,nisn' });
-      if (error) throw error;
+
+      const batch = writeBatch(fsDb);
+      rows.forEach(row => {
+        const docId = sanitizeDocId(`${tanggal}_${row.nisn}`);
+        batch.set(doc(fsDb, 'absensi', docId), row, { merge: true });
+      });
+      await batch.commit();
     },
 
     async getLaporanAbsensi(f = {}) {
+      let rawList = [];
       if (IS_PREVIEW) {
-        return PreviewDB.load().absensi.filter(a => {
-          if (f.start && a.tanggal < f.start) return false;
-          if (f.end && a.tanggal > f.end) return false;
-          if (f.kelas && a.kelas !== f.kelas) return false;
-          if (f.allowedKelas && f.allowedKelas.length && !f.allowedKelas.includes(a.kelas)) return false;
-          if (f.status && a.status !== f.status) return false;
-          return true;
-        }).sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+        rawList = [...PreviewMem.absensi];
+      } else {
+        let qRef = collection(fsDb, 'absensi');
+        if (f.start && f.end && f.start === f.end) {
+          qRef = query(qRef, where('tanggal', '==', f.start));
+        } else if (f.start && f.end) {
+          qRef = query(qRef, where('tanggal', '>=', f.start), where('tanggal', '<=', f.end));
+        }
+        const snap = await getDocs(qRef);
+        snap.forEach(d => rawList.push(d.data()));
       }
-      let query = supabase.from('absensi').select('*').order('tanggal', { ascending: false }).order('nama', { ascending: true });
-      if (f.start) query = query.gte('tanggal', f.start);
-      if (f.end) query = query.lte('tanggal', f.end);
-      if (f.kelas) query = query.eq('kelas', f.kelas);
-      else if (f.allowedKelas && f.allowedKelas.length) query = query.in('kelas', f.allowedKelas);
-      if (f.status) query = query.eq('status', f.status);
-      const { data, error } = await query;
-      if (error) throw error;
-      return data || [];
+
+      return rawList.filter(a => {
+        if (f.start && a.tanggal < f.start) return false;
+        if (f.end && a.tanggal > f.end) return false;
+        if (f.kelas && a.kelas !== f.kelas) return false;
+        if (f.allowedKelas && f.allowedKelas.length && !f.allowedKelas.includes(a.kelas)) return false;
+        if (f.status && a.status !== f.status) return false;
+        return true;
+      }).sort((a, b) =>
+        String(b.tanggal || '').localeCompare(String(a.tanggal || '')) ||
+        String(a.nama || '').localeCompare(String(b.nama || ''))
+      );
     },
 
     async getRekapBulanan(bulan, tahun, kelas) {
@@ -2102,74 +2157,81 @@
 
     async prosesKenaikanKelas(nisnList, targetKelas, tahunLulus) {
       if (IS_PREVIEW) {
-        const db = PreviewDB.load();
         if (targetKelas === 'ALUMNI') {
           nisnList.forEach(nisn => {
-            const s = db.siswa.find(x => String(x.nisn) === String(nisn));
+            const s = PreviewMem.siswa.find(x => String(x.nisn) === String(nisn));
             if (s) {
-              db.alumni.push({
+              PreviewMem.alumni.push({
                 tahun_lulus: String(tahunLulus), nama: s.nama, nisn: s.nisn,
                 kelas_terakhir: s.kelas, jk: s.jk, tgl_lahir: s.tgl_lahir,
                 no_hp: s.no_hp, alamat: s.alamat
               });
             }
           });
-          db.siswa = db.siswa.filter(x => !nisnList.includes(String(x.nisn)));
+          PreviewMem.siswa = PreviewMem.siswa.filter(x => !nisnList.includes(String(x.nisn)));
         } else {
-          db.siswa.forEach(s => {
+          PreviewMem.siswa.forEach(s => {
             if (nisnList.includes(String(s.nisn))) s.kelas = targetKelas;
           });
         }
-        PreviewDB.save(db);
         return;
       }
 
+      const batch = writeBatch(fsDb);
       if (targetKelas === 'ALUMNI') {
-        const { data: selectedSiswa, error: selErr } = await supabase.from('siswa').select('*').in('nisn', nisnList);
-        if (selErr) throw selErr;
-        const alumniRows = (selectedSiswa || []).map(s => ({
-          tahun_lulus: String(tahunLulus),
-          nisn: s.nisn, nama: s.nama, kelas_terakhir: s.kelas,
-          jk: s.jk, tgl_lahir: s.tgl_lahir, no_hp: s.no_hp, alamat: s.alamat
-        }));
-        if (alumniRows.length) {
-          const { error: insErr } = await supabase.from('alumni').insert(alumniRows);
-          if (insErr) throw insErr;
-          const { error: delErr } = await supabase.from('siswa').delete().in('nisn', nisnList);
-          if (delErr) throw delErr;
+        for (const nisn of nisnList) {
+          const sDocRef = doc(fsDb, 'siswa', sanitizeDocId(nisn));
+          const sSnap = await getDoc(sDocRef);
+          if (sSnap.exists()) {
+            const s = sSnap.data();
+            const alumniId = sanitizeDocId(`${tahunLulus}_${s.nisn}`);
+            batch.set(doc(fsDb, 'alumni', alumniId), {
+              tahun_lulus: String(tahunLulus),
+              nisn: s.nisn, nama: s.nama, kelas_terakhir: s.kelas,
+              jk: s.jk || '', tgl_lahir: s.tgl_lahir || '', no_hp: s.no_hp || '', alamat: s.alamat || ''
+            });
+            batch.delete(sDocRef);
+          }
         }
       } else {
-        const { error } = await supabase.from('siswa').update({ kelas: targetKelas }).in('nisn', nisnList);
-        if (error) throw error;
+        nisnList.forEach(nisn => {
+          batch.update(doc(fsDb, 'siswa', sanitizeDocId(nisn)), { kelas: targetKelas });
+        });
       }
+      await batch.commit();
     },
 
     async getAlumniList(tahun) {
       if (IS_PREVIEW) {
-        const list = PreviewDB.load().alumni;
+        const list = [...PreviewMem.alumni];
         return tahun ? list.filter(a => String(a.tahun_lulus) === String(tahun)) : list;
       }
-      let q = supabase.from('alumni').select('*').order('tahun_lulus', { ascending: false }).order('nama', { ascending: true });
-      if (tahun) q = q.eq('tahun_lulus', String(tahun));
-      const { data, error } = await q;
-      if (error) throw error;
-      return data || [];
+      const qRef = tahun
+        ? query(collection(fsDb, 'alumni'), where('tahun_lulus', '==', String(tahun)))
+        : collection(fsDb, 'alumni');
+      const snap = await getDocs(qRef);
+      const list = [];
+      snap.forEach(d => list.push(d.data()));
+      return list.sort((a, b) =>
+        String(b.tahun_lulus || '').localeCompare(String(a.tahun_lulus || '')) ||
+        String(a.nama || '').localeCompare(String(b.nama || ''))
+      );
     },
 
     async getAbsensiSholat(tanggal, kelas, waktu) {
       const siswaList = (await this.getSiswaList()).filter(s => s.kelas === kelas);
       let recs = [];
       if (IS_PREVIEW) {
-        recs = PreviewDB.load().absensi_sholat.filter(x => x.tanggal === tanggal && x.kelas === kelas && x.waktu === waktu);
+        recs = PreviewMem.absensi_sholat.filter(x => x.tanggal === tanggal && x.kelas === kelas && x.waktu === waktu);
       } else {
-        const { data, error } = await supabase
-          .from('absensi_sholat')
-          .select('*')
-          .eq('tanggal', tanggal)
-          .eq('kelas', kelas)
-          .eq('waktu', waktu);
-        if (error) throw error;
-        recs = data || [];
+        const qRef = query(
+          collection(fsDb, 'absensi_sholat'),
+          where('tanggal', '==', tanggal),
+          where('kelas', '==', kelas),
+          where('waktu', '==', waktu)
+        );
+        const snap = await getDocs(qRef);
+        snap.forEach(d => recs.push(d.data()));
       }
       const map = {};
       recs.forEach(x => { map[x.nisn] = x; });
@@ -2188,17 +2250,20 @@
       if (!rows.length) return;
 
       if (IS_PREVIEW) {
-        const db = PreviewDB.load();
         rows.forEach(row => {
-          const idx = db.absensi_sholat.findIndex(x => x.tanggal === tanggal && String(x.nisn) === row.nisn && x.waktu === waktu);
-          if (idx >= 0) db.absensi_sholat[idx] = row;
-          else db.absensi_sholat.push(row);
+          const idx = PreviewMem.absensi_sholat.findIndex(x => x.tanggal === tanggal && String(x.nisn) === row.nisn && x.waktu === waktu);
+          if (idx >= 0) PreviewMem.absensi_sholat[idx] = row;
+          else PreviewMem.absensi_sholat.push(row);
         });
-        PreviewDB.save(db);
         return;
       }
-      const { error } = await supabase.from('absensi_sholat').upsert(rows, { onConflict: 'tanggal,nisn,waktu' });
-      if (error) throw error;
+
+      const batch = writeBatch(fsDb);
+      rows.forEach(row => {
+        const docId = sanitizeDocId(`${tanggal}_${row.nisn}_${waktu}`);
+        batch.set(doc(fsDb, 'absensi_sholat', docId), row, { merge: true });
+      });
+      await batch.commit();
     },
 
     async getRekapSholat(bulan, tahun, kelas, waktu) {
@@ -2212,16 +2277,22 @@
 
       let allRecs = [];
       if (IS_PREVIEW) {
-        allRecs = PreviewDB.load().absensi_sholat.filter(x =>
+        allRecs = PreviewMem.absensi_sholat.filter(x =>
           x.tanggal >= start && x.tanggal <= end && (!kelas || x.kelas === kelas) && (!waktu || x.waktu === waktu)
         );
       } else {
-        let q = supabase.from('absensi_sholat').select('*').gte('tanggal', start).lte('tanggal', end);
-        if (kelas) q = q.eq('kelas', kelas);
-        if (waktu) q = q.eq('waktu', waktu);
-        const { data, error } = await q;
-        if (error) throw error;
-        allRecs = data || [];
+        const qRef = query(
+          collection(fsDb, 'absensi_sholat'),
+          where('tanggal', '>=', start),
+          where('tanggal', '<=', end)
+        );
+        const snap = await getDocs(qRef);
+        snap.forEach(d => {
+          const item = d.data();
+          if ((!kelas || item.kelas === kelas) && (!waktu || item.waktu === waktu)) {
+            allRecs.push(item);
+          }
+        });
       }
 
       return siswaList.map(s => {
@@ -2293,7 +2364,6 @@
         return;
       }
       currentUser = res.user;
-      localStorage.setItem('e_absensi_session', JSON.stringify(currentUser));
       await enterApp();
     } catch (err) {
       hideLoading();
@@ -2314,10 +2384,9 @@
     }).then(async res => {
       if (res.isConfirmed) {
         stopQrScanner();
-        if (!IS_PREVIEW && supabase && currentUser?.authType === 'supabase_auth') {
-          await supabase.auth.signOut().catch(() => {});
+        if (!IS_PREVIEW && auth && currentUser?.authType === 'firebase_auth') {
+          await signOut(auth).catch(() => {});
         }
-        localStorage.removeItem('e_absensi_session');
         currentUser = null;
         document.getElementById('appShell').classList.add('hidden');
         document.getElementById('loginSection').classList.remove('hidden');
@@ -2325,7 +2394,7 @@
     });
   }
 
-  async function checkSession() {
+  function checkSession() {
     // Aturan ketat IS_PREVIEW: hapus elemen preview 100% saat IS_PREVIEW = false
     const previewBadge = document.getElementById('previewBadge');
     const headerPreviewPill = document.getElementById('headerPreviewPill');
@@ -2333,44 +2402,32 @@
       previewBadge.classList.remove('hidden');
       headerPreviewPill.classList.remove('hidden');
       headerPreviewPill.classList.add('inline-flex');
+      document.getElementById('loginSection').classList.remove('hidden');
+      return;
     } else {
       previewBadge.remove();
       headerPreviewPill.remove();
     }
 
-    // Cek sesi Supabase Auth aktif untuk Admin saat Mode Produksi
-    if (!IS_PREVIEW && supabase) {
-      try {
-        const { data } = await supabase.auth.getSession();
-        if (data?.session?.user) {
+    // Mode Produksi: pantau sesi Firebase Auth secara real-time untuk Admin
+    if (auth) {
+      onAuthStateChanged(auth, async (fbUser) => {
+        if (fbUser && !currentUser) {
           currentUser = {
             role: 'admin',
-            nama: data.session.user.email.split('@')[0],
-            username: data.session.user.email,
+            nama: fbUser.email.split('@')[0],
+            username: fbUser.email,
             kelas: '',
-            authType: 'supabase_auth'
+            authType: 'firebase_auth'
           };
-          localStorage.setItem('e_absensi_session', JSON.stringify(currentUser));
           await enterApp();
-          return;
+        } else if (!fbUser && !currentUser) {
+          document.getElementById('loginSection').classList.remove('hidden');
         }
-      } catch (err) {
-        console.warn('Session check warning:', err);
-      }
+      });
+    } else {
+      document.getElementById('loginSection').classList.remove('hidden');
     }
-
-    const saved = localStorage.getItem('e_absensi_session');
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        if (parsed && (IS_PREVIEW || parsed.authType === 'table')) {
-          currentUser = parsed;
-          await enterApp();
-          return;
-        }
-      } catch {}
-    }
-    document.getElementById('loginSection').classList.remove('hidden');
   }
 
   // ==================== NAVIGATION & SIDEBAR (POSISI & URUTAN 100% ASLI) ====================
@@ -2599,9 +2656,9 @@
       data: {
         labels: data.map(d => 'Kelas ' + d.kelas),
         datasets: [
-          { label: 'Hadir', data: data.map(d => d.hadir), backgroundColor: '#16A34A', borderRadius: 8 },
-          { label: 'Izin/Sakit', data: data.map(d => d.izinSakit), backgroundColor: '#FACC15', borderRadius: 8 },
-          { label: 'Alpa/Belum', data: data.map(d => d.alpa), backgroundColor: '#EF4444', borderRadius: 8 }
+          { label: 'Hadir', data: data.map(d => d.hadir), backgroundColor: '#16A34A', borderRadius: 10 },
+          { label: 'Izin/Sakit', data: data.map(d => d.izinSakit), backgroundColor: '#FACC15', borderRadius: 10 },
+          { label: 'Alpa/Belum', data: data.map(d => d.alpa), backgroundColor: '#EF4444', borderRadius: 10 }
         ]
       },
       options: {
@@ -2646,14 +2703,14 @@
         <td class="p-3.5 font-bold text-slate-400">${i + 1}</td>
         <td class="p-3.5 font-mono text-xs font-bold text-blue-600">${escapeHtml(s.nisn)}</td>
         <td class="p-3.5 font-extrabold text-slate-800">${escapeHtml(s.nama)}</td>
-        <td class="p-3.5"><span class="px-2.5 py-1 rounded-full bg-yellow-100 text-yellow-800 text-xs font-extrabold">Kelas ${escapeHtml(s.kelas)}</span></td>
+        <td class="p-3.5"><span class="px-2.5 py-1 rounded-full bg-yellow-300 border border-yellow-400 text-slate-900 text-xs font-extrabold">Kelas ${escapeHtml(s.kelas)}</span></td>
         <td class="p-3.5 font-bold text-slate-600">${escapeHtml(s.jk || '-')}</td>
         <td class="p-3.5 font-mono text-xs text-slate-500">${escapeHtml(s.no_hp || '-')}</td>
         <td class="p-3.5 text-center">
           <div class="inline-flex gap-1.5">
-            <button onclick="generateQRForSiswa('${escapeHtml(s.nisn)}')" class="w-8 h-8 rounded-lg bg-orange-100 text-orange-700 hover:bg-orange-200" title="Lihat QR"><i class="fas fa-qrcode text-xs"></i></button>
-            <button onclick="openSiswaModal('${escapeHtml(s.nisn)}')" class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 hover:bg-blue-200" title="Edit"><i class="fas fa-pen text-xs"></i></button>
-            <button onclick="deleteSiswaConfirm('${escapeHtml(s.nisn)}')" class="w-8 h-8 rounded-lg bg-red-100 text-red-700 hover:bg-red-200" title="Hapus"><i class="fas fa-trash text-xs"></i></button>
+            <button onclick="generateQRForSiswa('${escapeHtml(s.nisn)}')" class="w-8 h-8 rounded-xl bg-orange-100 text-orange-700 hover:bg-orange-200 border border-orange-300" title="Lihat QR"><i class="fas fa-qrcode text-xs"></i></button>
+            <button onclick="openSiswaModal('${escapeHtml(s.nisn)}')" class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 hover:bg-blue-200 border border-blue-300" title="Edit"><i class="fas fa-pen text-xs"></i></button>
+            <button onclick="deleteSiswaConfirm('${escapeHtml(s.nisn)}')" class="w-8 h-8 rounded-xl bg-red-100 text-red-700 hover:bg-red-200 border border-red-300" title="Hapus"><i class="fas fa-trash text-xs"></i></button>
           </div>
         </td>
       </tr>
@@ -2962,12 +3019,12 @@
       <tr class="hover:bg-[#FAF8F5]">
         <td class="p-3.5 font-bold text-slate-400">${i + 1}</td>
         <td class="p-3.5 font-extrabold text-slate-800">${escapeHtml(g.username)}</td>
-        <td class="p-3.5"><span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-extrabold uppercase">${escapeHtml(g.role)}</span></td>
+        <td class="p-3.5"><span class="px-2.5 py-1 rounded-full bg-blue-100 border border-blue-300 text-blue-700 text-xs font-extrabold uppercase">${escapeHtml(g.role)}</span></td>
         <td class="p-3.5 font-bold text-slate-600">${escapeHtml(g.kelas || '-')}</td>
         <td class="p-3.5 text-center">
           <div class="inline-flex gap-1.5">
-            <button onclick="openGuruModal('${escapeHtml(g.username)}')" class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 hover:bg-blue-200"><i class="fas fa-pen text-xs"></i></button>
-            <button onclick="deleteGuruConfirm('${escapeHtml(g.username)}')" class="w-8 h-8 rounded-lg bg-red-100 text-red-700 hover:bg-red-200"><i class="fas fa-trash text-xs"></i></button>
+            <button onclick="openGuruModal('${escapeHtml(g.username)}')" class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 hover:bg-blue-200 border border-blue-300"><i class="fas fa-pen text-xs"></i></button>
+            <button onclick="deleteGuruConfirm('${escapeHtml(g.username)}')" class="w-8 h-8 rounded-xl bg-red-100 text-red-700 hover:bg-red-200 border border-red-300"><i class="fas fa-trash text-xs"></i></button>
           </div>
         </td>
       </tr>
@@ -3150,7 +3207,6 @@
         </tr>`;
       }).join('');
 
-      // Hitung baris total jumlah kehadiran di bawah daftar siswa
       let totalH = 0, totalI = 0, totalS = 0, totalA = 0;
       const dailyHadir = {};
       for (let d = 1; d <= days; d++) dailyHadir[d] = 0;
@@ -3200,7 +3256,6 @@
       return obj;
     });
 
-    // Tambahkan baris ringkasan Jumlah Kehadiran di akhir file Excel
     let totalH = 0, totalI = 0, totalS = 0, totalA = 0;
     const summaryRow = { NISN: '', Nama: 'JUMLAH KEHADIRAN', Kelas: `${lastRekapData.rows.length} Siswa` };
     for (let d = 1; d <= lastRekapData.daysInMonth; d++) {
@@ -3238,10 +3293,10 @@
     document.getElementById('panelAlumni').classList.toggle('hidden', isNaik);
     document.getElementById('btnTabNaik').className = isNaik
       ? 'btn-tactile px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold shadow-[0_3px_0_#1E40AF]'
-      : 'btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-600 text-xs font-extrabold';
+      : 'btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-600 text-xs font-extrabold shadow-[0_3px_0_#D6CFC2]';
     document.getElementById('btnTabAlumni').className = !isNaik
       ? 'btn-tactile px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold shadow-[0_3px_0_#1E40AF]'
-      : 'btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-600 text-xs font-extrabold';
+      : 'btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-600 text-xs font-extrabold shadow-[0_3px_0_#D6CFC2]';
   }
 
   function renderNaikKelasList() {
@@ -3335,7 +3390,7 @@
           <td class="p-3 font-mono font-bold text-red-600">${escapeHtml(h.tanggal)}</td>
           <td class="p-3 font-bold text-slate-700">${escapeHtml(h.keterangan)}</td>
           <td class="p-3 text-center">
-            <button onclick="hapusHariLibur('${escapeHtml(h.tanggal)}')" class="w-8 h-8 rounded-lg bg-red-100 text-red-600 hover:bg-red-200"><i class="fas fa-trash text-xs"></i></button>
+            <button onclick="hapusHariLibur('${escapeHtml(h.tanggal)}')" class="w-8 h-8 rounded-xl bg-red-100 text-red-600 hover:bg-red-200 border border-red-300"><i class="fas fa-trash text-xs"></i></button>
           </td>
         </tr>
       `).join('') : `<tr><td colspan="3" class="p-5 text-center text-slate-400 font-bold">Belum ada hari libur terdaftar.</td></tr>`;
@@ -3410,7 +3465,7 @@
         const jml = allSiswa.filter(s => s.kelas === k).length;
         return `
           <div class="tactile-card p-4 flex flex-col items-center text-center gap-2">
-            <div class="w-12 h-12 rounded-2xl bg-yellow-100 border-2 border-yellow-300 text-yellow-800 flex items-center justify-center font-extrabold text-lg">${escapeHtml(k)}</div>
+            <div class="toy-icon-tile w-12 h-12 bg-yellow-400 text-slate-900 flex items-center justify-center font-extrabold text-lg border-2 border-yellow-200">${escapeHtml(k)}</div>
             <p class="text-xs font-extrabold text-slate-700">${jml} Siswa</p>
             <button onclick="hapusKelas('${escapeHtml(k)}')" class="text-[11px] font-extrabold text-red-500 hover:underline">Hapus</button>
           </div>`;
@@ -3458,10 +3513,10 @@
     document.getElementById('panelAbsenManual').classList.toggle('hidden', isQr);
     document.getElementById('btnModeQR').className = isQr
       ? 'btn-tactile px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold shadow-[0_3px_0_#1E40AF]'
-      : 'btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-700 text-xs font-extrabold';
+      : 'btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-700 text-xs font-extrabold shadow-[0_3px_0_#D6CFC2]';
     document.getElementById('btnModeManual').className = !isQr
       ? 'btn-tactile px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold shadow-[0_3px_0_#1E40AF]'
-      : 'btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-700 text-xs font-extrabold';
+      : 'btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-700 text-xs font-extrabold shadow-[0_3px_0_#D6CFC2]';
     if (!isQr) {
       stopQrScanner();
       loadAbsenManualList();
@@ -3470,8 +3525,8 @@
 
   function setQrType(type) {
     currentQrType = type;
-    document.getElementById('qrTypeDatang').className = type === 'datang' ? 'px-3 py-1.5 rounded-lg bg-green-600 text-white text-xs font-extrabold' : 'px-3 py-1.5 rounded-lg text-slate-600 text-xs font-extrabold';
-    document.getElementById('qrTypePulang').className = type === 'pulang' ? 'px-3 py-1.5 rounded-lg bg-orange-500 text-white text-xs font-extrabold' : 'px-3 py-1.5 rounded-lg text-slate-600 text-xs font-extrabold';
+    document.getElementById('qrTypeDatang').className = type === 'datang' ? 'px-3 py-1.5 rounded-lg bg-green-600 text-white text-xs font-extrabold shadow-[0_2px_0_#15803D]' : 'px-3 py-1.5 rounded-lg text-slate-600 text-xs font-extrabold';
+    document.getElementById('qrTypePulang').className = type === 'pulang' ? 'px-3 py-1.5 rounded-lg bg-orange-500 text-white text-xs font-extrabold shadow-[0_2px_0_#C2410C]' : 'px-3 py-1.5 rounded-lg text-slate-600 text-xs font-extrabold';
   }
 
   async function startQrScanner() {
@@ -3617,7 +3672,7 @@
     document.getElementById('panelSholatInput').classList.remove('hidden');
     document.getElementById('panelSholatRekap').classList.add('hidden');
     document.getElementById('btnSholatInputTab').className = 'btn-tactile px-4 py-2.5 rounded-xl bg-green-600 text-white text-xs font-extrabold shadow-[0_3px_0_#15803D]';
-    document.getElementById('btnSholatRekapTab').className = 'btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-700 text-xs font-extrabold';
+    document.getElementById('btnSholatRekapTab').className = 'btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-700 text-xs font-extrabold shadow-[0_3px_0_#D6CFC2]';
     loadAbsensiSholat();
   }
 
@@ -3625,7 +3680,7 @@
     document.getElementById('panelSholatInput').classList.add('hidden');
     document.getElementById('panelSholatRekap').classList.remove('hidden');
     document.getElementById('btnSholatRekapTab').className = 'btn-tactile px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold shadow-[0_3px_0_#1E40AF]';
-    document.getElementById('btnSholatInputTab').className = 'btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-700 text-xs font-extrabold';
+    document.getElementById('btnSholatInputTab').className = 'btn-tactile px-4 py-2.5 rounded-xl bg-white border-2 border-[#E5DFD3] text-slate-700 text-xs font-extrabold shadow-[0_3px_0_#D6CFC2]';
     loadRekapSholatData();
   }
 
@@ -3787,15 +3842,15 @@
   window.addEventListener('online', () => {
     const p = document.getElementById('connectionPill');
     if (p) {
-      p.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-green-100 text-green-700 border border-green-300';
-      p.innerHTML = '<span class="w-2 h-2 rounded-full bg-green-500"></span> Online';
+      p.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-green-500 text-white border-2 border-green-300 shadow-[0_2px_0_#15803D]';
+      p.innerHTML = '<span class="w-2 h-2 rounded-full bg-white animate-pulse"></span> Online';
     }
   });
   window.addEventListener('offline', () => {
     const p = document.getElementById('connectionPill');
     if (p) {
-      p.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-red-100 text-red-700 border border-red-300';
-      p.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-500"></span> Offline';
+      p.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-red-500 text-white border-2 border-red-300 shadow-[0_2px_0_#B91C1C]';
+      p.innerHTML = '<span class="w-2 h-2 rounded-full bg-white"></span> Offline';
     }
   });
 
