@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="E-Absensi">
-  <title>E-Absensi Digital | UPTD SDN 271 Mario</title>
+  <title>E-Absensi Kelas Digital | UPTD SDN 271 Mario</title>
 
   <!-- PWA Manifest Embedded via Data URI (1-File PWA Ready) -->
   <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22E-Absensi%20UPTD%20SDN%20271%20Mario%22%2C%22short_name%22%3A%22E-Absensi%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F7F4EC%22%2C%22theme_color%22%3A%22%232563EB%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1MTIgNTEyJz48cmVjdCB3aWR0aD0nNTEyJyBoZWlnaHQ9JzUxMicgcng9JzExMCcgZmlsbD0nIzI1NjNFQicvPjxyZWN0IHg9JzQ0JyB5PSc0NCcgd2lkdGg9JzQyNCcgaGVpZ2h0PSc0MjQnIHJ4PSc4NCcgZmlsbD0nIzFENDhENycvPjxyZWN0IHg9Jzk2JyB5PSc5Nicgd2lkdGg9JzEzNicgaGVpZ2h0PScxMzYnIHJ4PScyOCcgZmlsbD0nI0ZBQ0MxNScvPjxyZWN0IHg9JzI4MCcgeT0nOTYnIHdpZHRoPScxMzYnIGhlaWdodD0nMTM2JyByeD0nMjgnIGZpbGw9JyNGRkZGRkYnLz48cmVjdCB4PSc5NicgeT0nMjgwJyB3aWR0aD0nMTM2JyBoZWlnaHQ9JzEzNicgcng9JzI4JyBmaWxsPScjRkZGRkZGJy8%2BPHJlY3QgeD0nMjgwJyB5PScyODAnIHdpZHRoPScxMzYnIGhlaWdodD0nMTM2JyByeD0nMjgnIGZpbGw9JyMxNkEzNEEnLz48L3N2Zz4%3D%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
@@ -822,6 +822,7 @@
               <table id="tableRekapBulanan" class="w-full text-left border-collapse text-xs">
                 <thead id="theadRekapBulanan"></thead>
                 <tbody id="tbodyRekapBulanan" class="divide-y divide-[#F0EBE1]"></tbody>
+                <tfoot id="tfootRekapBulanan"></tfoot>
               </table>
             </div>
           </div>
@@ -3129,6 +3130,7 @@
 
       if (!lastRekapData.rows.length) {
         document.getElementById('tbodyRekapBulanan').innerHTML = `<tr><td colspan="${days + 7}" class="p-8 text-center text-slate-400 font-bold">Belum ada data siswa untuk direkap.</td></tr>`;
+        document.getElementById('tfootRekapBulanan').innerHTML = '';
         return;
       }
 
@@ -3147,6 +3149,41 @@
           <td class="p-2 text-center font-mono font-extrabold">${r.persen}%</td>
         </tr>`;
       }).join('');
+
+      // Hitung baris total jumlah kehadiran di bawah daftar siswa
+      let totalH = 0, totalI = 0, totalS = 0, totalA = 0;
+      const dailyHadir = {};
+      for (let d = 1; d <= days; d++) dailyHadir[d] = 0;
+
+      lastRekapData.rows.forEach(r => {
+        totalH += r.H;
+        totalI += r.I;
+        totalS += r.S;
+        totalA += r.A;
+        for (let d = 1; d <= days; d++) {
+          if (r.days[d] === 'H') dailyHadir[d]++;
+        }
+      });
+
+      const grandTotal = totalH + totalI + totalS + totalA;
+      const totalPersen = grandTotal ? Math.round((totalH / grandTotal) * 100) : 0;
+
+      let footDayCells = '';
+      for (let d = 1; d <= days; d++) {
+        footDayCells += `<td class="p-1.5 text-center font-mono font-extrabold ${dailyHadir[d] > 0 ? 'text-green-700' : 'text-slate-300'}">${dailyHadir[d]}</td>`;
+      }
+
+      document.getElementById('tfootRekapBulanan').innerHTML = `
+        <tr class="bg-[#FAF8F5] border-t-2 border-[#E5DFD3] font-extrabold text-slate-800">
+          <td class="p-2.5 sticky left-0 bg-[#FAF8F5] z-10 whitespace-nowrap uppercase text-[11px] text-blue-700">Jumlah Kehadiran</td>
+          <td class="p-2 text-center font-mono text-[11px] text-slate-500" title="Total Siswa">${lastRekapData.rows.length}</td>
+          ${footDayCells}
+          <td class="p-2 text-center font-mono font-extrabold text-green-700 bg-green-100/70">${totalH}</td>
+          <td class="p-2 text-center font-mono font-extrabold text-sky-700 bg-sky-100/70">${totalI}</td>
+          <td class="p-2 text-center font-mono font-extrabold text-yellow-700 bg-yellow-100/70">${totalS}</td>
+          <td class="p-2 text-center font-mono font-extrabold text-red-700 bg-red-100/70">${totalA}</td>
+          <td class="p-2 text-center font-mono font-extrabold text-blue-700 bg-blue-50">${totalPersen}%</td>
+        </tr>`;
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Gagal Memuat Rekap', text: String(err.message || err) });
     } finally {
@@ -3162,6 +3199,22 @@
       obj.Hadir = r.H; obj.Izin = r.I; obj.Sakit = r.S; obj.Alpa = r.A; obj.Persen = r.persen + '%';
       return obj;
     });
+
+    // Tambahkan baris ringkasan Jumlah Kehadiran di akhir file Excel
+    let totalH = 0, totalI = 0, totalS = 0, totalA = 0;
+    const summaryRow = { NISN: '', Nama: 'JUMLAH KEHADIRAN', Kelas: `${lastRekapData.rows.length} Siswa` };
+    for (let d = 1; d <= lastRekapData.daysInMonth; d++) {
+      summaryRow['Tgl_' + d] = lastRekapData.rows.filter(r => r.days[d] === 'H').length;
+    }
+    lastRekapData.rows.forEach(r => { totalH += r.H; totalI += r.I; totalS += r.S; totalA += r.A; });
+    const grandTotal = totalH + totalI + totalS + totalA;
+    summaryRow.Hadir = totalH;
+    summaryRow.Izin = totalI;
+    summaryRow.Sakit = totalS;
+    summaryRow.Alpa = totalA;
+    summaryRow.Persen = (grandTotal ? Math.round((totalH / grandTotal) * 100) : 0) + '%';
+    rows.push(summaryRow);
+
     const ws = XLSX.utils.json_to_sheet(rows);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Rekap_Bulanan');
