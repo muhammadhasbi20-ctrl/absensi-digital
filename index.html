@@ -260,7 +260,7 @@
           <span class="inline-block px-3.5 py-1 rounded-full bg-yellow-300 border-2 border-yellow-400 text-slate-900 text-[11px] font-extrabold uppercase tracking-wider mb-1.5 shadow-[0_2px_0_#CA8A04]">
             Sistem Absensi Digital
           </span>
-          <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight">UPTD SDN 271 MARIO</h1>
+          <h1 id="loginSchoolTitle" class="text-2xl font-extrabold text-slate-800 tracking-tight">UPTD SDN 271 MARIO</h1>
           <p class="text-xs font-semibold text-slate-500 mt-0.5">Silakan masuk sesuai peran akun Anda</p>
         </div>
 
@@ -364,7 +364,7 @@
           </div>
           <div class="sidebar-text min-w-0">
             <h2 class="text-sm font-extrabold tracking-tight leading-tight truncate drop-shadow-sm">E-ABSENSI</h2>
-            <p class="text-[10px] font-bold text-blue-100 truncate">UPTD SDN 271 MARIO</p>
+            <p id="sidebarSchoolName" class="text-[10px] font-bold text-blue-100 truncate">UPTD SDN 271 MARIO</p>
           </div>
         </div>
         <button onclick="toggleMobileSidebar(false)" class="lg:hidden w-8 h-8 rounded-xl bg-blue-800 text-white flex items-center justify-center">
@@ -1255,7 +1255,7 @@
             <div id="studentDigitalCard" class="tactile-card overflow-hidden rounded-3xl border-4 border-blue-600 shadow-[0_8px_0_#1E40AF]">
               <div class="toy-header-bar text-white p-5 text-center relative">
                 <p class="text-[10px] font-extrabold uppercase tracking-widest text-yellow-300">Kartu Pelajar Digital</p>
-                <h3 class="text-lg font-extrabold mt-0.5">UPTD SDN 271 MARIO</h3>
+                <h3 id="cardSchoolName" class="text-lg font-extrabold mt-0.5">UPTD SDN 271 MARIO</h3>
               </div>
               <div class="p-6 bg-white flex flex-col items-center text-center space-y-4">
                 <div class="p-3 rounded-2xl bg-[#FAF8F5] border-2 border-[#E5DFD3]">
@@ -1268,6 +1268,109 @@
                 </div>
                 <button onclick="downloadMyCardPng()" class="btn-tactile w-full py-3 rounded-2xl bg-green-600 text-white text-xs font-extrabold shadow-[0_4px_0_#15803D]">
                   <i class="fas fa-download mr-1.5"></i>Unduh QR Code Saya
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW: SETTING & KONFIGURASI ==================== -->
+        <div id="view-setting" class="page-view hidden space-y-6 fade-in">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Identitas & Profil Sekolah -->
+            <div class="tactile-card p-5 space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="toy-icon-tile w-11 h-11 bg-blue-600 text-white flex items-center justify-center shrink-0">
+                  <i class="fas fa-school text-lg"></i>
+                </div>
+                <div>
+                  <h3 class="text-base font-extrabold text-slate-800">Identitas &amp; Profil Sekolah</h3>
+                  <p class="text-xs text-slate-500">Informasi ini tampil pada header aplikasi, kartu pelajar, dan kop laporan.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Nama Sekolah *</label>
+                  <input id="cfgNamaSekolah" type="text" placeholder="UPTD SDN 271 MARIO" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border-2 border-[#E5DFD3] text-sm font-bold text-slate-800">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">NPSN</label>
+                  <input id="cfgNpsn" type="text" placeholder="4030XXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border-2 border-[#E5DFD3] text-sm font-mono font-bold">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Tahun Ajaran Aktif</label>
+                  <input id="cfgTahunAjaran" type="text" placeholder="2025/2026" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border-2 border-[#E5DFD3] text-sm font-mono font-bold">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Nama Kepala Sekolah</label>
+                  <input id="cfgKepsek" type="text" placeholder="Nama lengkap & gelar" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border-2 border-[#E5DFD3] text-sm font-semibold">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">NIP Kepala Sekolah</label>
+                  <input id="cfgNipKepsek" type="text" placeholder="19XXXXXXXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border-2 border-[#E5DFD3] text-sm font-mono font-semibold">
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Alamat Sekolah</label>
+                  <input id="cfgAlamat" type="text" placeholder="Alamat lengkap sekolah..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border-2 border-[#E5DFD3] text-sm font-semibold">
+                </div>
+              </div>
+            </div>
+
+            <!-- Konfigurasi Sistem & Pemindai -->
+            <div class="space-y-6">
+              <div class="tactile-card p-5 space-y-4">
+                <div class="flex items-center gap-3">
+                  <div class="toy-icon-tile w-11 h-11 bg-orange-500 text-white flex items-center justify-center shrink-0">
+                    <i class="fas fa-gears text-lg"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-base font-extrabold text-slate-800">Konfigurasi Sistem Absensi</h3>
+                    <p class="text-xs text-slate-500">Pengaturan perilaku pemindaian QR dan kartu digital.</p>
+                  </div>
+                </div>
+
+                <div class="space-y-3 pt-1">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl bg-[#FAF8F5] border-2 border-[#E5DFD3] cursor-pointer">
+                    <div>
+                      <p class="text-xs font-extrabold text-slate-800">Suara Beep Saat Scan QR</p>
+                      <p class="text-[11px] text-slate-500">Bunyikan indikator audio saat berhasil/gagal scan</p>
+                    </div>
+                    <input id="cfgSoundBeep" type="checkbox" class="w-5 h-5 accent-blue-600">
+                  </label>
+
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl bg-[#FAF8F5] border-2 border-[#E5DFD3] cursor-pointer">
+                    <div>
+                      <p class="text-xs font-extrabold text-slate-800">Izinkan Siswa Unduh Kartu QR</p>
+                      <p class="text-[11px] text-slate-500">Tampilkan tombol unduh PNG di portal siswa</p>
+                    </div>
+                    <input id="cfgAllowStudentDownload" type="checkbox" class="w-5 h-5 accent-blue-600">
+                  </label>
+
+                  <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border-2 border-[#E5DFD3] flex items-center justify-between gap-3">
+                    <div>
+                      <p class="text-xs font-extrabold text-slate-800">Jeda Anti-Duplikat Scan (Detik)</p>
+                      <p class="text-[11px] text-slate-500">Mencegah pemindaian berulang dalam jeda singkat</p>
+                    </div>
+                    <input id="cfgScanCooldown" type="number" min="1" max="15" value="2" class="w-20 px-3 py-2 rounded-xl bg-white border-2 border-[#E5DFD3] text-sm font-mono font-extrabold text-center">
+                  </div>
+                </div>
+
+                <button onclick="saveAppSettings()" class="btn-tactile w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-[0_4px_0_#1E40AF] flex items-center justify-center gap-2">
+                  <i class="fas fa-save"></i>
+                  <span>Simpan Semua Konfigurasi</span>
+                </button>
+              </div>
+
+              <!-- Backup & Status Koneksi -->
+              <div class="tactile-card p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-extrabold text-slate-800"><i class="fas fa-database text-green-600 mr-2"></i>Cadangan Data (Backup)</h3>
+                  <span id="cfgModeBadge" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-blue-100 text-blue-700 border border-blue-300">Firebase Cloud</span>
+                </div>
+                <p class="text-xs text-slate-500">Unduh salinan data master (Kelas, Siswa, Guru, Jadwal, dan Hari Libur) dalam format JSON.</p>
+                <button onclick="exportBackupJson()" class="btn-tactile w-full py-2.5 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-extrabold shadow-[0_3px_0_#15803D]">
+                  <i class="fas fa-file-arrow-down mr-1.5"></i>Unduh Backup JSON
                 </button>
               </div>
             </div>
@@ -1448,6 +1551,17 @@
   let currentQrType = 'datang';
   let lastScanTime = 0;
   let deferredPwaPrompt = null;
+  let appSettings = {
+    nama_sekolah: 'UPTD SDN 271 MARIO',
+    npsn: '',
+    tahun_ajaran: '2025/2026',
+    kepsek: '',
+    nip_kepsek: '',
+    alamat: 'Mario, Sulawesi Selatan',
+    sound_beep: true,
+    allow_student_download: true,
+    scan_cooldown: 2
+  };
 
   const HARI_LIST = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
   const DAY_INDEX_MAP = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -1497,6 +1611,7 @@
   }
 
   function playBeep(success = true) {
+    if (appSettings && appSettings.sound_beep === false) return;
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
       const osc = ctx.createOscillator();
@@ -1605,6 +1720,7 @@
         Sabtu: { aktif: true, masuk: '07:00', terlambat: '07:30', pulang: '12:00' },
         Minggu: { aktif: false, masuk: '07:00', terlambat: '07:30', pulang: '12:00' }
       },
+      pengaturan: { ...appSettings },
       alumni: [
         { tahun_lulus: '2025', nama: 'M. Iqbal Maulana', nisn: '1122334455', kelas_terakhir: '6A', jk: 'L', tgl_lahir: '2013-02-11', no_hp: '081299887766', alamat: 'Mario Selatan' }
       ]
@@ -1614,6 +1730,33 @@
 
   // ==================== DATA LAYER ABSTRACTION (FIREBASE FIRESTORE & AUTH vs PREVIEW) ====================
   const DB = {
+    async getPengaturan() {
+      if (IS_PREVIEW) return { ...appSettings, ...PreviewMem.pengaturan };
+      const snap = await getDoc(doc(fsDb, 'pengaturan', 'sekolah'));
+      if (snap.exists()) return { ...appSettings, ...snap.data() };
+      return { ...appSettings };
+    },
+
+    async savePengaturan(cfg) {
+      const clean = {
+        nama_sekolah: String(cfg.nama_sekolah || 'UPTD SDN 271 MARIO').trim(),
+        npsn: String(cfg.npsn || '').trim(),
+        tahun_ajaran: String(cfg.tahun_ajaran || '2025/2026').trim(),
+        kepsek: String(cfg.kepsek || '').trim(),
+        nip_kepsek: String(cfg.nip_kepsek || '').trim(),
+        alamat: String(cfg.alamat || '').trim(),
+        sound_beep: cfg.sound_beep !== false,
+        allow_student_download: cfg.allow_student_download !== false,
+        scan_cooldown: Math.max(1, Math.min(15, Number(cfg.scan_cooldown) || 2))
+      };
+      if (IS_PREVIEW) {
+        PreviewMem.pengaturan = { ...clean };
+        return clean;
+      }
+      await setDoc(doc(fsDb, 'pengaturan', 'sekolah'), clean, { merge: true });
+      return clean;
+    },
+
     async loginUser(payload) {
       if (IS_PREVIEW) {
         if (payload.type === 'siswa') {
@@ -1639,7 +1782,6 @@
         const nisnClean = String(payload.nisn).trim();
         const snap = await getDoc(doc(fsDb, 'siswa', sanitizeDocId(nisnClean)));
         if (!snap.exists()) {
-          // Fallback query jika doc ID berbeda dengan field nisn
           const qSnap = await getDocs(query(collection(fsDb, 'siswa'), where('nisn', '==', nisnClean)));
           if (qSnap.empty) return { success: false, message: 'NISN tidak terdaftar di database.' };
           const d = qSnap.docs[0].data();
@@ -1791,7 +1933,6 @@
         return cleanRows.length;
       }
 
-      // Firestore batch maksimal 500 operasi per batch
       for (let i = 0; i < cleanRows.length; i += 450) {
         const chunk = cleanRows.slice(i, i + 450);
         const batch = writeBatch(fsDb);
@@ -1988,7 +2129,6 @@
       const nowTime = new Date().toTimeString().slice(0, 5);
       const dayName = getTodayDayName();
 
-      // Cek Hari Libur & Jadwal Dinamis
       const [liburList, jadwalMap] = await Promise.all([this.getHariLibur(), this.getKonfigurasiJadwal()]);
       const todayHoliday = liburList.find(h => h.tanggal === today);
       if (todayHoliday) {
@@ -1998,7 +2138,6 @@
       const jadwalHari = jadwalMap[dayName] || { aktif: true, masuk: '07:00', terlambat: '07:30', pulang: '12:30' };
       const batasTerlambat = jadwalHari.terlambat || '07:30';
 
-      // Cari siswa berdasarkan NISN
       let siswa = null;
       const nisnClean = String(nisn).trim();
       if (IS_PREVIEW) {
@@ -2009,7 +2148,6 @@
       }
       if (!siswa) return { success: false, message: 'NISN tidak terdaftar!' };
 
-      // Cek apakah sudah ada record hari ini
       let rec = null;
       const absDocId = sanitizeDocId(`${today}_${siswa.nisn}`);
       if (IS_PREVIEW) {
@@ -2442,7 +2580,8 @@
       { id: 'kelola-absen', label: 'Kelola Absen', icon: 'fa-sliders' },
       { id: 'manajemen-kelas', label: 'Manajemen Kelas', icon: 'fa-door-open' },
       { id: 'daftar-hadir', label: 'Daftar Hadir', icon: 'fa-clipboard-check' },
-      { id: 'absensi-sholat', label: 'Absensi Sholat', icon: 'fa-mosque' }
+      { id: 'absensi-sholat', label: 'Absensi Sholat', icon: 'fa-mosque' },
+      { id: 'setting', label: 'Setting & Konfigurasi', icon: 'fa-gear' }
     ],
     guru: [
       { id: 'dashboard', label: 'Dashboard', icon: 'fa-house' },
@@ -2486,7 +2625,8 @@
       document.getElementById('rekapSholatBulan').value = now.getMonth() + 1;
       document.getElementById('rekapSholatTahun').value = now.getFullYear();
 
-      allKelas = await DB.getKelasList();
+      [allKelas, appSettings] = await Promise.all([DB.getKelasList(), DB.getPengaturan()]);
+      applyAppSettingsToUI();
       populateKelasDropdowns();
       buildSidebar();
       hideLoading();
@@ -2495,6 +2635,17 @@
       hideLoading();
       Swal.fire({ icon: 'error', title: 'Gagal Memuat Aplikasi', text: String(err.message || err) });
     }
+  }
+
+  function applyAppSettingsToUI() {
+    const nama = appSettings.nama_sekolah || 'UPTD SDN 271 MARIO';
+    document.title = `E-Absensi — ${nama}`;
+    const elLogin = document.getElementById('loginSchoolTitle');
+    const elSide = document.getElementById('sidebarSchoolName');
+    const elCard = document.getElementById('cardSchoolName');
+    if (elLogin) elLogin.textContent = nama.toUpperCase();
+    if (elSide) elSide.textContent = nama.toUpperCase();
+    if (elCard) elCard.textContent = nama.toUpperCase();
   }
 
   function buildSidebar() {
@@ -2588,38 +2739,39 @@
       case 'daftar-hadir': loadAbsenManualList(); break;
       case 'absensi-sholat': loadAbsensiSholat(); break;
       case 'kartu-saya': renderKartuSaya(); break;
+      case 'setting': loadSettingPage(); break;
     }
   }
 
   // ==================== DASHBOARD ====================
   async function loadDashboard() {
-    document.getElementById('dashAdminWakel').classList.add('hidden');
-    document.getElementById('dashGuru').classList.add('hidden');
-    document.getElementById('dashSiswa').classList.add('hidden');
-
+    ['dashAdminWakel', 'dashGuru', 'dashSiswa'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    showLoading('Memuat ringkasan...');
     try {
+      const today = getTodayStr();
       if (currentUser.role === 'admin' || currentUser.role === 'wakel') {
         document.getElementById('dashAdminWakel').classList.remove('hidden');
         document.getElementById('dashQuickAccess').classList.toggle('hidden', currentUser.role === 'wakel');
-        const stats = await DB.getDashboardStats('', getTodayStr());
+        const stats = await DB.getDashboardStats('', today);
         document.getElementById('statTotalSiswa').textContent = stats.totalSiswa;
         document.getElementById('statHadir').textContent = stats.hadir;
         document.getElementById('statIzin').textContent = stats.izin;
         document.getElementById('statSakit').textContent = stats.sakit;
         document.getElementById('statAlpa').textContent = stats.alpa;
 
+        const holEl = document.getElementById('dashHolidayBanner');
         if (stats.holiday) {
-          document.getElementById('dashHolidayBanner').classList.remove('hidden');
+          holEl.classList.remove('hidden');
           document.getElementById('dashHolidayText').textContent = stats.holiday.keterangan;
         } else {
-          document.getElementById('dashHolidayBanner').classList.add('hidden');
+          holEl.classList.add('hidden');
         }
-        renderAttendanceChart(stats.perKelas || []);
+        renderDashboardChart(stats.perKelas);
       } else if (currentUser.role === 'guru') {
         document.getElementById('dashGuru').classList.remove('hidden');
         document.getElementById('guruWelcomeName').textContent = `Selamat Datang, ${currentUser.nama}`;
-        const k = document.getElementById('guruDashKelasSelect').value;
-        const stats = await DB.getDashboardStats(k, getTodayStr());
+        const kls = document.getElementById('guruDashKelasSelect').value;
+        const stats = await DB.getDashboardStats(kls, today);
         document.getElementById('gStatTotal').textContent = stats.totalSiswa;
         document.getElementById('gStatHadir').textContent = stats.hadir;
         document.getElementById('gStatIzinSakit').textContent = stats.izin + stats.sakit;
@@ -2628,47 +2780,52 @@
         document.getElementById('dashSiswa').classList.remove('hidden');
         document.getElementById('siswaWelcomeName').textContent = `Halo, ${currentUser.nama}!`;
         document.getElementById('siswaWelcomeMeta').textContent = `NISN: ${currentUser.nisn} • Kelas ${currentUser.kelas}`;
-        const res = await DB.getSiswaDashboard(currentUser.nisn);
-        if (res.holiday) {
-          document.getElementById('siswaHolidayBox').classList.remove('hidden');
-          document.getElementById('siswaHolidayDesc').textContent = res.holiday.keterangan;
+        const data = await DB.getSiswaDashboard(currentUser.nisn);
+
+        const holBox = document.getElementById('siswaHolidayBox');
+        if (data.holiday) {
+          holBox.classList.remove('hidden');
+          document.getElementById('siswaHolidayDesc').textContent = data.holiday.keterangan;
         } else {
-          document.getElementById('siswaHolidayBox').classList.add('hidden');
+          holBox.classList.add('hidden');
         }
-        document.getElementById('siswaJamDatang').textContent = res.todayRec?.jam_datang || '--:--';
-        document.getElementById('siswaJamPulang').textContent = res.todayRec?.jam_pulang || '--:--';
-        document.getElementById('siswaStatusHariIni').innerHTML = res.todayRec ? statusBadge(res.todayRec.status) : '<span class="text-slate-500">Belum Absen</span>';
-        document.getElementById('siswaBulanH').textContent = res.monthly.H;
-        document.getElementById('siswaBulanI').textContent = res.monthly.I;
-        document.getElementById('siswaBulanS').textContent = res.monthly.S;
-        document.getElementById('siswaBulanA').textContent = res.monthly.A;
+
+        document.getElementById('siswaJamDatang').textContent = data.todayRec?.jam_datang || '--:--';
+        document.getElementById('siswaJamPulang').textContent = data.todayRec?.jam_pulang || '--:--';
+        const stEl = document.getElementById('siswaStatusHariIni');
+        stEl.textContent = data.todayRec?.status || 'Belum Absen';
+        stEl.className = 'px-3 py-1 rounded-full text-xs font-extrabold ' + (data.todayRec ? 'bg-green-100 text-green-700' : 'bg-slate-200 text-slate-700');
+
+        document.getElementById('siswaBulanH').textContent = data.monthly.H;
+        document.getElementById('siswaBulanI').textContent = data.monthly.I;
+        document.getElementById('siswaBulanS').textContent = data.monthly.S;
+        document.getElementById('siswaBulanA').textContent = data.monthly.A;
       }
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Gagal Memuat Dashboard', text: String(err.message || err) });
+    } finally {
+      hideLoading();
     }
   }
 
-  function renderAttendanceChart(data) {
+  function renderDashboardChart(perKelas) {
     const ctx = document.getElementById('chartKehadiran').getContext('2d');
     if (chartInstance) chartInstance.destroy();
     chartInstance = new Chart(ctx, {
       type: 'bar',
       data: {
-        labels: data.map(d => 'Kelas ' + d.kelas),
+        labels: perKelas.map(x => 'Kelas ' + x.kelas),
         datasets: [
-          { label: 'Hadir', data: data.map(d => d.hadir), backgroundColor: '#16A34A', borderRadius: 10 },
-          { label: 'Izin/Sakit', data: data.map(d => d.izinSakit), backgroundColor: '#FACC15', borderRadius: 10 },
-          { label: 'Alpa/Belum', data: data.map(d => d.alpa), backgroundColor: '#EF4444', borderRadius: 10 }
+          { label: 'Hadir', data: perKelas.map(x => x.hadir), backgroundColor: '#16A34A', borderRadius: 8 },
+          { label: 'Izin / Sakit', data: perKelas.map(x => x.izinSakit), backgroundColor: '#FACC15', borderRadius: 8 },
+          { label: 'Alpa / Belum', data: perKelas.map(x => x.alpa), backgroundColor: '#EF4444', borderRadius: 8 }
         ]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         plugins: { legend: { position: 'bottom', labels: { font: { family: 'Plus Jakarta Sans', weight: 'bold' } } } },
-        scales: {
-          y: { beginAtZero: true, ticks: { stepSize: 1 } },
-          x: { grid: { display: false } }
-        }
+        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
       }
     });
   }
@@ -2681,6 +2838,94 @@
       renderSiswaTable();
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Gagal Memuat Siswa', text: String(err.message || err) });
+    } finally {
+      hideLoading();
+    }
+  }
+
+  // ==================== SETTING & KONFIGURASI ====================
+  async function loadSettingPage() {
+    showLoading('Memuat konfigurasi...');
+    try {
+      appSettings = await DB.getPengaturan();
+      document.getElementById('cfgNamaSekolah').value = appSettings.nama_sekolah || '';
+      document.getElementById('cfgNpsn').value = appSettings.npsn || '';
+      document.getElementById('cfgTahunAjaran').value = appSettings.tahun_ajaran || '';
+      document.getElementById('cfgKepsek').value = appSettings.kepsek || '';
+      document.getElementById('cfgNipKepsek').value = appSettings.nip_kepsek || '';
+      document.getElementById('cfgAlamat').value = appSettings.alamat || '';
+      document.getElementById('cfgSoundBeep').checked = appSettings.sound_beep !== false;
+      document.getElementById('cfgAllowStudentDownload').checked = appSettings.allow_student_download !== false;
+      document.getElementById('cfgScanCooldown').value = appSettings.scan_cooldown || 2;
+
+      const badge = document.getElementById('cfgModeBadge');
+      if (badge) {
+        badge.textContent = IS_PREVIEW ? 'Mode Preview (In-Memory)' : 'Firebase Cloud Aktif';
+      }
+    } catch (err) {
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat Setting', text: String(err.message || err) });
+    } finally {
+      hideLoading();
+    }
+  }
+
+  async function saveAppSettings() {
+    const nama = document.getElementById('cfgNamaSekolah').value.trim();
+    if (!nama) {
+      Swal.fire({ icon: 'warning', title: 'Nama Sekolah Wajib Diisi', text: 'Silakan masukkan nama sekolah.' });
+      return;
+    }
+    showLoading('Menyimpan konfigurasi...');
+    try {
+      appSettings = await DB.savePengaturan({
+        nama_sekolah: nama,
+        npsn: document.getElementById('cfgNpsn').value,
+        tahun_ajaran: document.getElementById('cfgTahunAjaran').value,
+        kepsek: document.getElementById('cfgKepsek').value,
+        nip_kepsek: document.getElementById('cfgNipKepsek').value,
+        alamat: document.getElementById('cfgAlamat').value,
+        sound_beep: document.getElementById('cfgSoundBeep').checked,
+        allow_student_download: document.getElementById('cfgAllowStudentDownload').checked,
+        scan_cooldown: document.getElementById('cfgScanCooldown').value
+      });
+      applyAppSettingsToUI();
+      Swal.fire({ icon: 'success', title: 'Konfigurasi Disimpan!', timer: 1300, showConfirmButton: false });
+    } catch (err) {
+      Swal.fire({ icon: 'error', title: 'Gagal Menyimpan', text: String(err.message || err) });
+    } finally {
+      hideLoading();
+    }
+  }
+
+  async function exportBackupJson() {
+    showLoading('Menyiapkan file backup...');
+    try {
+      const [kelas, siswa, guru, jadwal, libur, pengaturan] = await Promise.all([
+        DB.getKelasList(),
+        DB.getSiswaList(),
+        DB.getGuruList(),
+        DB.getKonfigurasiJadwal(),
+        DB.getHariLibur(),
+        DB.getPengaturan()
+      ]);
+      const backupPayload = {
+        exported_at: new Date().toISOString(),
+        pengaturan,
+        kelas,
+        siswa,
+        users_staff: guru,
+        jadwal_harian: jadwal,
+        hari_libur: libur
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Backup_EAbsensi_${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      Swal.fire({ icon: 'error', title: 'Gagal Membuat Backup', text: String(err.message || err) });
     } finally {
       hideLoading();
     }
@@ -2890,7 +3135,7 @@
         doc.setFontSize(7.8);
         doc.text('KARTU PELAJAR DIGITAL', x + cardW / 2, y + 5.2, { align: 'center' });
         doc.setFontSize(8.5);
-        doc.text('UPTD SDN 271 MARIO', x + cardW / 2, y + 10.2, { align: 'center' });
+        doc.text((appSettings.nama_sekolah || 'UPTD SDN 271 MARIO').toUpperCase(), x + cardW / 2, y + 10.2, { align: 'center' });
 
         doc.setDrawColor(226, 232, 240);
         doc.setLineWidth(0.4);
@@ -3540,7 +3785,8 @@
         { fps: 10, qrbox: { width: 220, height: 220 } },
         (decodedText) => {
           const now = Date.now();
-          if (now - lastScanTime < 2200) return;
+          const cooldownMs = (Number(appSettings.scan_cooldown) || 2) * 1000;
+          if (now - lastScanTime < cooldownMs) return;
           lastScanTime = now;
           processQrScan(decodedText);
         }
@@ -3808,6 +4054,8 @@
     document.getElementById('cardSiswaNama').textContent = currentUser.nama;
     document.getElementById('cardSiswaNisn').textContent = `NISN: ${currentUser.nisn}`;
     document.getElementById('cardSiswaKelas').textContent = `Kelas ${currentUser.kelas}`;
+    const btnDl = document.querySelector('#view-kartu-saya button[onclick="downloadMyCardPng()"]');
+    if (btnDl) btnDl.classList.toggle('hidden', appSettings.allow_student_download === false);
     try {
       renderQrToCanvas(document.getElementById('myQrCanvas'), String(currentUser.nisn), 200);
     } catch (err) {
@@ -3835,7 +4083,7 @@
     hapusKelas, setAbsenMode, setQrType, startQrScanner, stopQrScanner, handleQuickNisnScan,
     loadAbsenManualList, tandaiSemuaHadir, simpanAbsenManual, showSholatInput, loadRekapSholatView,
     onSholatFilterChange, sholatTandaiSemua, submitAbsensiSholatFront, loadRekapSholatData,
-    exportRekapSholatExcel, downloadMyCardPng, closeModal
+    exportRekapSholatExcel, downloadMyCardPng, closeModal, saveAppSettings, exportBackupJson
   });
 
   // ==================== BOOTSTRAP ====================
