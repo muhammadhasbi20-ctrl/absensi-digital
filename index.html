@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#FACC15">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>Absensi Kelas Digital | UPTD SDN 271 Mario</title>
+  <title>E-Absensi Kelas Digital | UPTD SDN 271 MARIO</title>
 
   <!-- PWA Web App Manifest via Data URI (Single-File Mandate) -->
   <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22E-Absensi%20Kelas%20Digital%20%7C%20UPTD%20SDN%20271%20Mario%22%2C%22short_name%22%3A%22E-Absensi%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FFFDF7%22%2C%22theme_color%22%3A%22%23FACC15%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520192%2520192'%253E%253Crect%2520width%3D'192'%2520height%3D'192'%2520rx%3D'40'%2520fill%3D'%2523FACC15'%2520stroke%3D'%2523111827'%2520stroke-width%3D'10'%2F%253E%253Ctext%2520x%3D'96'%2520y%3D'125'%2520font-size%3D'95'%2520text-anchor%3D'middle'%2520fill%3D'%2523111827'%253E%25E2%259A%25A1%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
@@ -531,6 +531,27 @@
               <span class="self-start sm:self-auto px-3 py-1 rounded-xl bg-[#FACC15] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-xs font-extrabold text-[#111827]">
                 <i class="fas fa-bolt mr-1"></i> Statistik Real-Time
               </span>
+            </div>
+
+            <!-- Onboarding Hint when DB is empty (Admin) -->
+            <div id="dashOnboardingBanner" class="hidden tactile-card p-4 bg-[#FEF9C3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="toy-icon-tile w-11 h-11 bg-[#FACC15] text-[#111827] flex items-center justify-center shrink-0">
+                  <i class="fas fa-rocket text-lg"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-extrabold text-[#111827]">Database Sekolah Masih Kosong</p>
+                  <p class="text-xs font-bold text-gray-700">Mulai dengan menambahkan daftar kelas di Manajemen Kelas, lalu tambahkan atau impor data siswa.</p>
+                </div>
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="navigateTo('manajemen-kelas')" class="btn-tactile px-3.5 py-2 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold">
+                  <i class="fas fa-door-open mr-1"></i>Tambah Kelas
+                </button>
+                <button onclick="navigateTo('data-siswa')" class="btn-tactile px-3.5 py-2 rounded-xl bg-[#4ADE80] text-[#111827] text-xs font-extrabold">
+                  <i class="fas fa-user-plus mr-1"></i>Data Siswa
+                </button>
+              </div>
             </div>
 
             <!-- 5 Neo-Brutalism Folder-Tab Stat Cards -->
@@ -1172,12 +1193,18 @@
           <!-- Panel QR Scanner -->
           <div id="panelAbsenQR" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="tactile-card p-5 space-y-4">
-              <div class="flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="text-base font-extrabold text-[#111827]">Pemindai QR Absensi</h3>
                 <div class="flex rounded-xl bg-[#FFFDF7] p-1 border-2 border-[#111827] gap-1">
                   <button id="qrTypeDatang" onclick="setQrType('datang')" class="theme-accent-bg px-3 py-1 rounded-lg bg-[#4ADE80] text-[#111827] border border-[#111827] text-xs font-extrabold">Datang</button>
                   <button id="qrTypePulang" onclick="setQrType('pulang')" class="px-3 py-1 rounded-lg text-gray-600 text-xs font-extrabold">Pulang</button>
                 </div>
+              </div>
+
+              <!-- Camera Selector (Ditampilkan saat perangkat memiliki >1 kamera) -->
+              <div id="cameraSelectWrap" class="hidden">
+                <label class="block text-[10px] font-extrabold text-[#111827] uppercase mb-1">Pilih Kamera Perangkat</label>
+                <select id="qrCameraSelect" onchange="switchQrCamera()" class="nb-input w-full px-3 py-2 rounded-xl text-xs font-extrabold"></select>
               </div>
 
               <div id="qrReaderWrap" class="rounded-2xl overflow-hidden bg-[#111827] min-h-[260px] flex items-center justify-center relative border-2 border-[#111827] shadow-[3px_3px_0px_#111827]">
@@ -1528,8 +1555,8 @@
                 <div class="space-y-3 pt-1">
                   <label class="flex items-center justify-between p-3.5 rounded-2xl bg-[#FFFDF7] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] cursor-pointer">
                     <div>
-                      <p class="text-xs font-extrabold text-[#111827]">Suara Beep Saat Scan QR</p>
-                      <p class="text-[11px] font-semibold text-gray-600">Bunyikan indikator audio saat berhasil/gagal scan</p>
+                      <p class="text-xs font-extrabold text-[#111827]">Suara Beep &amp; Ucapan Saat Scan QR</p>
+                      <p class="text-[11px] font-semibold text-gray-600">Bunyikan nada indikator &amp; sebutkan nama siswa saat scan</p>
                     </div>
                     <input id="cfgSoundBeep" type="checkbox" class="w-5 h-5 accent-[#111827]">
                   </label>
@@ -1557,16 +1584,22 @@
                 </button>
               </div>
 
-              <!-- Backup & Status Koneksi -->
+              <!-- Backup & Restore Data -->
               <div class="tactile-card p-5 space-y-3">
                 <div class="flex items-center justify-between">
-                  <h3 class="text-sm font-extrabold text-[#111827]"><i class="fas fa-database mr-2"></i>Cadangan Data (Backup)</h3>
+                  <h3 class="text-sm font-extrabold text-[#111827]"><i class="fas fa-database mr-2"></i>Cadangan &amp; Pemulihan Data</h3>
                   <span id="cfgModeBadge" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#4ADE80] text-[#111827] border-2 border-[#111827]">Firebase Cloud</span>
                 </div>
-                <p class="text-xs font-semibold text-gray-600">Unduh salinan data master (Kelas, Siswa, Guru, Jadwal, dan Hari Libur) dalam format JSON.</p>
-                <button onclick="exportBackupJson()" class="btn-tactile theme-accent-bg w-full py-2.5 rounded-xl bg-[#4ADE80] text-[#111827] text-xs font-extrabold">
-                  <i class="fas fa-file-arrow-down mr-1.5"></i>Unduh Backup JSON
-                </button>
+                <p class="text-xs font-semibold text-gray-600">Unduh atau pulihkan salinan data master (Kelas, Siswa, Guru, Jadwal, Hari Libur, dan Pengaturan) dalam format JSON.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button onclick="exportBackupJson()" class="btn-tactile theme-accent-bg w-full py-2.5 rounded-xl bg-[#4ADE80] text-[#111827] text-xs font-extrabold">
+                    <i class="fas fa-file-arrow-down mr-1.5"></i>Unduh Backup JSON
+                  </button>
+                  <button onclick="document.getElementById('restoreBackupFile').click()" class="btn-tactile w-full py-2.5 rounded-xl bg-[#38BDF8] text-[#111827] text-xs font-extrabold">
+                    <i class="fas fa-file-arrow-up mr-1.5"></i>Pulihkan Backup JSON
+                  </button>
+                  <input id="restoreBackupFile" type="file" accept=".json,application/json" class="hidden" onchange="handleRestoreBackupJson(event)">
+                </div>
               </div>
             </div>
           </div>
@@ -1591,7 +1624,7 @@
         </div>
         <div>
           <label class="block text-[11px] font-extrabold text-[#111827] uppercase mb-1">NISN *</label>
-          <input id="sNisn" required class="nb-input w-full px-3.5 py-2.5 rounded-xl text-sm font-mono font-extrabold">
+          <input id="sNisn" required inputmode="numeric" class="nb-input w-full px-3.5 py-2.5 rounded-xl text-sm font-mono font-extrabold">
         </div>
         <div>
           <label class="block text-[11px] font-extrabold text-[#111827] uppercase mb-1">Kelas *</label>
@@ -1743,6 +1776,8 @@
   let sholatRowsCache = [];
   let chartInstance = null;
   let html5QrCode = null;
+  let availableCameras = [];
+  let selectedCameraId = null;
   let currentQrType = 'datang';
   let lastScanTime = 0;
   let lastScannedCode = '';
@@ -1861,28 +1896,24 @@
       wood_bg: popBg
     };
 
-    syncThemeInputsUI();
-  }
-
-  function syncThemeInputsUI() {
-    const t = appSettings.theme || DEFAULT_THEME;
-    const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
-    setVal('pickSidebarBg', t.sidebar_bg);
-    setVal('hexSidebarBg', t.sidebar_bg);
-    setVal('pickAccentBg', t.accent_bg);
-    setVal('hexAccentBg', t.accent_bg);
-    setVal('pickCanvasBg', t.canvas_bg);
-    setVal('hexCanvasBg', t.canvas_bg);
-    setVal('pickWoodBg', t.wood_bg);
-    setVal('hexWoodBg', t.wood_bg);
+    const syncPair = (pickId, hexId, val) => {
+      const p = document.getElementById(pickId);
+      const h = document.getElementById(hexId);
+      if (p) p.value = val;
+      if (h) h.value = val;
+    };
+    syncPair('pickSidebarBg', 'hexSidebarBg', sidebarActive);
+    syncPair('pickAccentBg', 'hexAccentBg', accentBg);
+    syncPair('pickCanvasBg', 'hexCanvasBg', canvasBg);
+    syncPair('pickWoodBg', 'hexWoodBg', popBg);
 
     const lbl = document.getElementById('activeThemeLabel');
-    if (lbl) lbl.textContent = t.name || 'Warna Kustom';
+    if (lbl) lbl.textContent = appSettings.theme.name;
 
-    renderThemePresets();
+    renderThemePresetsGrid();
   }
 
-  function renderThemePresets() {
+  function renderThemePresetsGrid() {
     const grid = document.getElementById('themePresetsGrid');
     if (!grid) return;
     const activeId = (appSettings.theme && appSettings.theme.id) || 'neobrutal';
@@ -1890,26 +1921,28 @@
       const isSelected = activeId === p.id;
       return `
         <button type="button" onclick="selectThemePreset('${p.id}')"
-          class="theme-swatch-btn ${isSelected ? 'selected' : ''} p-3.5 rounded-2xl bg-white border-2 border-[#111827] shadow-[3px_3px_0px_#111827] hover:-translate-x-0.5 hover:-translate-y-0.5 text-left transition-all flex items-center justify-between gap-3">
+          class="theme-swatch-btn ${isSelected ? 'selected' : ''} text-left p-3.5 rounded-2xl border-2 border-[#111827] bg-white shadow-[3px_3px_0px_#111827] transition-all flex items-center justify-between gap-2.5">
           <div class="min-w-0">
             <p class="text-xs font-extrabold text-[#111827] truncate">${escapeHtml(p.name)}</p>
-            <p class="text-[10px] font-mono font-bold text-gray-600 mt-0.5">${p.sidebar_bg} &bull; ${p.accent_bg}</p>
+            <div class="flex items-center gap-1.5 mt-2">
+              <span class="w-5 h-5 rounded-md border-2 border-[#111827]" style="background:${p.sidebar_bg}" title="Pill Menu"></span>
+              <span class="w-5 h-5 rounded-md border-2 border-[#111827]" style="background:${p.accent_bg}" title="Aksen"></span>
+              <span class="w-5 h-5 rounded-md border-2 border-[#111827]" style="background:${p.canvas_bg}" title="Kanvas"></span>
+              <span class="w-5 h-5 rounded-md border-2 border-[#111827]" style="background:${p.wood_bg}" title="Badge Pop"></span>
+            </div>
           </div>
-          <div class="flex items-center -space-x-1.5 shrink-0">
-            <span class="w-5 h-5 rounded-full border-2 border-[#111827]" style="background:${p.sidebar_bg}"></span>
-            <span class="w-5 h-5 rounded-full border-2 border-[#111827]" style="background:${p.accent_bg}"></span>
-            <span class="w-5 h-5 rounded-full border-2 border-[#111827]" style="background:${p.wood_bg}"></span>
-            <span class="w-5 h-5 rounded-full border-2 border-[#111827]" style="background:${p.canvas_bg}"></span>
-          </div>
+          <span class="w-6 h-6 rounded-full border-2 border-[#111827] flex items-center justify-center shrink-0 ${isSelected ? 'bg-[#4ADE80] text-[#111827]' : 'bg-white text-transparent'}">
+            <i class="fas fa-check text-[10px]"></i>
+          </span>
         </button>
       `;
     }).join('');
   }
 
   function selectThemePreset(presetId) {
-    const preset = THEME_PRESETS.find(p => p.id === presetId);
-    if (!preset) return;
-    applyTheme({ ...preset });
+    const found = THEME_PRESETS.find(p => p.id === presetId);
+    if (!found) return;
+    applyTheme({ ...found });
     if (currentPage === 'dashboard' && chartInstance) {
       loadDashboard();
     }
@@ -2753,6 +2786,63 @@
         const total = sholat + tidak + halangan + izin;
         return { nisn: s.nisn, nama: s.nama, sholat, tidak, halangan, izin, persen: total ? Math.round((sholat / total) * 100) : 0 };
       });
+    },
+
+    async restoreBackupData(backup) {
+      if (!backup || typeof backup !== 'object') {
+        throw new Error('Format file backup JSON tidak valid.');
+      }
+
+      if (IS_PREVIEW) {
+        if (Array.isArray(backup.kelas)) PreviewMem.kelas = backup.kelas.map(k => String(k).trim().toUpperCase()).filter(Boolean);
+        if (Array.isArray(backup.siswa)) PreviewMem.siswa = backup.siswa;
+        if (Array.isArray(backup.users_staff)) PreviewMem.users_staff = backup.users_staff;
+        if (backup.jadwal_harian && typeof backup.jadwal_harian === 'object') PreviewMem.jadwal_harian = backup.jadwal_harian;
+        if (Array.isArray(backup.hari_libur)) PreviewMem.hari_libur = backup.hari_libur;
+        if (backup.pengaturan && typeof backup.pengaturan === 'object') PreviewMem.pengaturan = backup.pengaturan;
+        return;
+      }
+
+      if (backup.pengaturan) {
+        await this.savePengaturan(backup.pengaturan);
+      }
+
+      if (Array.isArray(backup.kelas) && backup.kelas.length) {
+        for (let i = 0; i < backup.kelas.length; i += 400) {
+          const chunk = backup.kelas.slice(i, i + 400);
+          const batch = writeBatch(fsDb);
+          chunk.forEach(k => {
+            const cleanK = String(k).trim().toUpperCase();
+            if (cleanK) batch.set(doc(fsDb, 'kelas', sanitizeDocId(cleanK)), { nama_kelas: cleanK }, { merge: true });
+          });
+          await batch.commit();
+        }
+      }
+
+      if (Array.isArray(backup.siswa) && backup.siswa.length) {
+        await this.importSiswaBulk(backup.siswa);
+      }
+
+      if (Array.isArray(backup.users_staff) && backup.users_staff.length) {
+        await this.importGuruBulk(backup.users_staff);
+      }
+
+      if (backup.jadwal_harian && typeof backup.jadwal_harian === 'object') {
+        await this.saveKonfigurasiJadwal(backup.jadwal_harian);
+      }
+
+      if (Array.isArray(backup.hari_libur) && backup.hari_libur.length) {
+        for (let i = 0; i < backup.hari_libur.length; i += 400) {
+          const chunk = backup.hari_libur.slice(i, i + 400);
+          const batch = writeBatch(fsDb);
+          chunk.forEach(l => {
+            if (l.tanggal && l.keterangan) {
+              batch.set(doc(fsDb, 'hari_libur', sanitizeDocId(l.tanggal)), { tanggal: l.tanggal, keterangan: l.keterangan }, { merge: true });
+            }
+          });
+          await batch.commit();
+        }
+      }
     }
   };
 
@@ -2783,6 +2873,17 @@
     return String(str ?? '').replace(/[&<>"']/g, m => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[m]));
+  }
+
+  function formatFriendlyError(err) {
+    const msg = String(err?.message || err || 'Terjadi kesalahan sistem.');
+    if (msg.includes('permission-denied') || msg.includes('Missing or insufficient permissions')) {
+      return 'Akses ditolak oleh aturan keamanan Firestore (Security Rules). Pastikan aturan baca/tulis database sudah dikonfigurasi.';
+    }
+    if (msg.includes('requires an index')) {
+      return 'Query Firestore memerlukan Composite Index. Silakan klik tautan pembuatan indeks di Console atau gunakan filter tanggal yang lebih spesifik.';
+    }
+    return msg;
   }
 
   function showLoading(text = 'Memuat data...') {
@@ -2821,20 +2922,62 @@
     return `<span class="px-2.5 py-1 rounded-full border-2 shadow-[2px_2px_0px_#111827] text-[11px] font-extrabold ${map[st] || 'bg-white text-[#111827] border-[#111827]'}">${escapeHtml(st || '-')}</span>`;
   }
 
-  function playBeep(success = true) {
+  function playBeep(success = true, spokenText = '') {
     if (appSettings.sound_beep === false) return;
     try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = success ? 'sine' : 'sawtooth';
-      osc.frequency.setValueAtTime(success ? 880 : 220, ctx.currentTime);
-      gain.gain.setValueAtTime(0.12, ctx.currentTime);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + (success ? 0.14 : 0.28));
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx();
+      if (ctx.state === 'suspended') ctx.resume();
+
+      const now = ctx.currentTime;
+      if (success) {
+        // Nada ganda (chime sukses: C6 -> E6)
+        const freqs = [1046.5, 1318.5];
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + idx * 0.09);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.09 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.16);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + 0.17);
+        });
+      } else {
+        // Nada peringatan gagal (dua ketukan rendah)
+        [240, 185].forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(f, now + idx * 0.13);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.13);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.13 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.13 + 0.12);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.13);
+          osc.stop(now + idx * 0.13 + 0.13);
+        });
+      }
+      setTimeout(() => ctx.close().catch(() => {}), 500);
     } catch {}
+
+    // Pengucapan suara (Text-to-Speech Bahasa Indonesia)
+    if (spokenText && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(spokenText);
+        utter.lang = 'id-ID';
+        utter.rate = 1.08;
+        utter.pitch = 1.05;
+        setTimeout(() => {
+          window.speechSynthesis.speak(utter);
+        }, 180);
+      } catch {}
+    }
   }
 
   function getUserAllowedClasses() {
@@ -2851,7 +2994,7 @@
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
       try {
         const swCode = `
-          const CACHE_NAME = 'eabsensi-nb-v2';
+          const CACHE_NAME = 'eabsensi-nb-v3';
           self.addEventListener('install', (event) => {
             self.skipWaiting();
           });
@@ -2972,7 +3115,7 @@
       await enterApp();
     } catch (err) {
       hideLoading();
-      Swal.fire({ icon: 'error', title: 'Kesalahan Koneksi', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Kesalahan Koneksi', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     }
   }
 
@@ -2988,7 +3131,7 @@
       cancelButtonText: 'Batal'
     }).then(async res => {
       if (res.isConfirmed) {
-        stopQrScanner();
+        await stopQrScanner();
         if (!IS_PREVIEW && auth && currentUser?.authType === 'firebase_auth') {
           await signOut(auth).catch(() => {});
         }
@@ -3098,7 +3241,7 @@
       navigateTo('dashboard');
     } catch (err) {
       hideLoading();
-      Swal.fire({ icon: 'error', title: 'Gagal Memuat Aplikasi', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat Aplikasi', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     }
   }
 
@@ -3206,7 +3349,13 @@
       case 'kenaikan-kelas': loadKenaikanKelas(); break;
       case 'kelola-absen': loadKelolaAbsen(); break;
       case 'manajemen-kelas': loadManajemenKelas(); break;
-      case 'daftar-hadir': loadAbsenManualList(); break;
+      case 'daftar-hadir':
+        if (!document.getElementById('panelAbsenQR').classList.contains('hidden')) {
+          document.getElementById('quickScanNisn')?.focus();
+        } else {
+          loadAbsenManualList();
+        }
+        break;
       case 'absensi-sholat': loadAbsensiSholat(); break;
       case 'kartu-saya': renderKartuSaya(); break;
       case 'setting': loadSettingPage(); break;
@@ -3228,6 +3377,11 @@
         document.getElementById('statIzin').textContent = stats.izin;
         document.getElementById('statSakit').textContent = stats.sakit;
         document.getElementById('statAlpa').textContent = stats.alpa;
+
+        const onboardEl = document.getElementById('dashOnboardingBanner');
+        if (onboardEl) {
+          onboardEl.classList.toggle('hidden', !(currentUser.role === 'admin' && stats.totalSiswa === 0 && allKelas.length === 0));
+        }
 
         const holEl = document.getElementById('dashHolidayBanner');
         if (stats.holiday) {
@@ -3272,7 +3426,7 @@
         document.getElementById('siswaBulanA').textContent = data.monthly.A;
       }
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Memuat Dashboard', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat Dashboard', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -3349,7 +3503,7 @@
       populateKelasDropdowns();
       renderSiswaTable();
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Memuat Siswa', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat Siswa', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -3376,7 +3530,7 @@
         badge.textContent = IS_PREVIEW ? 'Mode Preview (In-Memory)' : 'Firebase Cloud Aktif';
       }
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Memuat Setting', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat Setting', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -3405,7 +3559,7 @@
       applyAppSettingsToUI();
       Swal.fire({ icon: 'success', title: 'Konfigurasi & Warna Disimpan!', timer: 1300, showConfirmButton: false });
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Menyimpan', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Menyimpan', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -3441,10 +3595,53 @@
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Membuat Backup', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Membuat Backup', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
+  }
+
+  function handleRestoreBackupJson(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        const confirm = await Swal.fire({
+          title: 'Pulihkan Data Backup?',
+          text: `Data kelas (${parsed.kelas?.length || 0}), siswa (${parsed.siswa?.length || 0}), guru (${parsed.users_staff?.length || 0}), dan pengaturan akan dipulihkan.`,
+          icon: 'question',
+          showCancelButton: true,
+          confirmButtonColor: '#4ADE80',
+          cancelButtonColor: '#FFFFFF',
+          confirmButtonText: 'Ya, Pulihkan',
+          cancelButtonText: 'Batal'
+        });
+        if (!confirm.isConfirmed) {
+          e.target.value = '';
+          return;
+        }
+        showLoading('Memulihkan data backup...');
+        await DB.restoreBackupData(parsed);
+        [allKelas, allSiswa, appSettings] = await Promise.all([
+          DB.getKelasList(),
+          DB.getSiswaList(),
+          DB.getPengaturan()
+        ]);
+        applyAppSettingsToUI();
+        populateKelasDropdowns();
+        e.target.value = '';
+        await loadSettingPage();
+        Swal.fire({ icon: 'success', title: 'Pemulihan Berhasil!', text: 'Seluruh data master dari file backup berhasil dimuat.', confirmButtonColor: '#FACC15' });
+      } catch (err) {
+        e.target.value = '';
+        Swal.fire({ icon: 'error', title: 'Gagal Memulihkan Backup', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
+      } finally {
+        hideLoading();
+      }
+    };
+    reader.readAsText(file);
   }
 
   function renderSiswaTable() {
@@ -3510,10 +3707,18 @@
       Swal.fire({ icon: 'warning', title: 'Kelas Belum Tersedia', text: 'Silakan tambahkan kelas terlebih dahulu di menu Manajemen Kelas.', confirmButtonColor: '#FACC15' });
       return;
     }
+    const oldNisn = document.getElementById('sOldNisn').value.trim();
+    const newNisn = document.getElementById('sNisn').value.trim();
+    const isDuplicateNisn = allSiswa.some(s => String(s.nisn) === newNisn && String(s.nisn) !== oldNisn);
+    if (isDuplicateNisn) {
+      Swal.fire({ icon: 'warning', title: 'NISN Sudah Terdaftar', text: `NISN ${newNisn} sudah digunakan oleh siswa lain.`, confirmButtonColor: '#FACC15' });
+      return;
+    }
+
     const payload = {
-      oldNisn: document.getElementById('sOldNisn').value,
+      oldNisn,
       nama: document.getElementById('sNama').value.trim(),
-      nisn: document.getElementById('sNisn').value.trim(),
+      nisn: newNisn,
       kelas: kelasVal,
       jk: document.getElementById('sJK').value,
       tgl_lahir: document.getElementById('sTglLahir').value,
@@ -3530,7 +3735,7 @@
       Swal.fire({ icon: 'success', title: 'Tersimpan!', timer: 1200, showConfirmButton: false });
       await loadSiswa();
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Menyimpan', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Menyimpan', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -3554,7 +3759,7 @@
           await DB.deleteSiswa(nisn);
           await loadSiswa();
         } catch (err) {
-          Swal.fire({ icon: 'error', title: 'Gagal Menghapus', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+          Swal.fire({ icon: 'error', title: 'Gagal Menghapus', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
         } finally {
           hideLoading();
         }
@@ -3590,7 +3795,7 @@
       renderQrToCanvas(document.getElementById('singleQrCanvas'), String(s.nisn), 190);
       openModal('modalQR');
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Membuat QR', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Membuat QR', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     }
   }
 
@@ -3599,7 +3804,9 @@
     const a = document.createElement('a');
     a.download = `QR_${document.getElementById('qrModalNama').textContent}.png`;
     a.href = canvas.toDataURL('image/png');
+    document.body.appendChild(a);
     a.click();
+    document.body.removeChild(a);
   }
 
   async function downloadKartuSiswaBulk() {
@@ -3719,13 +3926,14 @@
       }).then(res => {
         if (res.isConfirmed) {
           window.open(blobUrl, '_blank');
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
         } else {
           setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
         }
       });
     } catch (err) {
       hideLoading();
-      Swal.fire({ icon: 'error', title: 'Gagal Cetak PDF', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Cetak PDF', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     }
   }
 
@@ -3765,7 +3973,8 @@
         Swal.fire({ icon: 'success', title: 'Import Selesai!', text: `${count} data siswa diproses.`, confirmButtonColor: '#FACC15' });
         await loadSiswa();
       } catch (err) {
-        Swal.fire({ icon: 'error', title: 'Gagal Import', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+        e.target.value = '';
+        Swal.fire({ icon: 'error', title: 'Gagal Import', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
       } finally {
         hideLoading();
       }
@@ -3780,7 +3989,7 @@
       allGuru = await DB.getGuruList();
       renderGuruTable();
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Memuat Guru', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat Guru', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -3833,9 +4042,17 @@
 
   async function saveGuruForm(e) {
     e.preventDefault();
+    const oldUsername = document.getElementById('gOldUsername').value.trim();
+    const newUsername = document.getElementById('gUsername').value.trim();
+    const isDuplicateUser = allGuru.some(g => String(g.username).toLowerCase() === newUsername.toLowerCase() && String(g.username).toLowerCase() !== oldUsername.toLowerCase());
+    if (isDuplicateUser) {
+      Swal.fire({ icon: 'warning', title: 'Username Sudah Digunakan', text: `Username "${newUsername}" sudah ada. Gunakan username lain.`, confirmButtonColor: '#FACC15' });
+      return;
+    }
+
     const payload = {
-      oldUsername: document.getElementById('gOldUsername').value,
-      username: document.getElementById('gUsername').value.trim(),
+      oldUsername,
+      username: newUsername,
       password: document.getElementById('gPassword').value.trim(),
       role: document.getElementById('gRole').value,
       kelas: document.getElementById('gKelas').value.trim().toUpperCase()
@@ -3846,7 +4063,7 @@
       closeModal('modalGuru');
       await loadGuru();
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Menyimpan Akun', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Menyimpan Akun', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -3868,7 +4085,7 @@
           await DB.deleteGuru(username);
           await loadGuru();
         } catch (err) {
-          Swal.fire({ icon: 'error', title: 'Gagal Menghapus', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+          Swal.fire({ icon: 'error', title: 'Gagal Menghapus', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
         } finally {
           hideLoading();
         }
@@ -3895,7 +4112,8 @@
         e.target.value = '';
         await loadGuru();
       } catch (err) {
-        Swal.fire({ icon: 'error', title: 'Gagal Import', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+        e.target.value = '';
+        Swal.fire({ icon: 'error', title: 'Gagal Import', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
       } finally {
         hideLoading();
       }
@@ -3933,7 +4151,7 @@
         </tr>
       `).join('');
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Memuat Laporan', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat Laporan', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -4004,44 +4222,48 @@
       });
 
       const grandTotal = totalH + totalI + totalS + totalA;
-      const totalPersen = grandTotal ? Math.round((totalH / grandTotal) * 100) : 0;
+      const avgPersen = grandTotal ? Math.round((totalH / grandTotal) * 100) : 0;
 
-      let footDayCells = '';
+      let footCells = '';
       for (let d = 1; d <= days; d++) {
-        footDayCells += `<td class="p-1.5 text-center font-mono font-extrabold ${dailyHadir[d] > 0 ? 'text-[#111827]' : 'text-gray-400'}">${dailyHadir[d]}</td>`;
+        footCells += `<td class="p-1.5 text-center font-mono font-extrabold text-[#111827] bg-[#FEF9C3]">${dailyHadir[d] || '0'}</td>`;
       }
 
       document.getElementById('tfootRekapBulanan').innerHTML = `
-        <tr class="bg-[#FEF9C3] border-t-2 border-[#111827] font-extrabold text-[#111827]">
-          <td class="p-2.5 sticky left-0 bg-[#FEF9C3] z-10 border-r border-[#111827] whitespace-nowrap uppercase text-[11px]">Jumlah Kehadiran</td>
-          <td class="p-2 text-center font-mono text-[11px]" title="Total Siswa">${lastRekapData.rows.length}</td>
-          ${footDayCells}
-          <td class="p-2 text-center font-mono font-extrabold bg-[#4ADE80] border-l border-[#111827]">${totalH}</td>
-          <td class="p-2 text-center font-mono font-extrabold bg-[#38BDF8]">${totalI}</td>
-          <td class="p-2 text-center font-mono font-extrabold bg-[#FACC15]">${totalS}</td>
-          <td class="p-2 text-center font-mono font-extrabold bg-[#FB7185]">${totalA}</td>
-          <td class="p-2 text-center font-mono font-extrabold bg-[#A3E635]">${totalPersen}%</td>
-        </tr>`;
+        <tr class="bg-[#FEF08A] border-t-2 border-[#111827] font-extrabold text-[#111827]">
+          <td class="p-2.5 sticky left-0 bg-[#FEF08A] z-10 border-r border-[#111827] whitespace-nowrap uppercase tracking-wider">Jumlah</td>
+          <td class="p-2 text-center font-mono text-[11px]">${lastRekapData.rows.length}</td>
+          ${footCells}
+          <td class="p-2 text-center font-mono bg-[#4ADE80] border-l border-[#111827]">${totalH}</td>
+          <td class="p-2 text-center font-mono bg-[#38BDF8]">${totalI}</td>
+          <td class="p-2 text-center font-mono bg-[#FACC15]">${totalS}</td>
+          <td class="p-2 text-center font-mono bg-[#FB7185]">${totalA}</td>
+          <td class="p-2 text-center font-mono">${avgPersen}%</td>
+        </tr>
+      `;
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Memuat Rekap', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat Rekap', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
   }
 
   function exportRekapBulananExcel() {
-    if (!lastRekapData || !lastRekapData.rows.length) return;
-    const rows = lastRekapData.rows.map(r => {
+    if (!lastRekapData || !lastRekapData.rows.length) {
+      return Swal.fire({ icon: 'info', title: 'Kosong', text: 'Muat data rekap terlebih dahulu.', confirmButtonColor: '#FACC15' });
+    }
+    const days = lastRekapData.daysInMonth;
+    const flat = lastRekapData.rows.map(r => {
       const obj = { NISN: r.nisn, Nama: r.nama, Kelas: r.kelas };
-      for (let d = 1; d <= lastRekapData.daysInMonth; d++) obj['Tgl_' + d] = r.days[d] || '';
+      for (let d = 1; d <= days; d++) obj[String(d)] = r.days[d] || '';
       obj.Hadir = r.H; obj.Izin = r.I; obj.Sakit = r.S; obj.Alpa = r.A; obj.Persen = r.persen + '%';
       return obj;
     });
 
+    const summaryRow = { NISN: '', Nama: 'JUMLAH', Kelas: lastRekapData.rows.length };
     let totalH = 0, totalI = 0, totalS = 0, totalA = 0;
-    const summaryRow = { NISN: '', Nama: 'JUMLAH KEHADIRAN', Kelas: `${lastRekapData.rows.length} Siswa` };
-    for (let d = 1; d <= lastRekapData.daysInMonth; d++) {
-      summaryRow['Tgl_' + d] = lastRekapData.rows.filter(r => r.days[d] === 'H').length;
+    for (let d = 1; d <= days; d++) {
+      summaryRow[String(d)] = lastRekapData.rows.filter(r => r.days[d] === 'H').length;
     }
     lastRekapData.rows.forEach(r => { totalH += r.H; totalI += r.I; totalS += r.S; totalA += r.A; });
     const grandTotal = totalH + totalI + totalS + totalA;
@@ -4050,22 +4272,25 @@
     summaryRow.Sakit = totalS;
     summaryRow.Alpa = totalA;
     summaryRow.Persen = (grandTotal ? Math.round((totalH / grandTotal) * 100) : 0) + '%';
-    rows.push(summaryRow);
+    flat.push(summaryRow);
 
-    const ws = XLSX.utils.json_to_sheet(rows);
+    const ws = XLSX.utils.json_to_sheet(flat);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Rekap_Bulanan');
-    XLSX.writeFile(wb, `Rekap_Bulanan_${document.getElementById('rekapBulan').value}_${document.getElementById('rekapTahun').value}.xlsx`);
+    XLSX.writeFile(wb, `Rekap_Bulanan_${document.getElementById('rekapKelas').value || 'Semua'}.xlsx`);
   }
 
   // ==================== KENAIKAN KELAS & ARSIP ====================
   async function loadKenaikanKelas() {
+    showLoading('Memuat data...');
     try {
-      allSiswa = await DB.getSiswaList();
+      [allSiswa, allKelas] = await Promise.all([DB.getSiswaList(), DB.getKelasList()]);
+      populateKelasDropdowns();
       renderNaikKelasList();
-      await loadAlumni();
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Memuat Data', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat Data', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
+    } finally {
+      hideLoading();
     }
   }
 
@@ -4073,27 +4298,30 @@
     const isNaik = tab === 'naik';
     document.getElementById('panelNaikKelas').classList.toggle('hidden', !isNaik);
     document.getElementById('panelAlumni').classList.toggle('hidden', isNaik);
-    document.getElementById('btnTabNaik').className = isNaik
-      ? 'btn-tactile theme-sidebar-bg px-4 py-2.5 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold'
-      : 'btn-tactile px-4 py-2.5 rounded-xl bg-white text-[#111827] text-xs font-extrabold';
-    document.getElementById('btnTabAlumni').className = !isNaik
-      ? 'btn-tactile theme-sidebar-bg px-4 py-2.5 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold'
-      : 'btn-tactile px-4 py-2.5 rounded-xl bg-white text-[#111827] text-xs font-extrabold';
+    const bNaik = document.getElementById('btnTabNaik');
+    const bAlumni = document.getElementById('btnTabAlumni');
+    bNaik.className = isNaik ? 'btn-tactile theme-sidebar-bg px-4 py-2.5 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold' : 'btn-tactile px-4 py-2.5 rounded-xl bg-white text-[#111827] text-xs font-extrabold';
+    bAlumni.className = !isNaik ? 'btn-tactile theme-sidebar-bg px-4 py-2.5 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold' : 'btn-tactile px-4 py-2.5 rounded-xl bg-white text-[#111827] text-xs font-extrabold';
+    if (!isNaik) loadAlumni();
   }
 
   function renderNaikKelasList() {
     const asal = document.getElementById('naikKelasAsal').value;
     const list = allSiswa.filter(s => s.kelas === asal);
-    document.getElementById('naikCountInfo').textContent = `${list.length} siswa di Kelas ${asal}`;
+    document.getElementById('naikCountInfo').textContent = `${list.length} siswa di Kelas ${asal || '-'}`;
     document.getElementById('checkAllNaik').checked = false;
-    document.getElementById('tbodyNaikKelas').innerHTML = list.length ? list.map(s => `
+    const tbody = document.getElementById('tbodyNaikKelas');
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td class="p-8 text-center text-gray-500 font-extrabold">Tidak ada siswa di kelas ini.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = list.map(s => `
       <tr class="hover:bg-[#FEF9C3]/50">
-        <td class="p-3 w-10"><input type="checkbox" value="${escapeHtml(s.nisn)}" class="chk-naik w-4 h-4 accent-[#111827]"></td>
-        <td class="p-3 font-mono text-xs font-bold text-gray-700">${escapeHtml(s.nisn)}</td>
-        <td class="p-3 font-extrabold text-[#111827]">${escapeHtml(s.nama)}</td>
-        <td class="p-3 text-xs font-extrabold text-[#111827]">Kelas ${escapeHtml(s.kelas)}</td>
+        <td class="p-3.5 w-10"><input type="checkbox" value="${escapeHtml(s.nisn)}" class="chk-naik w-4 h-4 accent-[#111827]"></td>
+        <td class="p-3.5 font-mono text-xs font-bold text-gray-700">${escapeHtml(s.nisn)}</td>
+        <td class="p-3.5 font-extrabold text-[#111827]">${escapeHtml(s.nama)}</td>
       </tr>
-    `).join('') : `<tr><td colspan="4" class="p-6 text-center text-gray-500 font-extrabold">Tidak ada siswa di kelas ini.</td></tr>`;
+    `).join('');
   }
 
   function toggleAllNaik(checked) {
@@ -4103,81 +4331,82 @@
   async function eksekusiKenaikanKelas() {
     const selected = [...document.querySelectorAll('.chk-naik:checked')].map(c => c.value);
     const tujuan = document.getElementById('naikKelasTujuan').value;
-    const tahunLulus = document.getElementById('naikTahunLulus').value;
-    if (!selected.length) return Swal.fire({ icon: 'warning', title: 'Pilih Siswa', text: 'Centang minimal satu siswa.', confirmButtonColor: '#FACC15' });
-
-    const confirm = await Swal.fire({
-      title: tujuan === 'ALUMNI' ? 'Arsipkan ke Alumni?' : `Naikkan ke Kelas ${tujuan}?`,
-      text: `${selected.length} siswa terpilih akan diproses.`,
-      icon: 'question',
-      showCancelButton: true,
-      confirmButtonColor: '#F472B6',
-      cancelButtonColor: '#FFFFFF',
-      confirmButtonText: 'Ya, Proses'
-    });
-    if (!confirm.isConfirmed) return;
-
+    const tahun = document.getElementById('naikTahunLulus').value;
+    if (!selected.length) return Swal.fire({ icon: 'warning', title: 'Pilih Siswa', text: 'Centang minimal 1 siswa.', confirmButtonColor: '#FACC15' });
     showLoading('Memproses kenaikan kelas...');
     try {
-      await DB.prosesKenaikanKelas(selected, tujuan, tahunLulus);
+      await DB.prosesKenaikanKelas(selected, tujuan, tahun);
       Swal.fire({ icon: 'success', title: 'Berhasil!', text: `${selected.length} siswa telah diproses.`, confirmButtonColor: '#FACC15' });
       await loadKenaikanKelas();
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Memproses', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Memproses', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
   }
 
   async function loadAlumni() {
-    const tahun = document.getElementById('filterTahunAlumni').value;
-    lastAlumni = await DB.getAlumniList(tahun);
-    document.getElementById('tbodyAlumni').innerHTML = lastAlumni.length ? lastAlumni.map(a => `
-      <tr class="hover:bg-[#FEF9C3]/50">
-        <td class="p-3.5 font-mono font-extrabold text-[#111827]">${escapeHtml(a.tahun_lulus)}</td>
-        <td class="p-3.5 font-mono text-xs text-gray-700 font-bold">${escapeHtml(a.nisn)}</td>
-        <td class="p-3.5 font-extrabold text-[#111827]">${escapeHtml(a.nama)}</td>
-        <td class="p-3.5 font-extrabold text-[#111827]">${escapeHtml(a.kelas_terakhir)}</td>
-        <td class="p-3.5 font-mono text-xs font-bold text-gray-700">${escapeHtml(a.no_hp || '-')}</td>
-      </tr>
-    `).join('') : `<tr><td colspan="5" class="p-8 text-center text-gray-500 font-extrabold">Belum ada arsip alumni.</td></tr>`;
+    const thn = document.getElementById('filterTahunAlumni').value;
+    showLoading('Memuat arsip alumni...');
+    try {
+      lastAlumni = await DB.getAlumniList(thn);
+      const tbody = document.getElementById('tbodyAlumni');
+      if (!lastAlumni.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-gray-500 font-extrabold">Belum ada arsip alumni.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = lastAlumni.map(a => `
+        <tr class="hover:bg-[#FEF9C3]/50">
+          <td class="p-3.5 font-extrabold text-[#111827] font-mono">${escapeHtml(a.tahun_lulus)}</td>
+          <td class="p-3.5 font-mono text-xs font-bold">${escapeHtml(a.nisn)}</td>
+          <td class="p-3.5 font-extrabold text-[#111827]">${escapeHtml(a.nama)}</td>
+          <td class="p-3.5 font-extrabold">${escapeHtml(a.kelas_terakhir)}</td>
+          <td class="p-3.5 font-mono text-xs font-bold">${escapeHtml(a.no_hp || '-')}</td>
+        </tr>
+      `).join('');
+    } catch (err) {
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat Alumni', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
+    } finally {
+      hideLoading();
+    }
   }
 
   function exportAlumniExcel() {
-    if (!lastAlumni.length) return;
+    if (!lastAlumni.length) return Swal.fire({ icon: 'info', title: 'Kosong', text: 'Tidak ada data alumni.', confirmButtonColor: '#FACC15' });
     const ws = XLSX.utils.json_to_sheet(lastAlumni);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Arsip_Alumni');
     XLSX.writeFile(wb, `Arsip_Alumni_${getTodayStr()}.xlsx`);
   }
 
-  // ==================== KELOLA ABSEN (JADWAL & HARI LIBUR) ====================
+  // ==================== KELOLA ABSEN (JADWAL & LIBUR) ====================
   async function loadKelolaAbsen() {
     showLoading('Memuat jadwal & hari libur...');
     try {
       const [jadwal, libur] = await Promise.all([DB.getKonfigurasiJadwal(), DB.getHariLibur()]);
-      document.getElementById('tbodyJadwal').innerHTML = HARI_LIST.map(hari => {
-        const j = jadwal[hari] || { aktif: hari !== 'Minggu', masuk: '07:00', terlambat: '07:30', pulang: '12:30' };
-        return `<tr data-hari="${hari}" class="hover:bg-[#FEF9C3]/40">
-          <td class="p-3 font-extrabold text-[#111827]">${hari}</td>
-          <td class="p-3"><input type="checkbox" class="j-aktif w-4 h-4 accent-[#111827]" ${j.aktif ? 'checked' : ''}></td>
-          <td class="p-3"><input type="time" value="${j.masuk}" class="j-masuk nb-input px-2.5 py-1.5 rounded-xl text-xs font-mono font-extrabold"></td>
-          <td class="p-3"><input type="time" value="${j.terlambat}" class="j-terlambat nb-input px-2.5 py-1.5 rounded-xl text-xs font-mono font-extrabold"></td>
-          <td class="p-3"><input type="time" value="${j.pulang}" class="j-pulang nb-input px-2.5 py-1.5 rounded-xl text-xs font-mono font-extrabold"></td>
-        </tr>`;
+      document.getElementById('tbodyJadwal').innerHTML = HARI_LIST.map(h => {
+        const j = jadwal[h] || { aktif: h !== 'Minggu', masuk: '07:00', terlambat: '07:30', pulang: '12:30' };
+        return `
+          <tr>
+            <td class="p-3 font-extrabold text-[#111827]">${h}</td>
+            <td class="p-3"><input type="checkbox" id="jAktif_${h}" ${j.aktif ? 'checked' : ''} class="w-4 h-4 accent-[#111827]"></td>
+            <td class="p-3"><input type="time" id="jMasuk_${h}" value="${j.masuk}" class="nb-input px-2.5 py-1.5 rounded-xl font-mono text-xs font-bold"></td>
+            <td class="p-3"><input type="time" id="jTelat_${h}" value="${j.terlambat}" class="nb-input px-2.5 py-1.5 rounded-xl font-mono text-xs font-bold"></td>
+            <td class="p-3"><input type="time" id="jPulang_${h}" value="${j.pulang}" class="nb-input px-2.5 py-1.5 rounded-xl font-mono text-xs font-bold"></td>
+          </tr>
+        `;
       }).join('');
 
-      document.getElementById('tbodyLibur').innerHTML = libur.length ? libur.map(l => `
+      const tbodyLibur = document.getElementById('tbodyLibur');
+      tbodyLibur.innerHTML = libur.length ? libur.map(l => `
         <tr class="hover:bg-[#FEF9C3]/40">
           <td class="p-3 font-mono text-xs font-extrabold text-[#111827]">${escapeHtml(l.tanggal)}</td>
           <td class="p-3 font-bold text-[#111827]">${escapeHtml(l.keterangan)}</td>
-          <td class="p-3 text-center">
-            <button onclick="hapusHariLibur('${escapeHtml(l.tanggal)}')" class="btn-tactile w-8 h-8 rounded-xl bg-[#FB7185] text-[#111827]" title="Hapus Libur"><i class="fas fa-trash text-xs"></i></button>
-          </td>
+          <td class="p-3 text-center"><button onclick="hapusHariLibur('${escapeHtml(l.tanggal)}')" class="btn-tactile w-8 h-8 rounded-xl bg-[#FB7185] text-[#111827]"><i class="fas fa-trash text-xs"></i></button></td>
         </tr>
       `).join('') : `<tr><td colspan="3" class="p-6 text-center text-gray-500 font-extrabold">Belum ada hari libur terdaftar.</td></tr>`;
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Memuat Jadwal', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -4185,13 +4414,12 @@
 
   async function saveJadwalHarian() {
     const obj = {};
-    document.querySelectorAll('#tbodyJadwal tr').forEach(tr => {
-      const hari = tr.getAttribute('data-hari');
-      obj[hari] = {
-        aktif: tr.querySelector('.j-aktif').checked,
-        masuk: tr.querySelector('.j-masuk').value,
-        terlambat: tr.querySelector('.j-terlambat').value,
-        pulang: tr.querySelector('.j-pulang').value
+    HARI_LIST.forEach(h => {
+      obj[h] = {
+        aktif: document.getElementById(`jAktif_${h}`).checked,
+        masuk: document.getElementById(`jMasuk_${h}`).value,
+        terlambat: document.getElementById(`jTelat_${h}`).value,
+        pulang: document.getElementById(`jPulang_${h}`).value
       };
     });
     showLoading('Menyimpan jadwal...');
@@ -4199,7 +4427,7 @@
       await DB.saveKonfigurasiJadwal(obj);
       Swal.fire({ icon: 'success', title: 'Jadwal Disimpan!', timer: 1200, showConfirmButton: false });
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Menyimpan Jadwal', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Menyimpan Jadwal', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -4208,15 +4436,14 @@
   async function tambahHariLibur() {
     const tgl = document.getElementById('liburTanggal').value;
     const ket = document.getElementById('liburKeterangan').value.trim();
-    if (!tgl || !ket) return Swal.fire({ icon: 'warning', title: 'Lengkapi Data', text: 'Isi tanggal dan keterangan libur.', confirmButtonColor: '#FACC15' });
-    showLoading('Menambahkan hari libur...');
+    if (!tgl || !ket) return Swal.fire({ icon: 'warning', title: 'Lengkapi Data', text: 'Isi tanggal dan keterangan.', confirmButtonColor: '#FACC15' });
+    showLoading('Menambahkan...');
     try {
       await DB.addHariLibur(tgl, ket);
-      document.getElementById('liburTanggal').value = '';
       document.getElementById('liburKeterangan').value = '';
       await loadKelolaAbsen();
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Menambah Libur', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Menambah Libur', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -4228,7 +4455,7 @@
       await DB.deleteHariLibur(tgl);
       await loadKelolaAbsen();
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Menghapus', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Menghapus Libur', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -4238,112 +4465,151 @@
   async function loadManajemenKelas() {
     showLoading('Memuat daftar kelas...');
     try {
-      [allKelas, allSiswa] = await Promise.all([DB.getKelasList(), DB.getSiswaList()]);
+      allKelas = await DB.getKelasList();
       populateKelasDropdowns();
       const grid = document.getElementById('gridKelasCards');
       if (!allKelas.length) {
-        grid.innerHTML = `<div class="col-span-full tactile-card p-8 text-center text-gray-500 font-extrabold">Belum ada kelas terdaftar. Tambahkan kelas pertama di atas.</div>`;
+        grid.innerHTML = `<div class="col-span-full tactile-card p-8 text-center text-gray-600 font-extrabold">Belum ada kelas terdaftar. Tambahkan kelas pertama Anda di kolom di atas.</div>`;
         return;
       }
-      grid.innerHTML = allKelas.map(k => {
-        const count = allSiswa.filter(s => s.kelas === k).length;
-        return `<div class="folder-card-wrap">
-          <div class="folder-tab-ear bg-[#FACC15]"></div>
-          <div class="folder-card-body p-4 flex flex-col justify-between gap-3">
-            <div class="flex items-start justify-between">
-              <div class="toy-icon-tile theme-sidebar-bg w-11 h-11 bg-[#FACC15] text-[#111827] font-extrabold text-sm flex items-center justify-center">${escapeHtml(k)}</div>
-              <button onclick="hapusKelas('${escapeHtml(k)}')" class="btn-tactile w-7 h-7 rounded-lg bg-[#FB7185] text-[#111827] flex items-center justify-center" title="Hapus Kelas"><i class="fas fa-trash text-xs"></i></button>
-            </div>
-            <div>
-              <h4 class="text-base font-extrabold text-[#111827]">Kelas ${escapeHtml(k)}</h4>
-              <p class="text-xs font-bold text-gray-600">${count} siswa terdaftar</p>
-            </div>
+      grid.innerHTML = allKelas.map(k => `
+        <div class="tactile-card p-4 flex items-center justify-between bg-white">
+          <div class="flex items-center gap-3">
+            <div class="toy-icon-tile theme-sidebar-bg w-10 h-10 bg-[#FACC15] text-[#111827] font-extrabold flex items-center justify-center">${escapeHtml(k)}</div>
+            <span class="font-extrabold text-[#111827]">Kelas ${escapeHtml(k)}</span>
           </div>
-        </div>`;
-      }).join('');
+          <button onclick="hapusKelas('${escapeHtml(k)}')" class="btn-tactile w-8 h-8 rounded-xl bg-[#FB7185] text-[#111827] flex items-center justify-center"><i class="fas fa-trash text-xs"></i></button>
+        </div>
+      `).join('');
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Memuat Kelas', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat Kelas', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
   }
 
   async function tambahKelasBaru() {
-    const val = document.getElementById('inputNamaKelasBaru').value.trim().toUpperCase();
+    const inp = document.getElementById('inputNamaKelasBaru');
+    const val = inp.value.trim().toUpperCase();
     if (!val) return;
-    showLoading('Menambah kelas...');
+    showLoading('Menambahkan kelas...');
     try {
       await DB.addKelas(val);
-      document.getElementById('inputNamaKelasBaru').value = '';
+      inp.value = '';
       await loadManajemenKelas();
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Menambah Kelas', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Menambah Kelas', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
   }
 
   async function hapusKelas(nama) {
-    const count = allSiswa.filter(s => s.kelas === nama).length;
-    if (count > 0) return Swal.fire({ icon: 'warning', title: 'Kelas Tidak Kosong', text: `Masih ada ${count} siswa di Kelas ${nama}.`, confirmButtonColor: '#FACC15' });
     showLoading('Menghapus kelas...');
     try {
       await DB.deleteKelas(nama);
       await loadManajemenKelas();
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Menghapus Kelas', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Menghapus Kelas', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
   }
 
-  // ==================== DAFTAR HADIR (QR SCANNER & INPUT MANUAL) ====================
+  // ==================== DAFTAR HADIR (QR & MANUAL) ====================
   function setAbsenMode(mode) {
-    const isQr = mode === 'qr';
-    document.getElementById('panelAbsenQR').classList.toggle('hidden', !isQr);
-    document.getElementById('panelAbsenManual').classList.toggle('hidden', isQr);
-    document.getElementById('btnModeQR').className = isQr
-      ? 'btn-tactile theme-sidebar-bg px-4 py-2.5 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold'
-      : 'btn-tactile px-4 py-2.5 rounded-xl bg-white text-[#111827] text-xs font-extrabold';
-    document.getElementById('btnModeManual').className = !isQr
-      ? 'btn-tactile theme-sidebar-bg px-4 py-2.5 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold'
-      : 'btn-tactile px-4 py-2.5 rounded-xl bg-white text-[#111827] text-xs font-extrabold';
-    if (!isQr) {
+    const isQR = mode === 'qr';
+    document.getElementById('panelAbsenQR').classList.toggle('hidden', !isQR);
+    document.getElementById('panelAbsenManual').classList.toggle('hidden', isQR);
+    const bQr = document.getElementById('btnModeQR');
+    const bMan = document.getElementById('btnModeManual');
+    bQr.className = isQR ? 'btn-tactile theme-sidebar-bg px-4 py-2.5 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold' : 'btn-tactile px-4 py-2.5 rounded-xl bg-white text-[#111827] text-xs font-extrabold';
+    bMan.className = !isQR ? 'btn-tactile theme-sidebar-bg px-4 py-2.5 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold' : 'btn-tactile px-4 py-2.5 rounded-xl bg-white text-[#111827] text-xs font-extrabold';
+    if (!isQR) {
       stopQrScanner();
       loadAbsenManualList();
+    } else {
+      document.getElementById('quickScanNisn')?.focus();
     }
   }
 
   function setQrType(type) {
     currentQrType = type;
-    document.getElementById('qrTypeDatang').className = type === 'datang' ? 'theme-accent-bg px-3 py-1 rounded-lg bg-[#4ADE80] text-[#111827] border border-[#111827] text-xs font-extrabold' : 'px-3 py-1 rounded-lg text-gray-600 text-xs font-extrabold';
-    document.getElementById('qrTypePulang').className = type === 'pulang' ? 'theme-wood-bg px-3 py-1 rounded-lg bg-[#F472B6] text-[#111827] border border-[#111827] text-xs font-extrabold' : 'px-3 py-1 rounded-lg text-gray-600 text-xs font-extrabold';
+    const bD = document.getElementById('qrTypeDatang');
+    const bP = document.getElementById('qrTypePulang');
+    bD.className = type === 'datang' ? 'theme-accent-bg px-3 py-1 rounded-lg bg-[#4ADE80] text-[#111827] border border-[#111827] text-xs font-extrabold' : 'px-3 py-1 rounded-lg text-gray-600 text-xs font-extrabold';
+    bP.className = type === 'pulang' ? 'theme-wood-bg px-3 py-1 rounded-lg bg-[#F472B6] text-[#111827] border border-[#111827] text-xs font-extrabold' : 'px-3 py-1 rounded-lg text-gray-600 text-xs font-extrabold';
   }
 
-  async function startQrScanner() {
+  async function startQrScanner(cameraIdOverride = null) {
+    // Buka kunci AudioContext saat interaksi klik tombol kamera
     try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const unlockCtx = new AudioCtx();
+      if (unlockCtx.state === 'suspended') await unlockCtx.resume();
+      unlockCtx.close().catch(() => {});
+    } catch {}
+    try {
+      await stopQrScanner();
+      if (typeof Html5Qrcode === 'undefined') {
+        Swal.fire({ icon: 'error', title: 'Library QR Tidak Siap', text: 'html5-qrcode gagal dimuat.', confirmButtonColor: '#FACC15' });
+        return;
+      }
+
+      if (!availableCameras.length && Html5Qrcode.getCameras) {
+        try {
+          availableCameras = await Html5Qrcode.getCameras();
+          const sel = document.getElementById('qrCameraSelect');
+          const wrap = document.getElementById('cameraSelectWrap');
+          if (availableCameras.length > 1 && sel && wrap) {
+            sel.innerHTML = availableCameras.map((c, idx) =>
+              `<option value="${escapeHtml(c.id)}">${escapeHtml(c.label || `Kamera ${idx + 1}`)}</option>`
+            ).join('');
+            const backCam = availableCameras.find(c => /back|rear|environment|belakang/i.test(c.label || ''));
+            selectedCameraId = cameraIdOverride || (backCam ? backCam.id : availableCameras[0].id);
+            sel.value = selectedCameraId;
+            wrap.classList.remove('hidden');
+          }
+        } catch {}
+      }
+
       document.getElementById('qrPlaceholder').classList.add('hidden');
       document.getElementById('btnStartCam').classList.add('hidden');
       document.getElementById('btnStopCam').classList.remove('hidden');
       html5QrCode = new Html5Qrcode('qr-reader');
+
+      const cameraSource = cameraIdOverride || selectedCameraId || { facingMode: 'environment' };
       await html5QrCode.start(
-        { facingMode: 'environment' },
+        cameraSource,
         { fps: 10, qrbox: { width: 220, height: 220 } },
-        (decodedText) => processScannedNisn(decodedText),
+        decodedText => processQrScanResult(decodedText),
         () => {}
       );
     } catch (err) {
-      stopQrScanner();
-      Swal.fire({ icon: 'error', title: 'Kamera Tidak Tersedia', text: 'Pastikan izin kamera aktif atau gunakan input barcode di bawah.', confirmButtonColor: '#FACC15' });
+      document.getElementById('qrPlaceholder').classList.remove('hidden');
+      document.getElementById('btnStartCam').classList.remove('hidden');
+      document.getElementById('btnStopCam').classList.add('hidden');
+      Swal.fire({ icon: 'error', title: 'Kamera Gagal Diakses', text: 'Pastikan izin kamera diberikan atau gunakan input NISN manual di bawah.', confirmButtonColor: '#FACC15' });
     }
+  }
+
+  async function switchQrCamera() {
+    const sel = document.getElementById('qrCameraSelect');
+    if (!sel || !sel.value) return;
+    selectedCameraId = sel.value;
+    await startQrScanner(selectedCameraId);
   }
 
   async function stopQrScanner() {
     if (html5QrCode) {
-      try { await html5QrCode.stop(); await html5QrCode.clear(); } catch {}
+      try {
+        await html5QrCode.stop();
+        html5QrCode.clear();
+      } catch {}
       html5QrCode = null;
     }
-    document.getElementById('qrPlaceholder')?.classList.remove('hidden');
+    const ph = document.getElementById('qrPlaceholder');
+    if (ph) ph.classList.remove('hidden');
     document.getElementById('btnStartCam')?.classList.remove('hidden');
     document.getElementById('btnStopCam')?.classList.add('hidden');
   }
@@ -4354,19 +4620,23 @@
     const val = inp.value.trim();
     if (!val) return;
     inp.value = '';
-    processScannedNisn(val);
+    processQrScanResult(val);
+    inp.focus();
   }
 
-  async function processScannedNisn(code) {
+  async function processQrScanResult(nisn) {
     const now = Date.now();
-    const cooldownMs = Math.max(1, Number(appSettings.scan_cooldown) || 2) * 1000;
-    if (code === lastScannedCode && (now - lastScanTime) < cooldownMs) return;
-    lastScannedCode = code;
+    const cooldownMs = (Number(appSettings.scan_cooldown) || 2) * 1000;
+    if (nisn === lastScannedCode && (now - lastScanTime) < cooldownMs) return;
+    lastScannedCode = nisn;
     lastScanTime = now;
 
     try {
-      const res = await DB.submitAbsensiQR(code.trim(), currentQrType, currentUser.nama || currentUser.username);
-      playBeep(res.success);
+      const res = await DB.submitAbsensiQR(nisn, currentQrType, currentUser.nama || currentUser.username);
+      const speechPhrase = res.success
+        ? res.message.split('—')[0].trim() + (currentQrType === 'pulang' ? ', selamat jalan' : ', hadir')
+        : res.message;
+      playBeep(res.success, speechPhrase);
 
       const logEl = document.getElementById('scanLogList');
       if (logEl.querySelector('p')) logEl.innerHTML = '';
@@ -4374,84 +4644,85 @@
       const itemHtml = `
         <div class="scan-flash p-3.5 rounded-2xl border-2 border-[#111827] shadow-[3px_3px_0px_#111827] ${res.success ? 'bg-[#DCFCE7]' : 'bg-[#FFE4E6]'} flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
-            <i class="fas ${res.success ? 'fa-circle-check text-green-700' : 'fa-circle-exclamation text-rose-700'} text-base"></i>
+            <i class="fas ${res.success ? 'fa-check-circle text-green-700' : 'fa-exclamation-circle text-rose-600'} text-base shrink-0"></i>
             <p class="text-xs font-extrabold text-[#111827] truncate">${escapeHtml(res.message)}</p>
           </div>
           <span class="text-[11px] font-mono font-extrabold text-[#111827] shrink-0">${timeStr}</span>
-        </div>`;
+        </div>
+      `;
       logEl.insertAdjacentHTML('afterbegin', itemHtml);
     } catch (err) {
-      playBeep(false);
-      Swal.fire({ icon: 'error', title: 'Gagal Memproses Scan', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      playBeep(false, 'Gagal memproses scan');
+      Swal.fire({ icon: 'error', title: 'Gagal Memproses Scan', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     }
   }
 
   async function loadAbsenManualList() {
     const tgl = document.getElementById('manualTanggal').value;
     const kls = document.getElementById('manualKelas').value;
-    if (!tgl || !kls) return;
+    if (!kls) {
+      document.getElementById('tbodyAbsenManual').innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-500 font-extrabold">Belum ada kelas tersedia.</td></tr>`;
+      return;
+    }
     showLoading('Memuat daftar siswa...');
     try {
       manualRowsCache = await DB.getAbsensiByDateAndClass(tgl, kls);
-      renderAbsenManualTable();
+      const tbody = document.getElementById('tbodyAbsenManual');
+      if (!manualRowsCache.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-500 font-extrabold">Tidak ada siswa di kelas ini.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = manualRowsCache.map((r, i) => `
+        <tr>
+          <td class="p-3 font-extrabold text-gray-600 font-mono">${i + 1}</td>
+          <td class="p-3">
+            <p class="font-extrabold text-[#111827]">${escapeHtml(r.nama)}</p>
+            <p class="text-[11px] font-mono font-bold text-gray-600">${escapeHtml(r.nisn)}</p>
+          </td>
+          <td class="p-3">
+            <select id="manSt_${i}" class="nb-input px-3 py-1.5 rounded-xl text-xs font-extrabold">
+              <option value="" ${!r.status ? 'selected' : ''}>-- Pilih --</option>
+              <option value="Hadir" ${r.status === 'Hadir' ? 'selected' : ''}>Hadir</option>
+              <option value="Terlambat" ${r.status === 'Terlambat' ? 'selected' : ''}>Terlambat</option>
+              <option value="Izin" ${r.status === 'Izin' ? 'selected' : ''}>Izin</option>
+              <option value="Sakit" ${r.status === 'Sakit' ? 'selected' : ''}>Sakit</option>
+              <option value="Alpa" ${r.status === 'Alpa' ? 'selected' : ''}>Alpa</option>
+            </select>
+          </td>
+          <td class="p-3">
+            <input id="manKet_${i}" value="${escapeHtml(r.keterangan || '')}" placeholder="Catatan..." class="nb-input w-full px-3 py-1.5 rounded-xl text-xs font-bold">
+          </td>
+        </tr>
+      `).join('');
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Memuat Daftar Hadir', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat Daftar Hadir', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
   }
 
-  function renderAbsenManualTable() {
-    const tbody = document.getElementById('tbodyAbsenManual');
-    if (!manualRowsCache.length) {
-      tbody.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-500 font-extrabold">Tidak ada siswa di kelas ini.</td></tr>`;
-      return;
-    }
-    const statuses = ['Hadir', 'Izin', 'Sakit', 'Alpa'];
-    tbody.innerHTML = manualRowsCache.map((r, idx) => `
-      <tr class="hover:bg-[#FEF9C3]/40">
-        <td class="p-3 font-extrabold text-gray-600 font-mono">${idx + 1}</td>
-        <td class="p-3">
-          <p class="font-extrabold text-[#111827]">${escapeHtml(r.nama)}</p>
-          <p class="text-[11px] font-mono font-bold text-gray-600">${escapeHtml(r.nisn)}</p>
-        </td>
-        <td class="p-3">
-          <div class="flex flex-wrap gap-1.5">
-            ${statuses.map(st => {
-              const active = r.status === st;
-              const activeCls = st === 'Hadir' ? 'bg-[#4ADE80] text-[#111827]' : st === 'Izin' ? 'bg-[#38BDF8] text-[#111827]' : st === 'Sakit' ? 'bg-[#FACC15] text-[#111827]' : 'bg-[#FB7185] text-[#111827]';
-              return `<button type="button" onclick="setManualStatus(${idx}, '${st}')"
-                class="px-2.5 py-1 rounded-xl border-2 border-[#111827] text-xs font-extrabold transition-all ${active ? activeCls + ' shadow-[2px_2px_0px_#111827]' : 'bg-white text-gray-700 hover:bg-[#FEF9C3]'}">${st}</button>`;
-            }).join('')}
-          </div>
-        </td>
-        <td class="p-3">
-          <input type="text" value="${escapeHtml(r.keterangan || '')}" onchange="manualRowsCache[${idx}].keterangan = this.value"
-            placeholder="Catatan..." class="nb-input w-full px-3 py-1.5 rounded-xl text-xs font-bold">
-        </td>
-      </tr>
-    `).join('');
-  }
-
-  function setManualStatus(idx, status) {
-    manualRowsCache[idx].status = status;
-    renderAbsenManualTable();
-  }
-
   function tandaiSemuaHadir() {
-    manualRowsCache.forEach(r => { if (!r.status) r.status = 'Hadir'; });
-    renderAbsenManualTable();
+    manualRowsCache.forEach((_, i) => {
+      const sel = document.getElementById(`manSt_${i}`);
+      if (sel && !sel.value) sel.value = 'Hadir';
+    });
   }
 
   async function simpanAbsenManual() {
     const tgl = document.getElementById('manualTanggal').value;
     const kls = document.getElementById('manualKelas').value;
-    showLoading('Menyimpan daftar hadir...');
+    const records = manualRowsCache.map((r, i) => ({
+      nisn: r.nisn,
+      nama: r.nama,
+      status: document.getElementById(`manSt_${i}`).value,
+      keterangan: document.getElementById(`manKet_${i}`).value.trim()
+    }));
+    showLoading('Menyimpan absensi...');
     try {
-      await DB.submitAbsensiManual(tgl, kls, manualRowsCache, currentUser.nama || currentUser.username);
+      await DB.submitAbsensiManual(tgl, kls, records, currentUser.nama || currentUser.username);
       Swal.fire({ icon: 'success', title: 'Absensi Tersimpan!', timer: 1200, showConfirmButton: false });
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Menyimpan', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Menyimpan Absensi', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -4463,89 +4734,88 @@
     document.getElementById('panelSholatRekap').classList.add('hidden');
     document.getElementById('btnSholatInputTab').className = 'btn-tactile theme-accent-bg px-4 py-2.5 rounded-xl bg-[#4ADE80] text-[#111827] text-xs font-extrabold';
     document.getElementById('btnSholatRekapTab').className = 'btn-tactile px-4 py-2.5 rounded-xl bg-white text-[#111827] text-xs font-extrabold';
-    loadAbsensiSholat();
+    onSholatFilterChange();
   }
 
   function loadRekapSholatView() {
     document.getElementById('panelSholatInput').classList.add('hidden');
     document.getElementById('panelSholatRekap').classList.remove('hidden');
-    document.getElementById('btnSholatRekapTab').className = 'btn-tactile theme-sidebar-bg px-4 py-2.5 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold';
     document.getElementById('btnSholatInputTab').className = 'btn-tactile px-4 py-2.5 rounded-xl bg-white text-[#111827] text-xs font-extrabold';
+    document.getElementById('btnSholatRekapTab').className = 'btn-tactile theme-accent-bg px-4 py-2.5 rounded-xl bg-[#4ADE80] text-[#111827] text-xs font-extrabold';
     loadRekapSholatData();
   }
 
-  function onSholatFilterChange() {
-    loadAbsensiSholat();
+  function loadAbsensiSholat() {
+    showSholatInput();
   }
 
-  async function loadAbsensiSholat() {
+  async function onSholatFilterChange() {
     const tgl = document.getElementById('sholatTanggal').value;
     const kls = document.getElementById('sholatKelas').value;
-    const waktu = document.getElementById('sholatWaktu').value;
-    if (!tgl || !kls) return;
+    const wkt = document.getElementById('sholatWaktu').value;
+    if (!kls) {
+      document.getElementById('tbodyAbsensiSholat').innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-500 font-extrabold">Belum ada kelas tersedia.</td></tr>`;
+      return;
+    }
     showLoading('Memuat absensi sholat...');
     try {
-      sholatRowsCache = await DB.getAbsensiSholat(tgl, kls, waktu);
-      renderAbsensiSholatTable();
+      sholatRowsCache = await DB.getAbsensiSholat(tgl, kls, wkt);
+      const tbody = document.getElementById('tbodyAbsensiSholat');
+      if (!sholatRowsCache.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-500 font-extrabold">Tidak ada siswa di kelas ini.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = sholatRowsCache.map((r, i) => `
+        <tr>
+          <td class="p-3 font-extrabold text-gray-600 font-mono">${i + 1}</td>
+          <td class="p-3">
+            <p class="font-extrabold text-[#111827]">${escapeHtml(r.nama)}</p>
+            <p class="text-[11px] font-mono font-bold text-gray-600">${escapeHtml(r.nisn)}</p>
+          </td>
+          <td class="p-3">
+            <select id="shSt_${i}" class="nb-input px-3 py-1.5 rounded-xl text-xs font-extrabold">
+              <option value="" ${!r.status ? 'selected' : ''}>-- Pilih --</option>
+              <option value="Sholat" ${r.status === 'Sholat' ? 'selected' : ''}>Sholat</option>
+              <option value="Tidak Sholat" ${r.status === 'Tidak Sholat' ? 'selected' : ''}>Tidak Sholat</option>
+              <option value="Halangan" ${r.status === 'Halangan' ? 'selected' : ''}>Halangan</option>
+              <option value="Izin" ${r.status === 'Izin' ? 'selected' : ''}>Izin</option>
+            </select>
+          </td>
+          <td class="p-3">
+            <input id="shKet_${i}" value="${escapeHtml(r.keterangan || '')}" placeholder="Catatan..." class="nb-input w-full px-3 py-1.5 rounded-xl text-xs font-bold">
+          </td>
+        </tr>
+      `).join('');
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Memuat Data Sholat', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat Absensi Sholat', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
   }
 
-  function renderAbsensiSholatTable() {
-    const tbody = document.getElementById('tbodyAbsensiSholat');
-    if (!sholatRowsCache.length) {
-      tbody.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-500 font-extrabold">Tidak ada siswa di kelas ini.</td></tr>`;
-      return;
-    }
-    const opts = ['Sholat', 'Tidak Sholat', 'Halangan', 'Izin'];
-    tbody.innerHTML = sholatRowsCache.map((r, idx) => `
-      <tr class="hover:bg-[#FEF9C3]/40">
-        <td class="p-3 font-extrabold text-gray-600 font-mono">${idx + 1}</td>
-        <td class="p-3">
-          <p class="font-extrabold text-[#111827]">${escapeHtml(r.nama)}</p>
-          <p class="text-[11px] font-mono font-bold text-gray-600">${escapeHtml(r.nisn)}</p>
-        </td>
-        <td class="p-3">
-          <div class="flex flex-wrap gap-1.5">
-            ${opts.map(st => {
-              const active = r.status === st;
-              const cls = st === 'Sholat' ? 'bg-[#4ADE80] text-[#111827]' : st === 'Tidak Sholat' ? 'bg-[#FB7185] text-[#111827]' : st === 'Halangan' ? 'bg-[#F472B6] text-[#111827]' : 'bg-[#38BDF8] text-[#111827]';
-              return `<button type="button" onclick="setSholatStatus(${idx}, '${st}')"
-                class="px-2.5 py-1 rounded-xl border-2 border-[#111827] text-xs font-extrabold transition-all ${active ? cls + ' shadow-[2px_2px_0px_#111827]' : 'bg-white text-gray-700 hover:bg-[#FEF9C3]'}">${st}</button>`;
-            }).join('')}
-          </div>
-        </td>
-        <td class="p-3">
-          <input type="text" value="${escapeHtml(r.keterangan || '')}" onchange="sholatRowsCache[${idx}].keterangan = this.value"
-            placeholder="Keterangan..." class="nb-input w-full px-3 py-1.5 rounded-xl text-xs font-bold">
-        </td>
-      </tr>
-    `).join('');
-  }
-
-  function setSholatStatus(idx, status) {
-    sholatRowsCache[idx].status = status;
-    renderAbsensiSholatTable();
-  }
-
   function sholatTandaiSemua() {
-    sholatRowsCache.forEach(r => { if (!r.status) r.status = 'Sholat'; });
-    renderAbsensiSholatTable();
+    sholatRowsCache.forEach((_, i) => {
+      const sel = document.getElementById(`shSt_${i}`);
+      if (sel && !sel.value) sel.value = 'Sholat';
+    });
   }
 
   async function submitAbsensiSholatFront() {
     const tgl = document.getElementById('sholatTanggal').value;
     const kls = document.getElementById('sholatKelas').value;
-    const waktu = document.getElementById('sholatWaktu').value;
+    const wkt = document.getElementById('sholatWaktu').value;
+    const records = sholatRowsCache.map((r, i) => ({
+      nisn: r.nisn,
+      nama: r.nama,
+      status: document.getElementById(`shSt_${i}`).value,
+      keterangan: document.getElementById(`shKet_${i}`).value.trim()
+    }));
     showLoading('Menyimpan absensi sholat...');
     try {
-      await DB.submitAbsensiSholat(tgl, kls, waktu, sholatRowsCache, currentUser.nama || currentUser.username);
-      Swal.fire({ icon: 'success', title: 'Tersimpan!', timer: 1200, showConfirmButton: false });
+      await DB.submitAbsensiSholat(tgl, kls, wkt, records, currentUser.nama || currentUser.username);
+      Swal.fire({ icon: 'success', title: 'Absensi Sholat Disimpan!', timer: 1200, showConfirmButton: false });
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Menyimpan', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Menyimpan Absensi Sholat', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -4556,48 +4826,52 @@
     const tahun = Number(document.getElementById('rekapSholatTahun').value);
     const kelas = document.getElementById('rekapSholatKelas').value;
     const waktu = document.getElementById('rekapSholatWaktu').value;
-    showLoading('Menyusun rekap sholat...');
+    showLoading('Memuat rekap sholat...');
     try {
       lastRekapSholatData = await DB.getRekapSholat(bulan, tahun, kelas, waktu);
-      document.getElementById('tbodyRekapSholat').innerHTML = lastRekapSholatData.length ? lastRekapSholatData.map((r, i) => `
+      const tbody = document.getElementById('tbodyRekapSholat');
+      if (!lastRekapSholatData.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="p-8 text-center text-gray-500 font-extrabold">Belum ada data rekap sholat.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = lastRekapSholatData.map((r, i) => `
         <tr class="hover:bg-[#FEF9C3]/40">
           <td class="p-3 font-extrabold text-gray-600 font-mono">${i + 1}</td>
-          <td class="p-3 font-mono text-xs font-bold text-gray-700">${escapeHtml(r.nisn)}</td>
+          <td class="p-3 font-mono text-xs font-bold">${escapeHtml(r.nisn)}</td>
           <td class="p-3 font-extrabold text-[#111827]">${escapeHtml(r.nama)}</td>
           <td class="p-3 text-center font-mono font-extrabold text-green-700">${r.sholat}</td>
           <td class="p-3 text-center font-mono font-extrabold text-rose-600">${r.tidak}</td>
-          <td class="p-3 text-center font-mono font-extrabold text-pink-700">${r.halangan}</td>
+          <td class="p-3 text-center font-mono font-extrabold text-amber-700">${r.halangan}</td>
           <td class="p-3 text-center font-mono font-extrabold text-sky-700">${r.izin}</td>
           <td class="p-3 text-center font-mono font-extrabold text-[#111827]">${r.persen}%</td>
         </tr>
-      `).join('') : `<tr><td colspan="8" class="p-8 text-center text-gray-500 font-extrabold">Belum ada data rekap sholat.</td></tr>`;
+      `).join('');
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Memuat Rekap Sholat', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat Rekap Sholat', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
   }
 
   function exportRekapSholatExcel() {
-    if (!lastRekapSholatData.length) return;
+    if (!lastRekapSholatData.length) return Swal.fire({ icon: 'info', title: 'Kosong', text: 'Tampilkan data terlebih dahulu.', confirmButtonColor: '#FACC15' });
     const ws = XLSX.utils.json_to_sheet(lastRekapSholatData);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Rekap_Sholat');
     XLSX.writeFile(wb, `Rekap_Sholat_${getTodayStr()}.xlsx`);
   }
 
-  // ==================== KARTU SAYA (PORTAL SISWA) ====================
+  // ==================== KARTU SAYA (SISWA) ====================
   function renderKartuSaya() {
-    if (!currentUser) return;
     document.getElementById('cardSiswaNama').textContent = currentUser.nama;
     document.getElementById('cardSiswaNisn').textContent = `NISN: ${currentUser.nisn}`;
     document.getElementById('cardSiswaKelas').textContent = `Kelas ${currentUser.kelas}`;
     const btnDl = document.getElementById('btnDownloadMyCard');
     if (btnDl) btnDl.classList.toggle('hidden', appSettings.allow_student_download === false);
     try {
-      renderQrToCanvas(document.getElementById('myQrCanvas'), String(currentUser.nisn), 210);
+      renderQrToCanvas(document.getElementById('myQrCanvas'), String(currentUser.nisn), 200);
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Menampilkan QR', text: String(err.message || err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Membuat QR', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     }
   }
 
@@ -4606,31 +4880,42 @@
     const a = document.createElement('a');
     a.download = `Kartu_QR_${currentUser.nama}.png`;
     a.href = canvas.toDataURL('image/png');
+    document.body.appendChild(a);
     a.click();
+    document.body.removeChild(a);
   }
 
-  // Expose all inline HTML event handlers to global window scope
+  // ==================== EXPOSE FUNCTIONS TO GLOBAL WINDOW ====================
   Object.assign(window, {
     switchLoginTab, togglePassword, quickDemoLogin, handleLogin, logoutUser,
     toggleMobileSidebar, toggleDesktopSidebar, navigateTo, refreshCurrentPage,
-    loadDashboard, renderSiswaTable, openSiswaModal, saveSiswaForm, deleteSiswaConfirm,
-    generateQRForSiswa, downloadSingleQr, downloadKartuSiswaBulk, downloadTemplate,
-    handleImportSiswa, renderGuruTable, openGuruModal, saveGuruForm, deleteGuruConfirm,
-    handleImportGuru, loadLaporan, exportLaporanExcel, loadRekapBulanan, exportRekapBulananExcel,
-    switchKenaikanTab, renderNaikKelasList, toggleAllNaik, eksekusiKenaikanKelas,
-    loadAlumni, exportAlumniExcel, saveJadwalHarian, tambahHariLibur, hapusHariLibur,
-    tambahKelasBaru, hapusKelas, setAbsenMode, setQrType, startQrScanner, stopQrScanner,
-    handleQuickNisnScan, loadAbsenManualList, setManualStatus, tandaiSemuaHadir, simpanAbsenManual,
-    showSholatInput, loadRekapSholatView, onSholatFilterChange, setSholatStatus,
+    loadDashboard, loadSiswa, renderSiswaTable, openSiswaModal, saveSiswaForm,
+    deleteSiswaConfirm, generateQRForSiswa, downloadSingleQr, downloadKartuSiswaBulk,
+    downloadTemplate, handleImportSiswa, loadGuru, renderGuruTable, openGuruModal,
+    saveGuruForm, deleteGuruConfirm, handleImportGuru, loadLaporan, exportLaporanExcel,
+    loadRekapBulanan, exportRekapBulananExcel, loadKenaikanKelas, switchKenaikanTab,
+    renderNaikKelasList, toggleAllNaik, eksekusiKenaikanKelas, loadAlumni, exportAlumniExcel,
+    loadKelolaAbsen, saveJadwalHarian, tambahHariLibur, hapusHariLibur,
+    loadManajemenKelas, tambahKelasBaru, hapusKelas, setAbsenMode, setQrType,
+    startQrScanner, switchQrCamera, stopQrScanner, handleQuickNisnScan,
+    loadAbsenManualList, tandaiSemuaHadir, simpanAbsenManual,
+    showSholatInput, loadRekapSholatView, loadAbsensiSholat, onSholatFilterChange,
     sholatTandaiSemua, submitAbsensiSholatFront, loadRekapSholatData, exportRekapSholatExcel,
-    downloadMyCardPng, closeModal, saveAppSettings, exportBackupJson,
+    renderKartuSaya, downloadMyCardPng, closeModal,
+    loadSettingPage, saveAppSettings, exportBackupJson, handleRestoreBackupJson,
     selectThemePreset, handleCustomColorInput, handleCustomHexInput, resetThemeColors
   });
 
-  // Boot Application
+  // ==================== BOOTSTRAP ====================
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      ['modalSiswa', 'modalGuru', 'modalQR'].forEach(closeModal);
+    }
+  });
+
   window.addEventListener('DOMContentLoaded', () => {
-    applyTheme(DEFAULT_THEME);
     initPWA();
+    applyTheme(DEFAULT_THEME);
     checkSession();
   });
 </script>
