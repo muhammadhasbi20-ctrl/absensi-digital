@@ -9,7 +9,7 @@
   <title>Presensi Siswa Digital | UPTD SDN 271 MARIO</title>
 
   <!-- PWA Web App Manifest via Data URI (Single-File Mandate) -->
-  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22E-Absensi%20Kelas%20Digital%20%7C%20UPTD%20SDN%20271%20Mario%22%2C%22short_name%22%3A%22E-Absensi%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FFFDF7%22%2C%22theme_color%22%3A%22%23FACC15%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520192%2520192'%253E%253Crect%2520width%3D'192'%2520height%3D'192'%2520rx%3D'40'%2520fill%3D'%2523FACC15'%2520stroke%3D'%2523111827'%2520stroke-width%3D'10'%2F%253E%253Ctext%2520x%3D'96'%2520y%3D'125'%2520font-size%3D'95'%2520text-anchor%3D'middle'%2520fill%3D'%2523111827'%253E%25E2%259A%25A1%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Presensi%20Siswa%20Digital%20%7C%20UPTD%20SDN%20271%20Mario%22%2C%22short_name%22%3A%22Presensi%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FFFDF7%22%2C%22theme_color%22%3A%22%23FACC15%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520192%2520192'%253E%253Crect%2520width%3D'192'%2520height%3D'192'%2520rx%3D'40'%2520fill%3D'%2523FACC15'%2520stroke%3D'%2523111827'%2520stroke-width%3D'10'%2F%253E%253Ctext%2520x%3D'96'%2520y%3D'125'%2520font-size%3D'95'%2520text-anchor%3D'middle'%2520fill%3D'%2523111827'%253E%25E2%259A%25A1%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -959,11 +959,14 @@
                 <option value="Alpa">Alpa</option>
               </select>
             </div>
-            <div class="flex gap-2.5">
+            <div class="flex gap-2">
               <button onclick="loadLaporan()" class="btn-tactile theme-sidebar-bg flex-1 py-2.5 px-3 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold">
                 <i class="fas fa-filter mr-1"></i>Tampilkan
               </button>
-              <button onclick="exportLaporanExcel()" class="btn-tactile theme-accent-bg py-2.5 px-3.5 rounded-xl bg-[#4ADE80] text-[#111827] text-xs font-extrabold" title="Ekspor Excel">
+              <button onclick="shareLaporanToWhatsAppGroup()" class="btn-tactile py-2.5 px-3 rounded-xl bg-[#25D366] text-[#111827] text-xs font-extrabold" title="Kirim Rekap ke Group WA">
+                <i class="fab fa-whatsapp text-sm"></i>
+              </button>
+              <button onclick="exportLaporanExcel()" class="btn-tactile theme-accent-bg py-2.5 px-3 rounded-xl bg-[#4ADE80] text-[#111827] text-xs font-extrabold" title="Ekspor Excel">
                 <i class="fas fa-file-excel"></i>
               </button>
             </div>
@@ -1180,14 +1183,35 @@
 
         <!-- ==================== VIEW: DAFTAR HADIR (QR & MANUAL) ==================== -->
         <div id="view-daftar-hadir" class="page-view hidden space-y-5 fade-in">
-          <!-- Mode Switcher -->
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button id="btnModeQR" onclick="setAbsenMode('qr')" class="btn-tactile theme-sidebar-bg px-4 py-2.5 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold">
-              <i class="fas fa-qrcode mr-1.5"></i>Scan QR Code
+          <!-- Mode Switcher & WhatsApp Group Status Pill -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="btnModeQR" onclick="setAbsenMode('qr')" class="btn-tactile theme-sidebar-bg px-4 py-2.5 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold">
+                <i class="fas fa-qrcode mr-1.5"></i>Scan QR Code
+              </button>
+              <button id="btnModeManual" onclick="setAbsenMode('manual')" class="btn-tactile px-4 py-2.5 rounded-xl bg-white text-[#111827] text-xs font-extrabold">
+                <i class="fas fa-list-check mr-1.5"></i>Input Manual Per Kelas
+              </button>
+            </div>
+
+            <button onclick="openWaGroupDirect()" class="btn-tactile px-3.5 py-2 rounded-xl bg-[#25D366] text-[#111827] text-xs font-extrabold flex items-center gap-2" title="Buka Daftar 6 Group WhatsApp Sekolah">
+              <i class="fab fa-whatsapp text-sm"></i>
+              <span id="waStatusHeaderLabel">Auto-Kirim Group WA: Aktif (6 Grup)</span>
             </button>
-            <button id="btnModeManual" onclick="setAbsenMode('manual')" class="btn-tactile px-4 py-2.5 rounded-xl bg-white text-[#111827] text-xs font-extrabold">
-              <i class="fas fa-list-check mr-1.5"></i>Input Manual Per Kelas
-            </button>
+          </div>
+
+          <!-- Pintasan Cepat 6 Link Group WA Absensi Siswa -->
+          <div id="waSixGroupsQuickBar" class="tactile-card p-3.5 bg-[#DCFCE7] flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="w-8 h-8 rounded-xl bg-[#25D366] border-2 border-[#111827] flex items-center justify-center text-[#111827]">
+                <i class="fab fa-whatsapp text-base"></i>
+              </span>
+              <div>
+                <p class="text-xs font-extrabold text-[#111827]">6 Link Group WA Absensi Siswa</p>
+                <p class="text-[10px] font-bold text-gray-700">Klik tombol untuk langsung masuk ke Group WA</p>
+              </div>
+            </div>
+            <div id="waSixGroupsButtons" class="flex flex-wrap items-center gap-2"></div>
           </div>
 
           <!-- Panel QR Scanner -->
@@ -1237,9 +1261,14 @@
 
             <!-- Live Scan Log -->
             <div class="tactile-card p-5 space-y-3">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <h3 class="text-base font-extrabold text-[#111827]">Riwayat Scan Terakhir</h3>
-                <span class="px-2.5 py-0.5 rounded-full bg-[#A3E635] border border-[#111827] text-[10px] font-extrabold text-[#111827]">Otomatis Tersimpan</span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="shareBatchScanLogToWa()" class="btn-tactile px-2.5 py-1 rounded-lg bg-[#25D366] text-[#111827] text-[10px] font-extrabold" title="Kirim Semua Log Sesi Ini ke Group WA">
+                    <i class="fab fa-whatsapp mr-1"></i>Rekap WA
+                  </button>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#A3E635] border border-[#111827] text-[10px] font-extrabold text-[#111827]">Auto WA</span>
+                </div>
               </div>
               <div id="scanLogList" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
                 <p class="text-xs font-bold text-gray-500 text-center py-8">Belum ada hasil scan pada sesi ini.</p>
@@ -1260,12 +1289,12 @@
                   <select id="manualKelas" onchange="loadAbsenManualList()" class="nb-input px-3 py-2 rounded-xl text-sm font-extrabold w-36"></select>
                 </div>
               </div>
-              <div class="flex gap-2.5">
+              <div class="flex flex-wrap gap-2.5">
                 <button onclick="tandaiSemuaHadir()" class="btn-tactile px-3.5 py-2.5 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold">
                   <i class="fas fa-check-double mr-1"></i>Semua Hadir
                 </button>
                 <button onclick="simpanAbsenManual()" class="btn-tactile theme-accent-bg px-4 py-2.5 rounded-xl bg-[#4ADE80] text-[#111827] text-xs font-extrabold">
-                  <i class="fas fa-save mr-1.5"></i>Simpan Absensi
+                  <i class="fas fa-save mr-1.5"></i>Simpan &amp; Kirim Group WA
                 </button>
               </div>
             </div>
@@ -1539,8 +1568,65 @@
               </div>
             </div>
 
-            <!-- Konfigurasi Sistem & Pemindai -->
+            <!-- Konfigurasi Sistem, Integrasi Group WhatsApp & Pemindai -->
             <div class="space-y-6">
+              <!-- Integrasi Otomatis Group WhatsApp -->
+              <div class="tactile-card p-5 space-y-4">
+                <div class="flex items-center gap-3">
+                  <div class="toy-icon-tile w-11 h-11 bg-[#25D366] text-[#111827] flex items-center justify-center shrink-0">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-base font-extrabold text-[#111827]">Integrasi Group WhatsApp Otomatis</h3>
+                    <p class="text-xs font-semibold text-gray-600">Kirim otomatis laporan presensi langsung ke Group WA setiap selesai mengabsen siswa.</p>
+                  </div>
+                </div>
+
+                <div class="space-y-3 pt-1">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl bg-[#DCFCE7] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] cursor-pointer">
+                    <div>
+                      <p class="text-xs font-extrabold text-[#111827]">Aktifkan Kirim Otomatis ke Group WA</p>
+                      <p class="text-[11px] font-semibold text-gray-700">Otomatis mendeteksi kelas siswa (1–6), menyalin laporan, dan mengarahkan langsung ke Group WA terkait</p>
+                    </div>
+                    <input id="cfgWaAutoSend" type="checkbox" checked class="w-5 h-5 accent-[#111827]">
+                  </label>
+
+                  <div>
+                    <label class="block text-[11px] font-extrabold text-[#111827] uppercase mb-1">Nama Group WhatsApp Utama</label>
+                    <input id="cfgWaGroupName" type="text" placeholder="Contoh: INFO PRESENSI UPTD SDN 271 MARIO" class="nb-input w-full px-3.5 py-2.5 rounded-xl text-sm font-bold">
+                  </div>
+
+                  <!-- 6 Link Group WhatsApp Absensi Siswa (Per Kelas / Kelompok) -->
+                  <div class="p-3.5 rounded-2xl bg-[#FFFDF7] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <p class="text-[11px] font-extrabold text-[#111827] uppercase tracking-wider">
+                        <i class="fab fa-whatsapp text-emerald-600 mr-1"></i> Konfigurasi 6 Link Group WA Absensi
+                      </p>
+                      <span class="px-2 py-0.5 rounded-md bg-[#25D366] border border-[#111827] text-[10px] font-extrabold text-[#111827]">6 Grup Aktif</span>
+                    </div>
+                    <p class="text-[11px] font-semibold text-gray-600">
+                      Masukkan 6 tautan undangan Group WA (<span class="font-mono">https://chat.whatsapp.com/...</span>). Saat mengabsen siswa, sistem akan mencocokkan target kelas dan menyediakan tombol masuk langsung ke Group WA tersebut.
+                    </p>
+                    <div id="cfgWaSixGroupsContainer" class="space-y-2.5"></div>
+                  </div>
+
+                  <div>
+                    <label class="block text-[11px] font-extrabold text-[#111827] uppercase mb-1">Webhook API WhatsApp Gateway (Opsional - Fonnte/Wablas)</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <input id="cfgWaWebhookUrl" type="url" placeholder="https://api.fonnte.com/send" class="nb-input w-full px-3 py-2 rounded-xl text-xs font-mono font-bold">
+                      <input id="cfgWaGroupJid" type="text" placeholder="ID Group WA (120363xxx@g.us)" class="nb-input w-full px-3 py-2 rounded-xl text-xs font-mono font-bold">
+                    </div>
+                    <input id="cfgWaApiToken" type="password" placeholder="Token API Gateway (Opsional jika pakai Gateway otomatis tanpa klik)" class="nb-input w-full px-3 py-2 rounded-xl text-xs font-mono font-bold mt-2">
+                  </div>
+
+                  <button type="button" onclick="testSendWhatsAppGroup()" class="btn-tactile w-full py-2.5 rounded-xl bg-[#25D366] text-[#111827] text-xs font-extrabold flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-sm"></i>
+                    <span>Uji Coba Kirim Pesan ke Group WA</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Konfigurasi Sistem & Pemindai -->
               <div class="tactile-card p-5 space-y-4">
                 <div class="flex items-center gap-3">
                   <div class="toy-icon-tile theme-wood-bg w-11 h-11 bg-[#F472B6] text-[#111827] flex items-center justify-center shrink-0">
@@ -1727,7 +1813,7 @@
   </div>
 </div>
 
-<!-- ==================== APPLICATION MODULE SCRIPT (FIREBASE + PWA) ==================== -->
+<!-- ==================== APPLICATION MODULE SCRIPT (FIREBASE + PWA + WHATSAPP GROUP) ==================== -->
 <script type="module">
   // =========================================================================
   // KONFIGURASI APLIKASI (SAKLAR DEPLOYMENT FIREBASE)
@@ -1784,6 +1870,7 @@
   let lastAlumni = [];
   let manualRowsCache = [];
   let sholatRowsCache = [];
+  let sessionScanHistory = [];
   let chartInstance = null;
   let html5QrCode = null;
   let isScannerStarting = false;
@@ -1854,6 +1941,15 @@
 
   const DEFAULT_THEME = { ...THEME_PRESETS[0] };
 
+  const DEFAULT_WA_GROUPS = [
+    { id: 1, label: 'Group WA Kelas 1', target_kelas: '1', link: 'https://chat.whatsapp.com/AbsensiKelas1SDN271Mario' },
+    { id: 2, label: 'Group WA Kelas 2', target_kelas: '2', link: 'https://chat.whatsapp.com/AbsensiKelas2SDN271Mario' },
+    { id: 3, label: 'Group WA Kelas 3', target_kelas: '3', link: 'https://chat.whatsapp.com/AbsensiKelas3SDN271Mario' },
+    { id: 4, label: 'Group WA Kelas 4', target_kelas: '4', link: 'https://chat.whatsapp.com/AbsensiKelas4SDN271Mario' },
+    { id: 5, label: 'Group WA Kelas 5', target_kelas: '5', link: 'https://chat.whatsapp.com/AbsensiKelas5SDN271Mario' },
+    { id: 6, label: 'Group WA Kelas 6', target_kelas: '6', link: 'https://chat.whatsapp.com/AbsensiKelas6SDN271Mario' }
+  ];
+
   let appSettings = {
     nama_sekolah: 'UPTD SDN 271 MARIO',
     npsn: '',
@@ -1864,11 +1960,330 @@
     sound_beep: true,
     allow_student_download: true,
     scan_cooldown: 2,
+    wa_auto_send: true,
+    wa_group_name: 'GROUP PRESENSI UPTD SDN 271 MARIO',
+    wa_group_link: '',
+    wa_groups: DEFAULT_WA_GROUPS.map(g => ({ ...g })),
+    wa_webhook_url: '',
+    wa_group_jid: '',
+    wa_api_token: '',
     theme: { ...DEFAULT_THEME }
   };
 
   const HARI_LIST = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
   const DAY_INDEX_MAP = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+  // ==================== WHATSAPP GROUP AUTOMATION ENGINE (6 LINK GROUP WA) ====================
+  function getNormalizedWaGroups() {
+    const saved = Array.isArray(appSettings.wa_groups) ? appSettings.wa_groups : [];
+    return DEFAULT_WA_GROUPS.map((def, idx) => {
+      const item = saved[idx] || {};
+      return {
+        id: idx + 1,
+        label: String(item.label || def.label).trim(),
+        target_kelas: String(item.target_kelas ?? def.target_kelas).trim().toUpperCase(),
+        link: String(item.link || def.link).trim()
+      };
+    });
+  }
+
+  function findWaGroupByKelas(kelasStr) {
+    const groups = getNormalizedWaGroups();
+    const kUpper = String(kelasStr || '').trim().toUpperCase();
+    if (!kUpper) return groups[0];
+    // Cocokkan eksak terlebih dahulu (misal "1A" atau "1")
+    const exact = groups.find(g => g.target_kelas && g.target_kelas.split(',').map(x => x.trim()).includes(kUpper));
+    if (exact) return exact;
+    // Cocokkan awalan tingkat kelas (misal "1A" -> target_kelas "1")
+    const prefixMatch = groups.find(g => g.target_kelas && g.target_kelas.split(',').map(x => x.trim()).some(t => t && kUpper.startsWith(t)));
+    return prefixMatch || groups[0];
+  }
+
+  function renderWaSixGroupsUI() {
+    const groups = getNormalizedWaGroups();
+
+    // 1. Render Quick-Join Buttons di Halaman Daftar Hadir
+    const barBtns = document.getElementById('waSixGroupsButtons');
+    if (barBtns) {
+      barBtns.innerHTML = groups.map(g => `
+        <button type="button" onclick="joinSpecificWaGroup(${g.id})"
+          class="btn-tactile px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#FACC15] text-[#111827] text-[11px] font-extrabold flex items-center gap-1.5"
+          title="Masuk langsung ke ${escapeHtml(g.label)} (${escapeHtml(g.link)})">
+          <i class="fab fa-whatsapp text-emerald-600"></i>
+          <span>${escapeHtml(g.label)}</span>
+        </button>
+      `).join('');
+    }
+
+    // 2. Render 6 Input Form di Halaman Setting & Konfigurasi
+    const cfgBox = document.getElementById('cfgWaSixGroupsContainer');
+    if (cfgBox) {
+      cfgBox.innerHTML = groups.map(g => `
+        <div class="p-2.5 rounded-xl bg-white border-2 border-[#111827] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-[#FACC15] border border-[#111827] text-[10px] font-extrabold text-[#111827]">Link Grup #${g.id}</span>
+            <button type="button" onclick="joinSpecificWaGroup(${g.id})" class="btn-tactile px-2.5 py-1 rounded-lg bg-[#25D366] text-[#111827] text-[10px] font-extrabold">
+              <i class="fab fa-whatsapp mr-1"></i>Masuk Grup #${g.id}
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="cfgWaGrpLabel_${g.id}" type="text" value="${escapeHtml(g.label)}" placeholder="Nama Grup #${g.id}"
+              class="nb-input px-2.5 py-1.5 rounded-lg text-xs font-extrabold">
+            <input id="cfgWaGrpKelas_${g.id}" type="text" value="${escapeHtml(g.target_kelas)}" placeholder="Target Kelas (misal: 1 atau 1A)"
+              class="nb-input px-2.5 py-1.5 rounded-lg text-xs font-mono font-extrabold uppercase">
+            <input id="cfgWaGrpLink_${g.id}" type="url" value="${escapeHtml(g.link)}" placeholder="https://chat.whatsapp.com/..."
+              class="nb-input px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold">
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  function joinSpecificWaGroup(groupId, prefilledMessage = '') {
+    const groups = getNormalizedWaGroups();
+    const grp = groups.find(g => g.id === Number(groupId)) || groups[0];
+    if (prefilledMessage) {
+      copyTextToClipboardSafe(prefilledMessage);
+    }
+    const url = String(grp.link || '').trim();
+    if (url && url.startsWith('http')) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } else {
+      const text = encodeURIComponent(prefilledMessage || `Halo ${grp.label} - ${appSettings.nama_sekolah || 'UPTD SDN 271 MARIO'}`);
+      window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank', 'noopener,noreferrer');
+    }
+  }
+
+  function copyTextToClipboardSafe(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch {}
+  }
+
+  function formatTanggalIndo(tglStr) {
+    if (!tglStr) return '-';
+    const parts = tglStr.split('-');
+    if (parts.length !== 3) return tglStr;
+    const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    if (isNaN(d.getTime())) return tglStr;
+    return d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  function buildSingleScanWaMessage(scanData) {
+    const sekolah = (appSettings.nama_sekolah || 'UPTD SDN 271 MARIO').toUpperCase();
+    const grup = appSettings.wa_group_name ? ` (${appSettings.wa_group_name})` : '';
+    const jenisLabel = scanData.mode === 'pulang' ? 'ABSENSI PULANG SEKOLAH' : 'ABSENSI DATANG SEKOLAH';
+    const iconStatus = scanData.status === 'Terlambat' ? '⚠️' : '✅';
+    const jamLabel = scanData.mode === 'pulang' ? (scanData.jam_pulang || scanData.jam) : (scanData.jam_datang || scanData.jam);
+
+    return [
+      `*LAPORAN ${jenisLabel}*`,
+      `*${sekolah}*${grup}`,
+      `────────────────────`,
+      `📅 Hari/Tgl : ${formatTanggalIndo(scanData.tanggal)}`,
+      `👤 Nama     : *${scanData.nama}*`,
+      `🆔 NISN     : ${scanData.nisn}`,
+      `🏫 Kelas    : *${scanData.kelas}*`,
+      `⏰ Waktu    : *${jamLabel} WITA*`,
+      `${iconStatus} Status   : *${scanData.status}*`,
+      scanData.keterangan ? `📝 Catatan  : ${scanData.keterangan}` : '',
+      `────────────────────`,
+      `_Terkirim otomatis melalui Sistem Presensi Digital ${sekolah}_`
+    ].filter(Boolean).join('\n');
+  }
+
+  function buildManualClassWaMessage(tanggal, kelas, records) {
+    const sekolah = (appSettings.nama_sekolah || 'UPTD SDN 271 MARIO').toUpperCase();
+    const valid = records.filter(r => r.status);
+    const jmlHadir = valid.filter(r => r.status === 'Hadir').length;
+    const jmlTelat = valid.filter(r => r.status === 'Terlambat').length;
+    const jmlIzin = valid.filter(r => r.status === 'Izin').length;
+    const jmlSakit = valid.filter(r => r.status === 'Sakit').length;
+    const jmlAlpa = valid.filter(r => r.status === 'Alpa').length;
+
+    const daftarBaris = valid.map((r, i) => {
+      const badge = r.status === 'Hadir' ? '✅' : r.status === 'Terlambat' ? '⚠️' : r.status === 'Izin' ? '📩' : r.status === 'Sakit' ? '🏥' : '❌';
+      const ket = r.keterangan ? ` (${r.keterangan})` : '';
+      return `${i + 1}. ${r.nama} — ${badge} *${r.status}*${ket}`;
+    }).join('\n');
+
+    return [
+      `*REKAP ABSENSI HARIAN KELAS ${kelas}*`,
+      `*${sekolah}*`,
+      `────────────────────`,
+      `📅 Tanggal : ${formatTanggalIndo(tanggal)}`,
+      `🏫 Kelas   : *${kelas}*`,
+      `📊 Ringkasan:`,
+      `• Hadir : ${jmlHadir} | Terlambat : ${jmlTelat}`,
+      `• Izin  : ${jmlIzin} | Sakit : ${jmlSakit} | Alpa : ${jmlAlpa}`,
+      `────────────────────`,
+      `*Daftar Siswa:*`,
+      daftarBaris,
+      `────────────────────`,
+      `_Petugas: ${currentUser?.nama || currentUser?.username || 'Guru'}_`
+    ].join('\n');
+  }
+
+  async function dispatchMessageToWhatsAppGroup(messageText, options = {}) {
+    const { force = false, silentWebhookOnly = false, kelas = '' } = options;
+    if (!force && appSettings.wa_auto_send === false) return false;
+
+    copyTextToClipboardSafe(messageText);
+    const matchedGroup = findWaGroupByKelas(kelas);
+
+    // 1. Jika Webhook API Gateway dikonfigurasi (Fonnte / Wablas / dll), kirim langsung ke Group JID di latar belakang
+    const webhookUrl = String(appSettings.wa_webhook_url || '').trim();
+    const groupJid = String(appSettings.wa_group_jid || '').trim();
+    const apiToken = String(appSettings.wa_api_token || '').trim();
+
+    if (webhookUrl && groupJid && !IS_PREVIEW) {
+      try {
+        const formData = new URLSearchParams();
+        formData.append('target', groupJid);
+        formData.append('message', messageText);
+        await fetch(webhookUrl, {
+          method: 'POST',
+          headers: apiToken ? { 'Authorization': apiToken } : {},
+          body: formData
+        });
+        if (silentWebhookOnly) return true;
+      } catch {}
+    }
+
+    // 2. Buka WhatsApp Share API & sediakan akses langsung masuk ke Group WA Kelas terkait
+    const encoded = encodeURIComponent(messageText);
+    const waShareUrl = `https://api.whatsapp.com/send?text=${encoded}`;
+    const groupInviteUrl = matchedGroup?.link && matchedGroup.link.startsWith('http') ? matchedGroup.link : waShareUrl;
+
+    const win = window.open(waShareUrl, '_blank', 'noopener,noreferrer');
+    if (!win) {
+      Swal.fire({
+        icon: 'success',
+        title: `Siap Dikirim ke ${matchedGroup ? matchedGroup.label : 'Group WA'}`,
+        html: `<p class="text-xs font-bold text-gray-700 mb-3">Laporan presensi sudah otomatis tersalin ke clipboard. Pilih tujuan di bawah ini:</p>
+               <div class="flex flex-col gap-2">
+                 <a href="${waShareUrl}" target="_blank" rel="noopener noreferrer" class="btn-tactile inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] text-[#111827] text-xs font-extrabold">
+                   <i class="fab fa-whatsapp text-sm"></i> Kirim Pesan ke Group WA
+                 </a>
+                 <a href="${groupInviteUrl}" target="_blank" rel="noopener noreferrer" class="btn-tactile inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold">
+                   <i class="fas fa-arrow-up-right-from-square text-xs"></i> Masuk Langsung ke ${escapeHtml(matchedGroup ? matchedGroup.label : 'Group WA')}
+                 </a>
+               </div>`,
+        showConfirmButton: true,
+        confirmButtonText: 'Tutup',
+        confirmButtonColor: '#FFFFFF'
+      });
+    }
+    return true;
+  }
+
+  function openWaGroupDirect() {
+    const groups = getNormalizedWaGroups();
+    const listHtml = groups.map(g => `
+      <a href="${escapeHtml(g.link)}" target="_blank" rel="noopener noreferrer"
+        class="btn-tactile flex items-center justify-between p-3 rounded-xl bg-[#DCFCE7] hover:bg-[#4ADE80] text-[#111827] text-xs font-extrabold">
+        <span class="flex items-center gap-2">
+          <i class="fab fa-whatsapp text-base"></i>
+          <span>${escapeHtml(g.label)}</span>
+        </span>
+        <span class="px-2 py-0.5 rounded-md bg-white border border-[#111827] text-[10px] font-mono">Kelas ${escapeHtml(g.target_kelas || '-')} &rarr;</span>
+      </a>
+    `).join('');
+
+    Swal.fire({
+      title: '6 Link Group WA Absensi',
+      html: `<p class="text-xs font-bold text-gray-600 mb-3">Pilih salah satu Group WhatsApp di bawah untuk langsung masuk ke grup:</p>
+             <div class="space-y-2 text-left">${listHtml}</div>`,
+      showConfirmButton: true,
+      confirmButtonText: 'Tutup',
+      confirmButtonColor: '#FACC15'
+    });
+  }
+
+  function testSendWhatsAppGroup() {
+    const sampleMsg = buildSingleScanWaMessage({
+      tanggal: getTodayStr(),
+      nama: 'Ahmad Fauzan (Uji Coba)',
+      nisn: '1234567890',
+      kelas: '1A',
+      mode: 'datang',
+      jam: new Date().toTimeString().slice(0, 5),
+      status: 'Hadir',
+      keterangan: 'Tes koneksi Group WhatsApp'
+    });
+    dispatchMessageToWhatsAppGroup(sampleMsg, { force: true, kelas: '1A' });
+  }
+
+  function shareSingleScanLogToWa(index) {
+    const item = sessionScanHistory[index];
+    if (!item) return;
+    const msg = buildSingleScanWaMessage(item);
+    dispatchMessageToWhatsAppGroup(msg, { force: true, kelas: item.kelas });
+  }
+
+  function shareBatchScanLogToWa() {
+    if (!sessionScanHistory.length) {
+      Swal.fire({ icon: 'info', title: 'Belum Ada Scan', text: 'Belum ada riwayat scan pada sesi ini untuk dikirim ke Group WA.', confirmButtonColor: '#FACC15' });
+      return;
+    }
+    const sekolah = (appSettings.nama_sekolah || 'UPTD SDN 271 MARIO').toUpperCase();
+    const lines = sessionScanHistory.slice().reverse().map((s, idx) => {
+      const arah = s.mode === 'pulang' ? 'Pulang' : 'Datang';
+      return `${idx + 1}. *${s.nama}* (${s.kelas}) — ${arah} ${s.jam} [${s.status}]`;
+    }).join('\n');
+
+    const msg = [
+      `*REKAP SCAN QR PRESENSI*`,
+      `*${sekolah}*`,
+      `📅 ${formatTanggalIndo(getTodayStr())}`,
+      `────────────────────`,
+      lines,
+      `────────────────────`,
+      `_Total: ${sessionScanHistory.length} siswa tercatat_`
+    ].join('\n');
+
+    const firstKelas = sessionScanHistory[0]?.kelas || '';
+    dispatchMessageToWhatsAppGroup(msg, { force: true, kelas: firstKelas });
+  }
+
+  function shareLaporanToWhatsAppGroup() {
+    if (!lastLaporanData.length) {
+      Swal.fire({ icon: 'info', title: 'Data Kosong', text: 'Klik Tampilkan terlebih dahulu sebelum mengirim laporan ke Group WA.', confirmButtonColor: '#FACC15' });
+      return;
+    }
+    const sekolah = (appSettings.nama_sekolah || 'UPTD SDN 271 MARIO').toUpperCase();
+    const kls = document.getElementById('lapKelas').value || 'Semua Kelas';
+    const start = document.getElementById('lapStart').value;
+    const end = document.getElementById('lapEnd').value;
+    const periode = start === end ? formatTanggalIndo(start) : `${start} s/d ${end}`;
+
+    const rowsText = lastLaporanData.slice(0, 45).map((a, idx) => {
+      const jam = a.jam_datang ? ` (${a.jam_datang}${a.jam_pulang ? ' - ' + a.jam_pulang : ''})` : '';
+      return `${idx + 1}. *${a.nama}* [${a.kelas}] — *${a.status}*${jam}`;
+    }).join('\n');
+
+    const msg = [
+      `*LAPORAN MONITORING PRESENSI SISWA*`,
+      `*${sekolah}*`,
+      `📅 Periode : ${periode}`,
+      `🏫 Kelas   : ${kls}`,
+      `────────────────────`,
+      rowsText,
+      lastLaporanData.length > 45 ? `...dan ${lastLaporanData.length - 45} data lainnya.` : '',
+      `────────────────────`,
+      `_Total Data: ${lastLaporanData.length} catatan_`
+    ].filter(Boolean).join('\n');
+
+    dispatchMessageToWhatsAppGroup(msg, { force: true, kelas: document.getElementById('lapKelas').value });
+  }
 
   // ==================== COLOR & THEME HELPERS ====================
   function normalizeHex(hex, fallback = '#FACC15') {
@@ -2035,6 +2450,16 @@
 
     async savePengaturan(cfg) {
       const t = cfg.theme || DEFAULT_THEME;
+      const rawGroups = Array.isArray(cfg.wa_groups) ? cfg.wa_groups : getNormalizedWaGroups();
+      const cleanGroups = DEFAULT_WA_GROUPS.map((def, idx) => {
+        const g = rawGroups[idx] || {};
+        return {
+          id: idx + 1,
+          label: String(g.label || def.label).trim(),
+          target_kelas: String(g.target_kelas ?? def.target_kelas).trim().toUpperCase(),
+          link: String(g.link || def.link).trim()
+        };
+      });
       const clean = {
         nama_sekolah: String(cfg.nama_sekolah || 'UPTD SDN 271 MARIO').trim(),
         npsn: String(cfg.npsn || '').trim(),
@@ -2045,6 +2470,13 @@
         sound_beep: cfg.sound_beep !== false,
         allow_student_download: cfg.allow_student_download !== false,
         scan_cooldown: Math.max(1, Math.min(15, Number(cfg.scan_cooldown) || 2)),
+        wa_auto_send: cfg.wa_auto_send !== false,
+        wa_group_name: String(cfg.wa_group_name || 'GROUP PRESENSI UPTD SDN 271 MARIO').trim(),
+        wa_group_link: String(cfg.wa_group_link || cleanGroups[0].link || '').trim(),
+        wa_groups: cleanGroups,
+        wa_webhook_url: String(cfg.wa_webhook_url || '').trim(),
+        wa_group_jid: String(cfg.wa_group_jid || '').trim(),
+        wa_api_token: String(cfg.wa_api_token || '').trim(),
         theme: {
           id: String(t.id || 'neobrutal'),
           name: String(t.name || 'Neo-Brutalism Pop (Default)'),
@@ -2208,7 +2640,6 @@
         if (row.kelas && !PreviewMem.kelas.includes(row.kelas)) {
           PreviewMem.kelas.push(row.kelas);
         }
-        // Sinkronisasi perubahan nama/kelas/nisn pada riwayat absensi & sholat hari ini
         const today = getTodayStr();
         PreviewMem.absensi.forEach(a => {
           if (a.tanggal === today && String(a.nisn) === oldNisn) {
@@ -2233,7 +2664,6 @@
       if (row.kelas) {
         await setDoc(doc(fsDb, 'kelas', sanitizeDocId(row.kelas)), { nama_kelas: row.kelas }, { merge: true });
       }
-      // Sinkronisasi dokumen absensi hari ini jika kelas/nama berubah
       const today = getTodayStr();
       const todayAbsRef = doc(fsDb, 'absensi', sanitizeDocId(`${today}_${row.nisn}`));
       const todayAbsSnap = await getDoc(todayAbsRef);
@@ -2551,7 +2981,11 @@
         } else {
           await setDoc(doc(fsDb, 'absensi', absDocId), row, { merge: true });
         }
-        return { success: true, message: `${siswa.nama} (${siswa.kelas}) — ${status} pukul ${nowTime}` };
+        return {
+          success: true,
+          message: `${siswa.nama} (${siswa.kelas}) — ${status} pukul ${nowTime}`,
+          record: { ...row, mode: 'datang', jam: nowTime }
+        };
       } else {
         const row = {
           tanggal: today, nisn: siswa.nisn, nama: siswa.nama, kelas: siswa.kelas,
@@ -2566,7 +3000,11 @@
         } else {
           await setDoc(doc(fsDb, 'absensi', absDocId), row, { merge: true });
         }
-        return { success: true, message: `${siswa.nama} (${siswa.kelas}) — Pulang pukul ${nowTime}` };
+        return {
+          success: true,
+          message: `${siswa.nama} (${siswa.kelas}) — Pulang pukul ${nowTime}`,
+          record: { ...row, mode: 'pulang', jam: nowTime }
+        };
       }
     },
 
@@ -3312,9 +3750,14 @@
     const elLogin = document.getElementById('loginSchoolTitle');
     const elSide = document.getElementById('sidebarSchoolName');
     const elCard = document.getElementById('cardSchoolName');
+    const elWaStatus = document.getElementById('waStatusHeaderLabel');
     if (elLogin) elLogin.textContent = nama.toUpperCase();
     if (elSide) elSide.textContent = nama.toUpperCase();
     if (elCard) elCard.textContent = nama.toUpperCase();
+    if (elWaStatus) {
+      elWaStatus.textContent = appSettings.wa_auto_send !== false ? 'Auto-Kirim Group WA: Aktif (6 Grup)' : 'Lihat 6 Link Group WA';
+    }
+    renderWaSixGroupsUI();
     applyTheme(appSettings.theme || DEFAULT_THEME);
   }
 
@@ -3576,15 +4019,13 @@
     try {
       appSettings = await DB.getPengaturan();
       applyAppSettingsToUI();
-      document.getElementById('cfgNamaSekolah').value = appSettings.nama_sekolah || '';
-      document.getElementById('cfgNpsn').value = appSettings.npsn || '';
-      document.getElementById('cfgTahunAjaran').value = appSettings.tahun_ajaran || '';
-      document.getElementById('cfgKepsek').value = appSettings.kepsek || '';
-      document.getElementById('cfgNipKepsek').value = appSettings.nip_kepsek || '';
-      document.getElementById('cfgAlamat').value = appSettings.alamat || '';
-      document.getElementById('cfgSoundBeep').checked = appSettings.sound_beep !== false;
-      document.getElementById('cfgAllowStudentDownload').checked = appSettings.allow_student_download !== false;
-      document.getElementById('cfgScanCooldown').value = appSettings.scan_cooldown || 2;
+      // WhatsApp Group Settings (6 Link Group WA)
+      document.getElementById('cfgWaAutoSend').checked = appSettings.wa_auto_send !== false;
+      document.getElementById('cfgWaGroupName').value = appSettings.wa_group_name || '';
+      renderWaSixGroupsUI();
+      document.getElementById('cfgWaWebhookUrl').value = appSettings.wa_webhook_url || '';
+      document.getElementById('cfgWaGroupJid').value = appSettings.wa_group_jid || '';
+      document.getElementById('cfgWaApiToken').value = appSettings.wa_api_token || '';
 
       const badge = document.getElementById('cfgModeBadge');
       if (badge) {
@@ -3603,6 +4044,15 @@
       Swal.fire({ icon: 'warning', title: 'Nama Sekolah Wajib Diisi', text: 'Silakan masukkan nama sekolah.', confirmButtonColor: '#FACC15' });
       return;
     }
+    const collectedWaGroups = DEFAULT_WA_GROUPS.map((def, idx) => {
+      const id = idx + 1;
+      return {
+        id,
+        label: document.getElementById(`cfgWaGrpLabel_${id}`)?.value.trim() || def.label,
+        target_kelas: document.getElementById(`cfgWaGrpKelas_${id}`)?.value.trim().toUpperCase() || def.target_kelas,
+        link: document.getElementById(`cfgWaGrpLink_${id}`)?.value.trim() || def.link
+      };
+    });
     showLoading('Menyimpan konfigurasi & warna...');
     try {
       appSettings = await DB.savePengaturan({
@@ -3615,10 +4065,17 @@
         sound_beep: document.getElementById('cfgSoundBeep').checked,
         allow_student_download: document.getElementById('cfgAllowStudentDownload').checked,
         scan_cooldown: document.getElementById('cfgScanCooldown').value,
+        wa_auto_send: document.getElementById('cfgWaAutoSend').checked,
+        wa_group_name: document.getElementById('cfgWaGroupName').value,
+        wa_group_link: collectedWaGroups[0].link,
+        wa_groups: collectedWaGroups,
+        wa_webhook_url: document.getElementById('cfgWaWebhookUrl').value,
+        wa_group_jid: document.getElementById('cfgWaGroupJid').value,
+        wa_api_token: document.getElementById('cfgWaApiToken').value,
         theme: appSettings.theme || DEFAULT_THEME
       });
       applyAppSettingsToUI();
-      Swal.fire({ icon: 'success', title: 'Konfigurasi & Warna Disimpan!', timer: 1300, showConfirmButton: false });
+      Swal.fire({ icon: 'success', title: 'Konfigurasi & 6 Link Group WA Disimpan!', timer: 1300, showConfirmButton: false });
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Gagal Menyimpan', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
@@ -3884,133 +4341,120 @@
       hideLoading();
     }
     const q = (document.getElementById('searchSiswa')?.value || '').toLowerCase();
-    const k = document.getElementById('filterKelasSiswa').value;
-    const list = allSiswa.filter(s =>
+    const k = document.getElementById('filterKelasSiswa')?.value || '';
+    const targetList = allSiswa.filter(s =>
       (!k || s.kelas === k) &&
       (!q || String(s.nama).toLowerCase().includes(q) || String(s.nisn).includes(q))
     );
-
-    if (!list.length) {
-      Swal.fire({ icon: 'info', title: 'Data Kosong', text: 'Tidak ada siswa yang sesuai filter untuk dicetak.', confirmButtonColor: '#FACC15' });
+    if (!targetList.length) {
+      Swal.fire({ icon: 'info', title: 'Data Kosong', text: 'Belum ada siswa pada filter yang dipilih untuk dicetak kartunya.', confirmButtonColor: '#FACC15' });
       return;
     }
 
-    if (!window.jspdf || !window.jspdf.jsPDF) {
-      Swal.fire({ icon: 'error', title: 'Library PDF Tidak Siap', text: 'jsPDF gagal dimuat. Silakan muat ulang halaman.', confirmButtonColor: '#FACC15' });
-      return;
-    }
+    showLoading(`Menyusun PDF (${targetList.length} kartu siswa)...`);
+    await new Promise(r => setTimeout(r, 40));
 
-    showLoading(`Membuat PDF Kartu Pelajar (${list.length} siswa)...`);
     try {
       const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-      const cardW = 90, cardH = 58, marginX = 11, marginY = 14, gapX = 8, gapY = 10;
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const schoolName = (appSettings.nama_sekolah || 'UPTD SDN 271 MARIO').toUpperCase();
+      const themeHex = (appSettings.theme && appSettings.theme.sidebar_bg) || '#FACC15';
+      const hexToRgb = (hex) => {
+        const clean = hex.replace('#', '');
+        return [
+          parseInt(clean.substring(0, 2), 16) || 250,
+          parseInt(clean.substring(2, 4), 16) || 204,
+          parseInt(clean.substring(4, 6), 16) || 21
+        ];
+      };
+      const [hr, hg, hb] = hexToRgb(themeHex);
 
-      for (let i = 0; i < list.length; i++) {
-        if (i > 0 && i % 8 === 0) doc.addPage();
-        const idx = i % 8;
-        const col = idx % 2;
-        const row = Math.floor(idx / 2);
+      const cols = 3;
+      const rowsPerPage = 3;
+      const cardsPerPage = cols * rowsPerPage;
+      const marginX = 12;
+      const marginY = 12;
+      const gapX = 5;
+      const gapY = 5;
+      const cardW = (210 - marginX * 2 - gapX * (cols - 1)) / cols;
+      const cardH = (297 - marginY * 2 - gapY * (rowsPerPage - 1)) / rowsPerPage;
+
+      for (let i = 0; i < targetList.length; i++) {
+        if (i > 0 && i % cardsPerPage === 0) pdf.addPage();
+        const idxOnPage = i % cardsPerPage;
+        const col = idxOnPage % cols;
+        const row = Math.floor(idxOnPage / cols);
         const x = marginX + col * (cardW + gapX);
         const y = marginY + row * (cardH + gapY);
-        const s = list[i];
+        const s = targetList[i];
 
-        // Neo-Brutalism Hard Offset Shadow
-        doc.setFillColor(17, 24, 39);
-        doc.roundedRect(x + 1.5, y + 1.5, cardW, cardH, 3.5, 3.5, 'F');
+        // Neo-Brutalism Shadow & Border in PDF
+        pdf.setFillColor(17, 24, 39);
+        pdf.roundedRect(x + 1.5, y + 1.5, cardW, cardH, 3, 3, 'F');
+        pdf.setDrawColor(17, 24, 39);
+        pdf.setLineWidth(0.7);
+        pdf.setFillColor(255, 255, 255);
+        pdf.roundedRect(x, y, cardW, cardH, 3, 3, 'FD');
 
-        // White Card Body & Bold Black Border
-        doc.setFillColor(255, 255, 255);
-        doc.setDrawColor(17, 24, 39);
-        doc.setLineWidth(0.75);
-        doc.roundedRect(x, y, cardW, cardH, 3.5, 3.5, 'FD');
+        // Header Kartu
+        pdf.setFillColor(hr, hg, hb);
+        pdf.roundedRect(x, y, cardW, 16, 3, 3, 'FD');
+        pdf.rect(x, y + 12, cardW, 4, 'FD');
 
-        // Pop Yellow Header
-        doc.setFillColor(250, 204, 21);
-        doc.roundedRect(x, y, cardW, 13, 3.5, 3.5, 'FD');
-        doc.rect(x, y + 8, cardW, 5, 'FD');
+        pdf.setTextColor(17, 24, 39);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(6.5);
+        pdf.text('KARTU PRESENSI DIGITAL', x + cardW / 2, y + 6, { align: 'center' });
+        pdf.setFontSize(8);
+        pdf.text(schoolName.slice(0, 26), x + cardW / 2, y + 11.8, { align: 'center' });
 
-        // Bold Black Divider
-        doc.setDrawColor(17, 24, 39);
-        doc.setLineWidth(0.75);
-        doc.line(x, y + 13, x + cardW, y + 13);
+        // QR Code
+        const qrDataUrl = generateQrDataUrl(String(s.nisn), 220);
+        const qrSize = 36;
+        pdf.setDrawColor(17, 24, 39);
+        pdf.setLineWidth(0.5);
+        pdf.rect(x + (cardW - qrSize) / 2 - 1, y + 19.5, qrSize + 2, qrSize + 2);
+        pdf.addImage(qrDataUrl, 'PNG', x + (cardW - qrSize) / 2, y + 20.5, qrSize, qrSize);
 
-        doc.setTextColor(17, 24, 39);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(7.5);
-        doc.text('KARTU PELAJAR DIGITAL', x + cardW / 2, y + 5.2, { align: 'center' });
-        doc.setFontSize(8.5);
-        doc.text((appSettings.nama_sekolah || 'UPTD SDN 271 MARIO').toUpperCase(), x + cardW / 2, y + 10.2, { align: 'center' });
+        // Identitas Siswa
+        pdf.setTextColor(17, 24, 39);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(9.5);
+        const namaLines = pdf.splitTextToSize(String(s.nama || '-').toUpperCase(), cardW - 8);
+        pdf.text(namaLines.slice(0, 2), x + cardW / 2, y + 64, { align: 'center' });
 
-        // QR Frame
-        doc.setFillColor(255, 255, 255);
-        doc.setDrawColor(17, 24, 39);
-        doc.setLineWidth(0.6);
-        doc.roundedRect(x + 4.5, y + 16.5, 32, 32, 2, 2, 'FD');
-        const qrDataUrl = generateQrDataUrl(String(s.nisn), 240);
-        doc.addImage(qrDataUrl, 'PNG', x + 5.5, y + 17.5, 30, 30);
+        pdf.setFont('courier', 'bold');
+        pdf.setFontSize(8.5);
+        pdf.setTextColor(55, 65, 81);
+        pdf.text(`NISN: ${s.nisn}`, x + cardW / 2, y + 73.5, { align: 'center' });
 
-        const textX = x + 40;
-        doc.setTextColor(17, 24, 39);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9.5);
-        const wrappedName = doc.splitTextToSize(String(s.nama || '-').toUpperCase(), 46).slice(0, 2);
-        doc.text(wrappedName, textX, y + 21.5);
-
-        const infoStartY = y + 21.5 + (wrappedName.length * 4.4) + 2;
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8.2);
-        doc.setTextColor(31, 41, 55);
-        doc.text(`NISN  : ${s.nisn || '-'}`, textX, infoStartY);
-        doc.text(`Kelas : ${s.kelas || '-'}`, textX, infoStartY + 5.2);
-        doc.text(`L / P  : ${s.jk === 'L' ? 'Laki-laki' : s.jk === 'P' ? 'Perempuan' : (s.jk || '-')}`, textX, infoStartY + 10.4);
-
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(6.5);
-        doc.setTextColor(75, 85, 99);
-        doc.text('Pindai QR ini untuk Absensi Harian Sekolah', x + cardW / 2, y + cardH - 3.2, { align: 'center' });
+        // Badge Kelas
+        pdf.setFillColor(74, 222, 128);
+        pdf.setDrawColor(17, 24, 39);
+        pdf.setLineWidth(0.5);
+        pdf.roundedRect(x + (cardW - 28) / 2, y + 77, 28, 6.5, 2, 2, 'FD');
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(8);
+        pdf.setTextColor(17, 24, 39);
+        pdf.text(`KELAS ${s.kelas}`, x + cardW / 2, y + 81.4, { align: 'center' });
       }
 
-      const fileName = `Kartu_Pelajar_${k || 'Semua_Kelas'}.pdf`;
-      const pdfBlob = doc.output('blob');
-      const blobUrl = URL.createObjectURL(pdfBlob);
-
-      const link = document.createElement('a');
-      link.href = blobUrl;
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      hideLoading();
-      Swal.fire({
-        icon: 'success',
-        title: 'Kartu PDF Siap!',
-        text: `${list.length} kartu pelajar berhasil dibuat.`,
-        showCancelButton: true,
-        confirmButtonText: 'Buka Pratinjau PDF',
-        cancelButtonText: 'Tutup',
-        confirmButtonColor: '#FACC15'
-      }).then(res => {
-        if (res.isConfirmed) {
-          window.open(blobUrl, '_blank');
-          setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-        } else {
-          setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
-        }
-      });
+      const fileSuffix = k ? `Kelas_${k}` : 'Semua_Kelas';
+      pdf.save(`Kartu_QR_Siswa_${fileSuffix}_${getTodayStr()}.pdf`);
+      Swal.fire({ icon: 'success', title: 'PDF Berhasil Diunduh!', text: `${targetList.length} kartu pelajar siap dicetak.`, timer: 1600, showConfirmButton: false });
     } catch (err) {
+      Swal.fire({ icon: 'error', title: 'Gagal Membuat PDF', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
+    } finally {
       hideLoading();
-      Swal.fire({ icon: 'error', title: 'Gagal Cetak PDF', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     }
   }
 
   function downloadTemplate(type) {
-    const data = type === 'siswa'
-      ? [{ Nama: 'Contoh Siswa', NISN: '1234567899', JK: 'L', TanggalLahir: '2018-05-01', Agama: 'Islam', NamaAyah: 'Ayah', NamaIbu: 'Ibu', NoHP: '08123456789', Kelas: '1A', Alamat: 'Mario' }]
-      : [{ Username: 'guru1', Password: 'password123', Role: 'guru', Kelas: '1A, 2A' }];
-    const ws = XLSX.utils.json_to_sheet(data);
     const wb = XLSX.utils.book_new();
+    const data = type === 'siswa'
+      ? [{ nama: 'Contoh Siswa', nisn: '0123456789', jk: 'L', tgl_lahir: '2018-04-20', agama: 'Islam', ayah: 'Nama Ayah', ibu: 'Nama Ibu', no_hp: '08123456789', kelas: '1A', alamat: 'Mario' }]
+      : [{ username: 'guru_baru', password: 'password123', role: 'guru', kelas: '1A, 1B' }];
+    const ws = XLSX.utils.json_to_sheet(data);
     XLSX.utils.book_append_sheet(wb, ws, 'Template');
     XLSX.writeFile(wb, `Template_Import_${type}.xlsx`);
   }
@@ -4021,25 +4465,18 @@
     const reader = new FileReader();
     reader.onload = async (ev) => {
       try {
-        const wb = XLSX.read(ev.target.result, { type: 'binary' });
+        const wb = XLSX.read(ev.target.result, { type: 'array' });
         const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
-        const mapped = rows.map(r => ({
-          nama: r.Nama || r.nama || '',
-          nisn: String(r.NISN || r.nisn || ''),
-          jk: r.JK || r.jk || 'L',
-          tgl_lahir: parseExcelDate(r.TanggalLahir || r.tgl_lahir || ''),
-          agama: r.Agama || 'Islam',
-          ayah: r.NamaAyah || '',
-          ibu: r.NamaIbu || '',
-          no_hp: normalizePhoneExcel(r.NoHP || ''),
-          kelas: String(r.Kelas || '1A'),
-          alamat: r.Alamat || ''
-        }));
-        showLoading(`Mengimpor ${mapped.length} siswa...`);
-        const count = await DB.importSiswaBulk(mapped);
+        if (!rows.length) {
+          e.target.value = '';
+          Swal.fire({ icon: 'warning', title: 'File Kosong', text: 'Tidak ada baris data pada file Excel tersebut.', confirmButtonColor: '#FACC15' });
+          return;
+        }
+        showLoading('Mengimpor data siswa...');
+        const count = await DB.importSiswaBulk(rows);
         e.target.value = '';
-        Swal.fire({ icon: 'success', title: 'Import Selesai!', text: `${count} data siswa diproses.`, confirmButtonColor: '#FACC15' });
         await loadSiswa();
+        Swal.fire({ icon: 'success', title: 'Import Selesai', text: `${count} data siswa berhasil diproses.`, confirmButtonColor: '#FACC15' });
       } catch (err) {
         e.target.value = '';
         Swal.fire({ icon: 'error', title: 'Gagal Import', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
@@ -4047,12 +4484,12 @@
         hideLoading();
       }
     };
-    reader.readAsBinaryString(file);
+    reader.readAsArrayBuffer(file);
   }
 
   // ==================== DATA GURU ====================
   async function loadGuru() {
-    showLoading('Memuat data guru...');
+    showLoading('Memuat akun guru...');
     try {
       allGuru = await DB.getGuruList();
       renderGuruTable();
@@ -4065,24 +4502,26 @@
 
   function renderGuruTable() {
     const q = document.getElementById('searchGuru').value.toLowerCase();
-    const list = allGuru.filter(g =>
-      String(g.username).toLowerCase().includes(q) || String(g.role).toLowerCase().includes(q) || String(g.kelas || '').toLowerCase().includes(q)
+    const filtered = allGuru.filter(g =>
+      String(g.username).toLowerCase().includes(q) ||
+      String(g.role).toLowerCase().includes(q) ||
+      String(g.kelas).toLowerCase().includes(q)
     );
     const tbody = document.getElementById('tbodyGuru');
-    if (!list.length) {
-      tbody.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-gray-500 font-extrabold">Belum ada akun guru/staff.</td></tr>`;
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-gray-500 font-extrabold">Belum ada akun guru/staff terdaftar.</td></tr>`;
       return;
     }
-    tbody.innerHTML = list.map((g, i) => `
-      <tr class="hover:bg-[#FEF9C3]/50 transition-colors">
+    tbody.innerHTML = filtered.map((g, i) => `
+      <tr class="hover:bg-[#FEF9C3]/50">
         <td class="p-3.5 font-extrabold text-gray-600 font-mono">${i + 1}</td>
         <td class="p-3.5 font-extrabold text-[#111827]">${escapeHtml(g.username)}</td>
-        <td class="p-3.5"><span class="px-2.5 py-1 rounded-full bg-[#4ADE80] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-[#111827] text-xs font-extrabold uppercase">${escapeHtml(g.role)}</span></td>
-        <td class="p-3.5 font-extrabold text-[#111827]">${escapeHtml(g.kelas || '-')}</td>
+        <td class="p-3.5"><span class="px-2.5 py-1 rounded-full bg-[#818CF8] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-[#111827] text-[11px] font-extrabold uppercase">${escapeHtml(g.role)}</span></td>
+        <td class="p-3.5 font-mono text-xs font-extrabold text-[#111827]">${escapeHtml(g.kelas || '-')}</td>
         <td class="p-3.5 text-center">
           <div class="inline-flex gap-1.5">
-            <button onclick="openGuruModal('${escapeJsAttr(g.username)}')" class="btn-tactile w-8 h-8 rounded-xl bg-[#38BDF8] text-[#111827]"><i class="fas fa-pen text-xs"></i></button>
-            <button onclick="deleteGuruConfirm('${escapeJsAttr(g.username)}')" class="btn-tactile w-8 h-8 rounded-xl bg-[#FB7185] text-[#111827]"><i class="fas fa-trash text-xs"></i></button>
+            <button onclick="openGuruModal('${escapeJsAttr(g.username)}')" class="btn-tactile w-8 h-8 rounded-xl bg-[#38BDF8] text-[#111827]" title="Edit"><i class="fas fa-pen text-xs"></i></button>
+            <button onclick="deleteGuruConfirm('${escapeJsAttr(g.username)}')" class="btn-tactile w-8 h-8 rounded-xl bg-[#FB7185] text-[#111827]" title="Hapus"><i class="fas fa-trash text-xs"></i></button>
           </div>
         </td>
       </tr>
@@ -4095,7 +4534,7 @@
     if (username) {
       const g = allGuru.find(x => x.username === username);
       if (g) {
-        document.getElementById('modalGuruTitle').textContent = 'Edit Akun';
+        document.getElementById('modalGuruTitle').textContent = 'Edit Akun Guru / Staff';
         document.getElementById('gOldUsername').value = g.username;
         document.getElementById('gUsername').value = g.username;
         document.getElementById('gPassword').value = g.password;
@@ -4110,25 +4549,26 @@
 
   async function saveGuruForm(e) {
     e.preventDefault();
-    const oldUsername = document.getElementById('gOldUsername').value.trim();
-    const newUsername = document.getElementById('gUsername').value.trim();
-    const isDuplicateUser = allGuru.some(g => String(g.username).toLowerCase() === newUsername.toLowerCase() && String(g.username).toLowerCase() !== oldUsername.toLowerCase());
-    if (isDuplicateUser) {
-      Swal.fire({ icon: 'warning', title: 'Username Sudah Digunakan', text: `Username "${newUsername}" sudah ada. Gunakan username lain.`, confirmButtonColor: '#FACC15' });
+    const oldU = document.getElementById('gOldUsername').value.trim();
+    const newU = document.getElementById('gUsername').value.trim();
+    const isDuplicateU = allGuru.some(g => g.username.toLowerCase() === newU.toLowerCase() && g.username.toLowerCase() !== oldU.toLowerCase());
+    if (isDuplicateU) {
+      Swal.fire({ icon: 'warning', title: 'Username Sudah Digunakan', text: `Username "${newU}" sudah dipakai akun lain.`, confirmButtonColor: '#FACC15' });
       return;
     }
 
     const payload = {
-      oldUsername,
-      username: newUsername,
+      oldUsername: oldU,
+      username: newU,
       password: document.getElementById('gPassword').value.trim(),
       role: document.getElementById('gRole').value,
-      kelas: document.getElementById('gKelas').value.trim().toUpperCase()
+      kelas: document.getElementById('gKelas').value.trim()
     };
     showLoading('Menyimpan akun...');
     try {
       await DB.saveGuru(payload);
       closeModal('modalGuru');
+      Swal.fire({ icon: 'success', title: 'Akun Tersimpan!', timer: 1200, showConfirmButton: false });
       await loadGuru();
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Gagal Menyimpan Akun', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
@@ -4145,10 +4585,11 @@
       showCancelButton: true,
       confirmButtonColor: '#FB7185',
       cancelButtonColor: '#FFFFFF',
-      confirmButtonText: 'Ya, Hapus'
+      confirmButtonText: 'Ya, Hapus',
+      cancelButtonText: 'Batal'
     }).then(async res => {
       if (res.isConfirmed) {
-        showLoading('Menghapus...');
+        showLoading('Menghapus akun...');
         try {
           await DB.deleteGuru(username);
           await loadGuru();
@@ -4167,18 +4608,18 @@
     const reader = new FileReader();
     reader.onload = async (ev) => {
       try {
-        const wb = XLSX.read(ev.target.result, { type: 'binary' });
+        const wb = XLSX.read(ev.target.result, { type: 'array' });
         const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
-        const mapped = rows.map(r => ({
-          username: String(r.Username || r.username || '').trim(),
-          password: String(r.Password || r.password || '123456'),
-          role: String(r.Role || r.role || 'guru').toLowerCase(),
-          kelas: String(r.Kelas || r.kelas || '')
-        }));
-        showLoading('Mengimpor akun...');
-        await DB.importGuruBulk(mapped);
+        if (!rows.length) {
+          e.target.value = '';
+          Swal.fire({ icon: 'warning', title: 'File Kosong', text: 'Tidak ada baris data pada file Excel tersebut.', confirmButtonColor: '#FACC15' });
+          return;
+        }
+        showLoading('Mengimpor akun guru...');
+        const count = await DB.importGuruBulk(rows);
         e.target.value = '';
         await loadGuru();
+        Swal.fire({ icon: 'success', title: 'Import Berhasil!', text: `${count} akun berhasil diproses.`, confirmButtonColor: '#FACC15' });
       } catch (err) {
         e.target.value = '';
         Swal.fire({ icon: 'error', title: 'Gagal Import', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
@@ -4186,40 +4627,36 @@
         hideLoading();
       }
     };
-    reader.readAsBinaryString(file);
+    reader.readAsArrayBuffer(file);
   }
 
-  // ==================== LAPORAN / MONITORING ====================
+  // ==================== LAPORAN ====================
   async function loadLaporan() {
-    const startVal = document.getElementById('lapStart').value;
-    const endVal = document.getElementById('lapEnd').value;
-    if (startVal && endVal && startVal > endVal) {
-      Swal.fire({ icon: 'warning', title: 'Rentang Tanggal Tidak Valid', text: 'Tanggal mulai tidak boleh melebihi tanggal akhir.', confirmButtonColor: '#FACC15' });
-      return;
-    }
     showLoading('Memuat laporan...');
     try {
-      const filter = {
-        start: startVal,
-        end: endVal,
+      const filters = {
+        start: document.getElementById('lapStart').value,
+        end: document.getElementById('lapEnd').value,
         kelas: document.getElementById('lapKelas').value,
-        status: document.getElementById('lapStatus').value,
-        allowedKelas: currentUser.role === 'guru' ? getUserAllowedClasses() : []
+        status: document.getElementById('lapStatus').value
       };
-      lastLaporanData = await DB.getLaporanAbsensi(filter);
+      if (currentUser.role === 'guru' && !filters.kelas) {
+        filters.allowedKelas = getUserAllowedClasses();
+      }
+      lastLaporanData = await DB.getLaporanAbsensi(filters);
       const tbody = document.getElementById('tbodyLaporan');
       if (!lastLaporanData.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="p-8 text-center text-gray-500 font-extrabold">Belum ada data absensi pada rentang ini.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="p-8 text-center text-gray-500 font-extrabold">Tidak ada data absensi pada rentang filter ini.</td></tr>`;
         return;
       }
       tbody.innerHTML = lastLaporanData.map(a => `
-        <tr class="hover:bg-[#FEF9C3]/50 transition-colors">
-          <td class="p-3.5 font-mono text-xs font-extrabold text-[#111827]">${escapeHtml(a.tanggal)}</td>
+        <tr class="hover:bg-[#FEF9C3]/50">
+          <td class="p-3.5 font-mono text-xs font-extrabold">${escapeHtml(a.tanggal)}</td>
           <td class="p-3.5 font-mono text-xs font-bold text-gray-700">${escapeHtml(a.nisn)}</td>
           <td class="p-3.5 font-extrabold text-[#111827]">${escapeHtml(a.nama)}</td>
-          <td class="p-3.5 font-extrabold text-[#111827]">${escapeHtml(a.kelas)}</td>
-          <td class="p-3.5 font-mono text-xs text-[#111827] font-extrabold">${escapeHtml(a.jam_datang || '-')}</td>
-          <td class="p-3.5 font-mono text-xs text-[#111827] font-extrabold">${escapeHtml(a.jam_pulang || '-')}</td>
+          <td class="p-3.5"><span class="px-2 py-0.5 rounded-lg bg-[#FEF9C3] border border-[#111827] text-xs font-extrabold text-[#111827]">${escapeHtml(a.kelas)}</span></td>
+          <td class="p-3.5 font-mono text-xs font-extrabold text-emerald-700">${escapeHtml(a.jam_datang || '-')}</td>
+          <td class="p-3.5 font-mono text-xs font-extrabold text-rose-700">${escapeHtml(a.jam_pulang || '-')}</td>
           <td class="p-3.5">${statusBadge(a.status)}</td>
           <td class="p-3.5 text-xs font-semibold text-gray-700">${escapeHtml(a.keterangan || '-')}</td>
         </tr>
@@ -4233,11 +4670,11 @@
 
   function exportLaporanExcel() {
     if (!lastLaporanData.length) {
-      Swal.fire({ icon: 'info', title: 'Data Kosong', text: 'Tampilkan data terlebih dahulu sebelum mengekspor.', confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'info', title: 'Data Kosong', text: 'Klik Tampilkan terlebih dahulu.', confirmButtonColor: '#FACC15' });
       return;
     }
-    const ws = XLSX.utils.json_to_sheet(lastLaporanData);
     const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.json_to_sheet(lastLaporanData);
     XLSX.utils.book_append_sheet(wb, ws, 'Laporan_Absensi');
     XLSX.writeFile(wb, `Laporan_Absensi_${getTodayStr()}.xlsx`);
   }
@@ -4247,54 +4684,72 @@
     const bulan = Number(document.getElementById('rekapBulan').value);
     const tahun = Number(document.getElementById('rekapTahun').value);
     const kelas = document.getElementById('rekapKelas').value;
-    showLoading('Menghitung rekap bulanan...');
+    showLoading('Menyusun rekap bulanan...');
     try {
-      lastRekapData = await DB.getRekapBulanan(bulan, tahun, kelas);
-      const { daysInMonth, rows } = lastRekapData;
+      const data = await DB.getRekapBulanan(bulan, tahun, kelas);
+      lastRekapData = { bulan, tahun, kelas, ...data };
 
-      let dayHeaders = '';
-      for (let d = 1; d <= daysInMonth; d++) {
-        dayHeaders += `<th class="p-1.5 text-center border-l border-[#111827]/20 min-w-[26px] font-mono">${d}</th>`;
+      let thDays = '';
+      for (let d = 1; d <= data.daysInMonth; d++) {
+        thDays += `<th class="p-1.5 text-center border-x border-[#111827]/20 min-w-[26px] font-mono">${d}</th>`;
       }
       document.getElementById('theadRekapBulanan').innerHTML = `
         <tr class="bg-[#FEF9C3] border-b-2 border-[#111827] text-[10px] font-extrabold text-[#111827] uppercase">
-          <th class="p-2.5 sticky left-0 bg-[#FEF9C3] z-10">No</th>
-          <th class="p-2.5 sticky left-8 bg-[#FEF9C3] z-10 min-w-[145px]">Nama Siswa</th>
-          ${dayHeaders}
-          <th class="p-2 text-center bg-[#4ADE80] text-[#111827] border-l-2 border-[#111827]">H</th>
-          <th class="p-2 text-center bg-[#38BDF8] text-[#111827] border-l border-[#111827]">I</th>
-          <th class="p-2 text-center bg-[#FACC15] text-[#111827] border-l border-[#111827]">S</th>
-          <th class="p-2 text-center bg-[#FB7185] text-[#111827] border-l border-[#111827]">A</th>
+          <th class="p-2.5 sticky left-0 bg-[#FEF9C3] z-10 border-r border-[#111827]">No</th>
+          <th class="p-2.5 sticky left-8 bg-[#FEF9C3] z-10 min-w-[150px] border-r-2 border-[#111827]">Nama Siswa</th>
+          ${thDays}
+          <th class="p-2 text-center bg-[#4ADE80] border-l-2 border-[#111827]">H</th>
+          <th class="p-2 text-center bg-[#38BDF8] border-l border-[#111827]">I</th>
+          <th class="p-2 text-center bg-[#FACC15] border-l border-[#111827]">S</th>
+          <th class="p-2 text-center bg-[#FB7185] border-l border-[#111827]">A</th>
           <th class="p-2 text-center border-l border-[#111827]">%</th>
         </tr>
       `;
 
-      if (!rows.length) {
-        document.getElementById('tbodyRekapBulanan').innerHTML = `<tr><td colspan="${daysInMonth + 7}" class="p-8 text-center text-gray-500 font-extrabold">Belum ada siswa pada kelas ini.</td></tr>`;
+      const tbody = document.getElementById('tbodyRekapBulanan');
+      if (!data.rows.length) {
+        tbody.innerHTML = `<tr><td colspan="${data.daysInMonth + 7}" class="p-8 text-center text-gray-500 font-extrabold">Tidak ada siswa pada kelas terpilih.</td></tr>`;
         document.getElementById('tfootRekapBulanan').innerHTML = '';
         return;
       }
 
-      document.getElementById('tbodyRekapBulanan').innerHTML = rows.map((r, idx) => {
-        let cells = '';
-        for (let d = 1; d <= daysInMonth; d++) {
-          const v = r.days[d] || '';
-          const clr = v === 'H' ? 'text-[#15803D] font-extrabold' : v === 'I' ? 'text-[#0369A1] font-extrabold' : v === 'S' ? 'text-[#B45309] font-extrabold' : v === 'A' ? 'text-[#BE123C] font-extrabold' : 'text-gray-300';
-          cells += `<td class="p-1 text-center border-l border-[#111827]/15 font-mono ${clr}">${v || '·'}</td>`;
+      const colorCell = v => v === 'H' ? 'text-emerald-700 font-extrabold bg-emerald-50'
+        : v === 'I' ? 'text-sky-700 font-extrabold bg-sky-50'
+        : v === 'S' ? 'text-amber-700 font-extrabold bg-amber-50'
+        : v === 'A' ? 'text-rose-700 font-extrabold bg-rose-50' : 'text-gray-300';
+
+      let totH = 0, totI = 0, totS = 0, totA = 0;
+      tbody.innerHTML = data.rows.map((r, i) => {
+        totH += r.H; totI += r.I; totS += r.S; totA += r.A;
+        let tdDays = '';
+        for (let d = 1; d <= data.daysInMonth; d++) {
+          const val = r.days[d] || '';
+          tdDays += `<td class="p-1 text-center border-x border-[#111827]/15 font-mono ${colorCell(val)}">${val || '·'}</td>`;
         }
         return `
-          <tr class="hover:bg-[#FEF9C3]/50">
-            <td class="p-2.5 sticky left-0 bg-white font-extrabold font-mono">${idx + 1}</td>
-            <td class="p-2.5 sticky left-8 bg-white font-extrabold text-[#111827] truncate max-w-[165px]">${escapeHtml(r.nama)}</td>
-            ${cells}
-            <td class="p-2 text-center font-mono font-extrabold bg-[#DCFCE7] text-[#111827] border-l-2 border-[#111827]">${r.H}</td>
-            <td class="p-2 text-center font-mono font-extrabold bg-[#E0F2FE] text-[#111827] border-l border-[#111827]">${r.I}</td>
-            <td class="p-2 text-center font-mono font-extrabold bg-[#FEF9C3] text-[#111827] border-l border-[#111827]">${r.S}</td>
-            <td class="p-2 text-center font-mono font-extrabold bg-[#FFE4E6] text-[#111827] border-l border-[#111827]">${r.A}</td>
-            <td class="p-2 text-center font-mono font-extrabold border-l border-[#111827]">${r.persen}%</td>
+          <tr class="hover:bg-[#FEF9C3]/40">
+            <td class="p-2 font-extrabold text-gray-600 sticky left-0 bg-white border-r border-[#111827]/20 font-mono">${i + 1}</td>
+            <td class="p-2 font-extrabold text-[#111827] sticky left-8 bg-white border-r-2 border-[#111827] truncate max-w-[170px]">${escapeHtml(r.nama)}</td>
+            ${tdDays}
+            <td class="p-2 text-center font-extrabold text-emerald-800 bg-[#DCFCE7] border-l-2 border-[#111827] font-mono">${r.H}</td>
+            <td class="p-2 text-center font-extrabold text-sky-800 bg-[#E0F2FE] border-l border-[#111827]/20 font-mono">${r.I}</td>
+            <td class="p-2 text-center font-extrabold text-amber-800 bg-[#FEF9C3] border-l border-[#111827]/20 font-mono">${r.S}</td>
+            <td class="p-2 text-center font-extrabold text-rose-800 bg-[#FFE4E6] border-l border-[#111827]/20 font-mono">${r.A}</td>
+            <td class="p-2 text-center font-extrabold text-[#111827] border-l border-[#111827]/20 font-mono">${r.persen}%</td>
           </tr>
         `;
       }).join('');
+
+      document.getElementById('tfootRekapBulanan').innerHTML = `
+        <tr class="bg-[#FEF9C3] border-t-2 border-[#111827] font-extrabold text-[#111827]">
+          <td colspan="${data.daysInMonth + 2}" class="p-2.5 text-right">TOTAL KESELURUHAN</td>
+          <td class="p-2 text-center bg-[#4ADE80] border-l-2 border-[#111827] font-mono">${totH}</td>
+          <td class="p-2 text-center bg-[#38BDF8] border-l border-[#111827] font-mono">${totI}</td>
+          <td class="p-2 text-center bg-[#FACC15] border-l border-[#111827] font-mono">${totS}</td>
+          <td class="p-2 text-center bg-[#FB7185] border-l border-[#111827] font-mono">${totA}</td>
+          <td class="p-2 text-center border-l border-[#111827]">-</td>
+        </tr>
+      `;
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Gagal Memuat Rekap', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
@@ -4304,31 +4759,29 @@
 
   function exportRekapBulananExcel() {
     if (!lastRekapData || !lastRekapData.rows.length) {
-      Swal.fire({ icon: 'info', title: 'Data Kosong', text: 'Muat rekap terlebih dahulu.', confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'info', title: 'Data Kosong', text: 'Muat rekap bulanan terlebih dahulu.', confirmButtonColor: '#FACC15' });
       return;
     }
-    const { daysInMonth, rows } = lastRekapData;
-    const sheetRows = rows.map((r, i) => {
+    const flat = lastRekapData.rows.map((r, i) => {
       const obj = { No: i + 1, NISN: r.nisn, Nama: r.nama, Kelas: r.kelas };
-      for (let d = 1; d <= daysInMonth; d++) obj[String(d)] = r.days[d] || '';
-      obj.Hadir = r.H; obj.Izin = r.I; obj.Sakit = r.S; obj.Alpa = r.A; obj.Persentase = r.persen + '%';
+      for (let d = 1; d <= lastRekapData.daysInMonth; d++) obj[`Tgl_${d}`] = r.days[d] || '';
+      obj.Hadir = r.H; obj.Izin = r.I; obj.Sakit = r.S; obj.Alpa = r.A; obj.Persen = r.persen + '%';
       return obj;
     });
-    const ws = XLSX.utils.json_to_sheet(sheetRows);
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Rekap_Bulanan');
-    XLSX.writeFile(wb, `Rekap_Bulanan_${document.getElementById('rekapKelas').value || 'Semua'}.xlsx`);
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(flat), 'Rekap_Bulanan');
+    XLSX.writeFile(wb, `Rekap_Bulanan_${lastRekapData.bulan}_${lastRekapData.tahun}.xlsx`);
   }
 
   // ==================== KENAIKAN KELAS & ALUMNI ====================
   async function loadKenaikanKelas() {
-    showLoading('Memuat data siswa...');
+    showLoading('Memuat data kelas...');
     try {
       [allSiswa, allKelas] = await Promise.all([DB.getSiswaList(), DB.getKelasList()]);
       populateKelasDropdowns();
       renderNaikKelasList();
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Memuat', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat Data', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -4338,10 +4791,12 @@
     const isNaik = tab === 'naik';
     document.getElementById('panelNaikKelas').classList.toggle('hidden', !isNaik);
     document.getElementById('panelAlumni').classList.toggle('hidden', isNaik);
-    document.getElementById('btnTabNaik').className = isNaik
+    const bNaik = document.getElementById('btnTabNaik');
+    const bAlum = document.getElementById('btnTabAlumni');
+    bNaik.className = isNaik
       ? 'btn-tactile theme-sidebar-bg px-4 py-2.5 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold'
       : 'btn-tactile px-4 py-2.5 rounded-xl bg-white text-[#111827] text-xs font-extrabold';
-    document.getElementById('btnTabAlumni').className = !isNaik
+    bAlum.className = !isNaik
       ? 'btn-tactile theme-sidebar-bg px-4 py-2.5 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold'
       : 'btn-tactile px-4 py-2.5 rounded-xl bg-white text-[#111827] text-xs font-extrabold';
     if (!isNaik) loadAlumni();
@@ -4350,50 +4805,55 @@
   function renderNaikKelasList() {
     const asal = document.getElementById('naikKelasAsal').value;
     const list = allSiswa.filter(s => s.kelas === asal);
-    document.getElementById('naikCountInfo').textContent = `${list.length} siswa`;
+    document.getElementById('naikCountInfo').textContent = `${list.length} siswa di Kelas ${asal || '-'}`;
     document.getElementById('checkAllNaik').checked = false;
     const tbody = document.getElementById('tbodyNaikKelas');
     if (!list.length) {
-      tbody.innerHTML = `<tr><td class="p-6 text-center text-gray-500 font-extrabold">Tidak ada siswa di kelas ini.</td></tr>`;
+      tbody.innerHTML = `<tr><td class="p-8 text-center text-gray-500 font-extrabold">Tidak ada siswa di kelas ini.</td></tr>`;
       return;
     }
     tbody.innerHTML = list.map(s => `
       <tr class="hover:bg-[#FEF9C3]/50">
         <td class="p-3 w-10"><input type="checkbox" value="${escapeHtml(s.nisn)}" class="chk-naik w-4 h-4 rounded accent-[#111827]"></td>
-        <td class="p-3 font-mono text-xs font-extrabold text-gray-700">${escapeHtml(s.nisn)}</td>
+        <td class="p-3 font-mono text-xs font-extrabold text-gray-700 w-36">${escapeHtml(s.nisn)}</td>
         <td class="p-3 font-extrabold text-[#111827]">${escapeHtml(s.nama)}</td>
-        <td class="p-3 text-xs font-extrabold text-gray-700">Kelas ${escapeHtml(s.kelas)}</td>
+        <td class="p-3 text-right"><span class="px-2.5 py-0.5 rounded-lg bg-[#FEF9C3] border border-[#111827] text-xs font-extrabold">Kelas ${escapeHtml(s.kelas)}</span></td>
       </tr>
     `).join('');
   }
 
   function toggleAllNaik(checked) {
-    document.querySelectorAll('.chk-naik').forEach(c => c.checked = checked);
+    document.querySelectorAll('.chk-naik').forEach(cb => { cb.checked = checked; });
   }
 
   async function eksekusiKenaikanKelas() {
-    const selected = Array.from(document.querySelectorAll('.chk-naik:checked')).map(c => c.value);
+    const selected = [...document.querySelectorAll('.chk-naik:checked')].map(cb => cb.value);
     if (!selected.length) {
-      Swal.fire({ icon: 'warning', title: 'Pilih Siswa', text: 'Centang minimal satu siswa terlebih dahulu.', confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'warning', title: 'Pilih Siswa', text: 'Centang minimal 1 siswa terlebih dahulu.', confirmButtonColor: '#FACC15' });
       return;
     }
     const target = document.getElementById('naikKelasTujuan').value;
-    const tahun = document.getElementById('naikTahunLulus').value || new Date().getFullYear();
-    const res = await Swal.fire({
-      title: 'Konfirmasi Proses',
-      text: target === 'ALUMNI' ? `Arsipkan ${selected.length} siswa sebagai Alumni ${tahun}?` : `Pindahkan ${selected.length} siswa ke Kelas ${target}?`,
+    const tahun = document.getElementById('naikTahunLulus').value;
+    if (!target) {
+      Swal.fire({ icon: 'warning', title: 'Tujuan Belum Dipilih', text: 'Pilih kelas tujuan atau status kelulusan terlebih dahulu.', confirmButtonColor: '#FACC15' });
+      return;
+    }
+    const confirm = await Swal.fire({
+      title: target === 'ALUMNI' ? 'Luluskan & Arsipkan Siswa?' : `Naikkan ke Kelas ${target}?`,
+      text: `${selected.length} siswa terpilih akan diproses.`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#F472B6',
       cancelButtonColor: '#FFFFFF',
-      confirmButtonText: 'Ya, Proses'
+      confirmButtonText: 'Ya, Proses',
+      cancelButtonText: 'Batal'
     });
-    if (!res.isConfirmed) return;
+    if (!confirm.isConfirmed) return;
 
-    showLoading('Memproses kenaikan kelas...');
+    showLoading('Memproses perubahan kelas...');
     try {
       await DB.prosesKenaikanKelas(selected, target, tahun);
-      Swal.fire({ icon: 'success', title: 'Berhasil!', timer: 1300, showConfirmButton: false });
+      Swal.fire({ icon: 'success', title: 'Berhasil Diproses!', timer: 1300, showConfirmButton: false });
       await loadKenaikanKelas();
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Gagal Memproses', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
@@ -4403,21 +4863,21 @@
   }
 
   async function loadAlumni() {
+    const tahun = document.getElementById('filterTahunAlumni').value.trim();
     showLoading('Memuat arsip alumni...');
     try {
-      const th = document.getElementById('filterTahunAlumni').value;
-      lastAlumni = await DB.getAlumniList(th);
+      lastAlumni = await DB.getAlumniList(tahun);
       const tbody = document.getElementById('tbodyAlumni');
       if (!lastAlumni.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-gray-500 font-extrabold">Belum ada data alumni.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-gray-500 font-extrabold">Belum ada data arsip alumni.</td></tr>`;
         return;
       }
       tbody.innerHTML = lastAlumni.map(a => `
         <tr class="hover:bg-[#FEF9C3]/50">
-          <td class="p-3.5 font-mono font-extrabold text-[#111827]">${escapeHtml(a.tahun_lulus)}</td>
-          <td class="p-3.5 font-mono text-xs font-bold">${escapeHtml(a.nisn)}</td>
+          <td class="p-3.5"><span class="px-2.5 py-1 rounded-full bg-[#4ADE80] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-[#111827] text-xs font-extrabold font-mono">${escapeHtml(a.tahun_lulus)}</span></td>
+          <td class="p-3.5 font-mono text-xs font-bold text-gray-700">${escapeHtml(a.nisn)}</td>
           <td class="p-3.5 font-extrabold text-[#111827]">${escapeHtml(a.nama)}</td>
-          <td class="p-3.5 font-extrabold">${escapeHtml(a.kelas_terakhir)}</td>
+          <td class="p-3.5 text-xs font-extrabold">Kelas ${escapeHtml(a.kelas_terakhir)}</td>
           <td class="p-3.5 font-mono text-xs font-bold">${escapeHtml(a.no_hp || '-')}</td>
         </tr>
       `).join('');
@@ -4433,9 +4893,8 @@
       Swal.fire({ icon: 'info', title: 'Data Kosong', text: 'Belum ada data alumni untuk diekspor.', confirmButtonColor: '#FACC15' });
       return;
     }
-    const ws = XLSX.utils.json_to_sheet(lastAlumni);
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Arsip_Alumni');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(lastAlumni), 'Arsip_Alumni');
     XLSX.writeFile(wb, `Arsip_Alumni_${getTodayStr()}.xlsx`);
   }
 
@@ -4444,33 +4903,29 @@
     showLoading('Memuat jadwal & hari libur...');
     try {
       const [jadwal, libur] = await Promise.all([DB.getKonfigurasiJadwal(), DB.getHariLibur()]);
-      document.getElementById('tbodyJadwal').innerHTML = HARI_LIST.map(hari => {
-        const j = jadwal[hari] || { aktif: hari !== 'Minggu', masuk: '07:00', terlambat: '07:30', pulang: '12:30' };
+      document.getElementById('tbodyJadwal').innerHTML = HARI_LIST.map(h => {
+        const j = jadwal[h] || { aktif: h !== 'Minggu', masuk: '07:00', terlambat: '07:30', pulang: '12:30' };
         return `
-          <tr>
-            <td class="p-3 font-extrabold text-[#111827]">${hari}</td>
-            <td class="p-3"><input id="jdAktif_${hari}" type="checkbox" ${j.aktif ? 'checked' : ''} class="w-4 h-4 rounded accent-[#111827]"></td>
-            <td class="p-3"><input id="jdMasuk_${hari}" type="time" value="${escapeHtml(j.masuk || '07:00')}" class="nb-input px-2.5 py-1.5 rounded-xl font-mono text-xs font-bold"></td>
-            <td class="p-3"><input id="jdTelat_${hari}" type="time" value="${escapeHtml(j.terlambat || '07:30')}" class="nb-input px-2.5 py-1.5 rounded-xl font-mono text-xs font-bold"></td>
-            <td class="p-3"><input id="jdPulang_${hari}" type="time" value="${escapeHtml(j.pulang || '12:30')}" class="nb-input px-2.5 py-1.5 rounded-xl font-mono text-xs font-bold"></td>
+          <tr data-hari="${h}" class="hover:bg-[#FEF9C3]/40">
+            <td class="p-3 font-extrabold text-[#111827]">${h}</td>
+            <td class="p-3"><input type="checkbox" class="j-aktif w-4 h-4 accent-[#111827]" ${j.aktif ? 'checked' : ''}></td>
+            <td class="p-3"><input type="time" value="${escapeHtml(j.masuk)}" class="j-masuk nb-input px-2.5 py-1.5 rounded-xl text-xs font-mono font-extrabold"></td>
+            <td class="p-3"><input type="time" value="${escapeHtml(j.terlambat)}" class="j-telat nb-input px-2.5 py-1.5 rounded-xl text-xs font-mono font-extrabold"></td>
+            <td class="p-3"><input type="time" value="${escapeHtml(j.pulang)}" class="j-pulang nb-input px-2.5 py-1.5 rounded-xl text-xs font-mono font-extrabold"></td>
           </tr>
         `;
       }).join('');
 
-      const tbodyLibur = document.getElementById('tbodyLibur');
-      if (!libur.length) {
-        tbodyLibur.innerHTML = `<tr><td colspan="3" class="p-6 text-center text-gray-500 font-extrabold">Belum ada hari libur terdaftar.</td></tr>`;
-      } else {
-        tbodyLibur.innerHTML = libur.map(l => `
-          <tr>
-            <td class="p-3 font-mono text-xs font-extrabold text-[#111827]">${escapeHtml(l.tanggal)}</td>
-            <td class="p-3 font-extrabold text-[#111827]">${escapeHtml(l.keterangan)}</td>
-            <td class="p-3 text-center"><button onclick="hapusHariLibur('${escapeJsAttr(l.tanggal)}')" class="btn-tactile w-8 h-8 rounded-xl bg-[#FB7185] text-[#111827]"><i class="fas fa-trash text-xs"></i></button></td>
-          </tr>
-        `).join('');
-      }
+      const tbodyL = document.getElementById('tbodyLibur');
+      tbodyL.innerHTML = libur.length ? libur.map(l => `
+        <tr class="hover:bg-[#FEF9C3]/40">
+          <td class="p-3 font-mono text-xs font-extrabold text-[#111827]">${escapeHtml(l.tanggal)}</td>
+          <td class="p-3 font-bold text-gray-800">${escapeHtml(l.keterangan)}</td>
+          <td class="p-3 text-center"><button onclick="hapusHariLibur('${escapeJsAttr(l.tanggal)}')" class="btn-tactile w-8 h-8 rounded-xl bg-[#FB7185] text-[#111827]" title="Hapus"><i class="fas fa-trash text-xs"></i></button></td>
+        </tr>
+      `).join('') : `<tr><td colspan="3" class="p-6 text-center text-gray-500 font-extrabold">Belum ada hari libur terdaftar.</td></tr>`;
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Memuat Jadwal', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat Konfigurasi', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -4478,30 +4933,21 @@
 
   async function saveJadwalHarian() {
     const obj = {};
-    for (const hari of HARI_LIST) {
-      const aktif = document.getElementById(`jdAktif_${hari}`).checked;
-      const masuk = document.getElementById(`jdMasuk_${hari}`).value;
-      const terlambat = document.getElementById(`jdTelat_${hari}`).value;
-      const pulang = document.getElementById(`jdPulang_${hari}`).value;
-
-      if (aktif && (masuk > terlambat || terlambat > pulang)) {
-        Swal.fire({
-          icon: 'warning',
-          title: `Jam Tidak Valid (${hari})`,
-          text: 'Pastikan urutan jam mengikuti: Jam Masuk <= Batas Terlambat <= Jam Pulang.',
-          confirmButtonColor: '#FACC15'
-        });
-        return;
-      }
-
-      obj[hari] = { aktif, masuk, terlambat, pulang };
-    }
+    document.querySelectorAll('#tbodyJadwal tr').forEach(tr => {
+      const h = tr.getAttribute('data-hari');
+      obj[h] = {
+        aktif: tr.querySelector('.j-aktif').checked,
+        masuk: tr.querySelector('.j-masuk').value,
+        terlambat: tr.querySelector('.j-telat').value,
+        pulang: tr.querySelector('.j-pulang').value
+      };
+    });
     showLoading('Menyimpan jadwal...');
     try {
       await DB.saveKonfigurasiJadwal(obj);
-      Swal.fire({ icon: 'success', title: 'Jadwal Disimpan!', timer: 1200, showConfirmButton: false });
+      Swal.fire({ icon: 'success', title: 'Jadwal Tersimpan!', timer: 1200, showConfirmButton: false });
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Menyimpan', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Menyimpan Jadwal', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -4511,10 +4957,10 @@
     const tgl = document.getElementById('liburTanggal').value;
     const ket = document.getElementById('liburKeterangan').value.trim();
     if (!tgl || !ket) {
-      Swal.fire({ icon: 'warning', title: 'Lengkapi Data', text: 'Tanggal dan keterangan hari libur wajib diisi.', confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'warning', title: 'Lengkapi Data', text: 'Isi tanggal dan keterangan hari libur.', confirmButtonColor: '#FACC15' });
       return;
     }
-    showLoading('Menambah hari libur...');
+    showLoading('Menambahkan hari libur...');
     try {
       await DB.addHariLibur(tgl, ket);
       document.getElementById('liburKeterangan').value = '';
@@ -4532,7 +4978,7 @@
       await DB.deleteHariLibur(tgl);
       await loadKelolaAbsen();
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Menghapus', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Menghapus Libur', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -4546,22 +4992,28 @@
       populateKelasDropdowns();
       const grid = document.getElementById('gridKelasCards');
       if (!allKelas.length) {
-        grid.innerHTML = `<div class="col-span-full tactile-card p-8 text-center text-gray-500 font-extrabold">Belum ada kelas. Silakan tambahkan kelas baru di atas.</div>`;
+        grid.innerHTML = `<div class="col-span-full tactile-card p-8 text-center text-gray-500 font-extrabold">Belum ada kelas terdaftar. Tambahkan kelas pertama di atas!</div>`;
         return;
       }
-      grid.innerHTML = allKelas.map(k => {
-        const count = allSiswa.filter(s => s.kelas === k).length;
+      const tabColors = ['bg-[#FACC15]', 'bg-[#4ADE80]', 'bg-[#F472B6]', 'bg-[#818CF8]', 'bg-[#38BDF8]', 'bg-[#A3E635]'];
+      grid.innerHTML = allKelas.map((k, idx) => {
+        const jml = allSiswa.filter(s => s.kelas === k).length;
+        const tabBg = tabColors[idx % tabColors.length];
         return `
           <div class="folder-card-wrap">
-            <div class="folder-tab-ear bg-[#FACC15]"></div>
+            <div class="folder-tab-ear ${tabBg}"></div>
             <div class="folder-card-body p-4 flex flex-col justify-between gap-3">
               <div class="flex items-start justify-between">
-                <span class="toy-icon-tile theme-sidebar-bg w-10 h-10 bg-[#FACC15] text-[#111827] font-extrabold flex items-center justify-center text-sm">${escapeHtml(k)}</span>
-                <button onclick="hapusKelasConfirm('${escapeJsAttr(k)}')" class="btn-tactile w-7 h-7 rounded-lg bg-[#FB7185] text-[#111827]" title="Hapus Kelas"><i class="fas fa-trash text-xs"></i></button>
+                <div class="toy-icon-tile ${tabBg} w-10 h-10 text-[#111827] font-extrabold flex items-center justify-center">
+                  ${escapeHtml(k)}
+                </div>
+                <button onclick="hapusKelas('${escapeJsAttr(k)}')" class="btn-tactile w-7 h-7 rounded-lg bg-[#FB7185] text-[#111827] flex items-center justify-center" title="Hapus Kelas">
+                  <i class="fas fa-trash text-xs"></i>
+                </button>
               </div>
               <div>
-                <h4 class="font-extrabold text-[#111827] text-base">Kelas ${escapeHtml(k)}</h4>
-                <p class="text-xs font-extrabold text-gray-600 font-mono">${count} Siswa</p>
+                <h4 class="text-base font-extrabold text-[#111827]">Kelas ${escapeHtml(k)}</h4>
+                <p class="text-xs font-bold text-gray-600 font-mono">${jml} Siswa Terdaftar</p>
               </div>
             </div>
           </div>
@@ -4575,13 +5027,12 @@
   }
 
   async function tambahKelasBaru() {
-    const inp = document.getElementById('inputNamaKelasBaru');
-    const val = inp.value.trim().toUpperCase();
-    if (!val) return;
-    showLoading('Menambah kelas...');
+    const nama = document.getElementById('inputNamaKelasBaru').value.trim().toUpperCase();
+    if (!nama) return;
+    showLoading('Menambahkan kelas...');
     try {
-      await DB.addKelas(val);
-      inp.value = '';
+      await DB.addKelas(nama);
+      document.getElementById('inputNamaKelasBaru').value = '';
       await loadManajemenKelas();
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Gagal Menambah Kelas', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
@@ -4590,30 +5041,24 @@
     }
   }
 
-  function hapusKelasConfirm(k) {
-    Swal.fire({
-      title: `Hapus Kelas ${k}?`,
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#FB7185',
-      cancelButtonColor: '#FFFFFF',
-      confirmButtonText: 'Hapus'
-    }).then(async res => {
-      if (res.isConfirmed) {
-        showLoading('Menghapus kelas...');
-        try {
-          await DB.deleteKelas(k);
-          await loadManajemenKelas();
-        } catch (err) {
-          Swal.fire({ icon: 'error', title: 'Gagal Menghapus', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
-        } finally {
-          hideLoading();
-        }
-      }
-    });
+  async function hapusKelas(nama) {
+    const jml = allSiswa.filter(s => s.kelas === nama).length;
+    if (jml > 0) {
+      Swal.fire({ icon: 'warning', title: 'Kelas Tidak Kosong', text: `Masih ada ${jml} siswa di Kelas ${nama}. Pindahkan atau luluskan siswa terlebih dahulu.`, confirmButtonColor: '#FACC15' });
+      return;
+    }
+    showLoading('Menghapus kelas...');
+    try {
+      await DB.deleteKelas(nama);
+      await loadManajemenKelas();
+    } catch (err) {
+      Swal.fire({ icon: 'error', title: 'Gagal Menghapus Kelas', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
+    } finally {
+      hideLoading();
+    }
   }
 
-  // ==================== DAFTAR HADIR (QR & MANUAL) ====================
+  // ==================== DAFTAR HADIR (QR & MANUAL + AUTO GROUP WHATSAPP) ====================
   function setAbsenMode(mode) {
     const isQR = mode === 'qr';
     document.getElementById('panelAbsenQR').classList.toggle('hidden', !isQR);
@@ -4624,151 +5069,196 @@
     document.getElementById('btnModeManual').className = !isQR
       ? 'btn-tactile theme-sidebar-bg px-4 py-2.5 rounded-xl bg-[#FACC15] text-[#111827] text-xs font-extrabold'
       : 'btn-tactile px-4 py-2.5 rounded-xl bg-white text-[#111827] text-xs font-extrabold';
-    if (!isQR) {
+    if (isQR) {
+      document.getElementById('quickScanNisn')?.focus();
+    } else {
       stopQrScanner();
       loadAbsenManualList();
-    } else {
-      document.getElementById('quickScanNisn')?.focus();
     }
   }
 
-  function setQrType(t) {
-    currentQrType = t;
-    document.getElementById('qrTypeDatang').className = t === 'datang' ? 'theme-accent-bg px-3 py-1 rounded-lg bg-[#4ADE80] text-[#111827] border border-[#111827] text-xs font-extrabold' : 'px-3 py-1 rounded-lg text-gray-600 text-xs font-extrabold';
-    document.getElementById('qrTypePulang').className = t === 'pulang' ? 'theme-wood-bg px-3 py-1 rounded-lg bg-[#F472B6] text-[#111827] border border-[#111827] text-xs font-extrabold' : 'px-3 py-1 rounded-lg text-gray-600 text-xs font-extrabold';
+  function setQrType(type) {
+    currentQrType = type;
+    document.getElementById('qrTypeDatang').className = type === 'datang'
+      ? 'theme-accent-bg px-3 py-1 rounded-lg bg-[#4ADE80] text-[#111827] border border-[#111827] text-xs font-extrabold'
+      : 'px-3 py-1 rounded-lg text-gray-600 text-xs font-extrabold';
+    document.getElementById('qrTypePulang').className = type === 'pulang'
+      ? 'theme-wood-bg px-3 py-1 rounded-lg bg-[#F472B6] text-[#111827] border border-[#111827] text-xs font-extrabold'
+      : 'px-3 py-1 rounded-lg text-gray-600 text-xs font-extrabold';
   }
 
-  async function startQrScanner() {
-    if (isScannerStarting || html5QrCode) return;
+  async function startQrScanner(cameraIdOverride = null) {
+    if (isScannerStarting) return;
     isScannerStarting = true;
     try {
       if (typeof Html5Qrcode === 'undefined') {
-        throw new Error('Library pemindai kamera gagal dimuat. Periksa koneksi internet Anda.');
+        throw new Error('Library kamera QR gagal dimuat. Periksa koneksi internet Anda.');
       }
+
+      if (html5QrCode) {
+        await stopQrScanner();
+      }
+
+      if (!availableCameras.length) {
+        try {
+          availableCameras = await Html5Qrcode.getCameras();
+          if (availableCameras && availableCameras.length > 0) {
+            const camSelect = document.getElementById('qrCameraSelect');
+            camSelect.innerHTML = availableCameras.map((c, idx) =>
+              `<option value="${escapeHtml(c.id)}">${escapeHtml(c.label || `Kamera ${idx + 1}`)}</option>`
+            ).join('');
+            document.getElementById('cameraSelectWrap').classList.toggle('hidden', availableCameras.length <= 1);
+            const backCam = availableCameras.find(c => /back|rear|belakang|environment/i.test(c.label));
+            selectedCameraId = cameraIdOverride || (backCam ? backCam.id : availableCameras[0].id);
+            camSelect.value = selectedCameraId;
+          }
+        } catch {}
+      } else if (cameraIdOverride) {
+        selectedCameraId = cameraIdOverride;
+      }
+
       document.getElementById('qrPlaceholder').classList.add('hidden');
       document.getElementById('btnStartCam').classList.add('hidden');
       document.getElementById('btnStopCam').classList.remove('hidden');
 
       html5QrCode = new Html5Qrcode('qr-reader');
-      availableCameras = await Html5Qrcode.getCameras().catch(() => []);
-      const camSelectWrap = document.getElementById('cameraSelectWrap');
-      const camSelect = document.getElementById('qrCameraSelect');
+      const qrConfig = {
+        fps: 18,
+        qrbox: (viewfinderWidth, viewfinderHeight) => {
+          const minEdge = Math.min(viewfinderWidth, viewfinderHeight);
+          const boxSize = Math.max(160, Math.min(280, Math.floor(minEdge * 0.72)));
+          return { width: boxSize, height: boxSize };
+        },
+        aspectRatio: 1.0,
+        disableFlip: false
+      };
 
-      if (availableCameras && availableCameras.length > 1) {
-        camSelectWrap.classList.remove('hidden');
-        camSelect.innerHTML = availableCameras.map((cam, idx) =>
-          `<option value="${escapeHtml(cam.id)}">${escapeHtml(cam.label || `Kamera ${idx + 1}`)}</option>`
-        ).join('');
-        if (!selectedCameraId || !availableCameras.some(c => c.id === selectedCameraId)) {
-          const backCam = availableCameras.find(c => /back|rear|environment/i.test(c.label));
-          selectedCameraId = backCam ? backCam.id : availableCameras[availableCameras.length - 1].id;
-        }
-        camSelect.value = selectedCameraId;
-      } else {
-        camSelectWrap.classList.add('hidden');
-      }
-
-      const cameraConfig = selectedCameraId ? { deviceId: { exact: selectedCameraId } } : { facingMode: 'environment' };
+      const cameraSource = selectedCameraId ? { deviceId: { exact: selectedCameraId } } : { facingMode: 'environment' };
       await html5QrCode.start(
-        cameraConfig,
-        { fps: 10, qrbox: { width: 220, height: 220 } },
-        (decodedText) => processScannedNisn(decodedText),
+        cameraSource,
+        qrConfig,
+        (decodedText) => processQrCode(decodedText),
         () => {}
       );
     } catch (err) {
-      html5QrCode = null;
       document.getElementById('qrPlaceholder').classList.remove('hidden');
       document.getElementById('btnStartCam').classList.remove('hidden');
       document.getElementById('btnStopCam').classList.add('hidden');
-      Swal.fire({ icon: 'error', title: 'Kamera Tidak Dapat Diakses', text: 'Pastikan izin kamera diberikan pada browser atau gunakan input manual NISN di bawah.', confirmButtonColor: '#FACC15' });
+      html5QrCode = null;
+      Swal.fire({
+        icon: 'error',
+        title: 'Kamera Tidak Dapat Diakses',
+        text: 'Pastikan izin kamera diberikan pada browser dan tidak sedang dipakai aplikasi lain.',
+        confirmButtonColor: '#FACC15'
+      });
     } finally {
       isScannerStarting = false;
     }
   }
 
   async function switchQrCamera() {
-    const camSelect = document.getElementById('qrCameraSelect');
-    if (!camSelect) return;
-    selectedCameraId = camSelect.value;
-    await stopQrScanner();
-    await startQrScanner();
+    const camId = document.getElementById('qrCameraSelect').value;
+    if (!camId) return;
+    await startQrScanner(camId);
   }
 
   async function stopQrScanner() {
     if (html5QrCode) {
       try {
-        await html5QrCode.stop();
-        html5QrCode.clear();
+        const state = html5QrCode.getState ? html5QrCode.getState() : 2;
+        if (state === 2 || state === 3) {
+          await html5QrCode.stop();
+        }
+        await html5QrCode.clear();
       } catch {}
       html5QrCode = null;
     }
-    document.getElementById('qrPlaceholder')?.classList.remove('hidden');
-    document.getElementById('btnStartCam')?.classList.remove('hidden');
-    document.getElementById('btnStopCam')?.classList.add('hidden');
+    document.getElementById('qrPlaceholder').classList.remove('hidden');
+    document.getElementById('btnStartCam').classList.remove('hidden');
+    document.getElementById('btnStopCam').classList.add('hidden');
   }
 
-  async function handleQuickNisnScan(e) {
-    e.preventDefault();
-    const inp = document.getElementById('quickScanNisn');
-    const val = inp.value.trim();
-    if (!val) return;
-    inp.value = '';
-    await processScannedNisn(val, true);
-    inp.focus();
+  function extractNisnFromScan(rawText) {
+    const clean = String(rawText || '').trim();
+    if (!clean) return '';
+    if (/^\d{4,20}$/.test(clean)) return clean;
+    try {
+      const parsed = JSON.parse(clean);
+      if (parsed && parsed.nisn) return String(parsed.nisn).trim();
+    } catch {}
+    const digitMatch = clean.match(/\b\d{6,20}\b/);
+    if (digitMatch) return digitMatch[0];
+    return clean;
   }
 
-  async function processScannedNisn(code, bypassCooldown = false) {
-    const cleanCode = String(code || '').trim();
-    if (!cleanCode || isProcessingScan) return;
-
+  async function processQrCode(rawCode) {
+    const code = extractNisnFromScan(rawCode);
+    if (!code) return;
     const now = Date.now();
-    const cooldownMs = Math.max(1000, (Number(appSettings.scan_cooldown) || 2) * 1000);
-    if (!bypassCooldown && cleanCode === lastScannedCode && now - lastScanTime < cooldownMs) return;
-    lastScannedCode = cleanCode;
-    lastScanTime = now;
+    const cooldownMs = (Number(appSettings.scan_cooldown) || 2) * 1000;
+    if (code === lastScannedCode && now - lastScanTime < cooldownMs) return;
+    if (isProcessingScan) return;
+
     isProcessingScan = true;
+    lastScannedCode = code;
+    lastScanTime = now;
 
     try {
-      const petugas = currentUser.nama || currentUser.username || 'Petugas';
-      const res = await DB.submitAbsensiQR(cleanCode, currentQrType, petugas);
-      if (res.success) {
-        const namaSiswa = res.message.split(' (')[0] || '';
-        const ucapan = currentQrType === 'pulang' ? `Sampai jumpa, ${namaSiswa}` : `Terima kasih, ${namaSiswa}`;
-        playBeep(true, ucapan);
-      } else {
-        playBeep(false);
+      const petugas = currentUser.username || currentUser.nama || 'admin';
+      const res = await DB.submitAbsensiQR(code, currentQrType, petugas);
+      playBeep(res.success, res.success ? res.message : '');
+
+      const logBox = document.getElementById('scanLogList');
+      if (logBox.querySelector('p')) logBox.innerHTML = '';
+
+      let logIndex = -1;
+      if (res.success && res.record) {
+        sessionScanHistory.unshift(res.record);
+        logIndex = 0;
       }
-      prependScanLog(res.success, cleanCode, res.message);
+
+      const timeStr = new Date().toTimeString().slice(0, 5);
+      const item = document.createElement('div');
+      item.className = `scan-flash p-3 rounded-2xl border-2 border-[#111827] shadow-[2px_2px_0px_#111827] flex items-center justify-between gap-2 ${res.success ? 'bg-[#DCFCE7] text-[#111827]' : 'bg-[#FFE4E6] text-[#111827]'}`;
+      item.innerHTML = `
+        <div class="flex items-center gap-2.5 min-w-0">
+          <i class="fas ${res.success ? 'fa-check-circle text-emerald-700' : 'fa-circle-exclamation text-rose-700'} shrink-0 text-base"></i>
+          <span class="text-xs font-extrabold truncate">${escapeHtml(res.message)}</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          ${res.success ? `<button type="button" onclick="shareSingleScanLogToWa(${logIndex})" class="btn-tactile px-2 py-1 rounded-lg bg-[#25D366] text-[#111827] text-[10px] font-extrabold" title="Kirim Ulang ke Group WA"><i class="fab fa-whatsapp"></i></button>` : ''}
+          <span class="text-[11px] font-mono font-extrabold bg-white px-2 py-0.5 rounded-md border border-[#111827]">${timeStr}</span>
+        </div>
+      `;
+      logBox.prepend(item);
+
+      // Kirim otomatis laporan hasil scan ke Group WhatsApp
+      if (res.success && res.record && appSettings.wa_auto_send !== false) {
+        const waMsg = buildSingleScanWaMessage(res.record);
+        await dispatchMessageToWhatsAppGroup(waMsg, { kelas: res.record.kelas });
+      }
     } catch (err) {
       playBeep(false);
-      prependScanLog(false, cleanCode, formatFriendlyError(err));
+      Swal.fire({ icon: 'error', title: 'Gagal Memproses Scan', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       isProcessingScan = false;
     }
   }
 
-  function prependScanLog(ok, code, msg) {
-    const box = document.getElementById('scanLogList');
-    if (box.querySelector('p.text-center')) box.innerHTML = '';
-    const item = document.createElement('div');
-    item.className = `p-3 rounded-2xl border-2 border-[#111827] shadow-[3px_3px_0px_#111827] flex items-center justify-between gap-2 scan-flash ${ok ? 'bg-[#DCFCE7] text-[#111827]' : 'bg-[#FFE4E6] text-[#111827]'}`;
-    item.innerHTML = `
-      <div class="min-w-0">
-        <p class="text-xs font-extrabold truncate">${escapeHtml(msg)}</p>
-        <p class="text-[10px] font-mono font-bold text-gray-700">NISN: ${escapeHtml(code)} • ${new Date().toTimeString().slice(0, 8)}</p>
-      </div>
-      <span class="w-7 h-7 rounded-lg border-2 border-[#111827] ${ok ? 'bg-[#4ADE80]' : 'bg-[#FB7185]'} flex items-center justify-center shrink-0">
-        <i class="fas ${ok ? 'fa-check' : 'fa-triangle-exclamation'} text-xs text-[#111827]"></i>
-      </span>
-    `;
-    box.prepend(item);
+  function handleQuickNisnScan(e) {
+    e.preventDefault();
+    const inp = document.getElementById('quickScanNisn');
+    if (!inp.value.trim()) return;
+    processQrCode(inp.value.trim());
+    inp.value = '';
+    inp.focus();
   }
 
   async function loadAbsenManualList() {
     const tgl = document.getElementById('manualTanggal').value;
     const kls = document.getElementById('manualKelas').value;
-    if (!tgl || !kls) {
-      document.getElementById('tbodyAbsenManual').innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-500 font-extrabold">Pilih kelas dan tanggal terlebih dahulu.</td></tr>`;
+    if (!kls) {
+      document.getElementById('tbodyAbsenManual').innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-500 font-extrabold">Pilih kelas terlebih dahulu.</td></tr>`;
       return;
     }
     showLoading('Memuat daftar siswa...');
@@ -4776,28 +5266,28 @@
       manualRowsCache = await DB.getAbsensiByDateAndClass(tgl, kls);
       const tbody = document.getElementById('tbodyAbsenManual');
       if (!manualRowsCache.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-500 font-extrabold">Tidak ada siswa di kelas ini.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-500 font-extrabold">Belum ada siswa di Kelas ${escapeHtml(kls)}.</td></tr>`;
         return;
       }
       tbody.innerHTML = manualRowsCache.map((r, idx) => `
-        <tr class="hover:bg-[#FEF9C3]/50">
-          <td class="p-3 font-extrabold font-mono text-gray-600">${idx + 1}</td>
+        <tr data-idx="${idx}" class="hover:bg-[#FEF9C3]/40">
+          <td class="p-3 font-extrabold text-gray-600 font-mono">${idx + 1}</td>
           <td class="p-3">
             <p class="font-extrabold text-[#111827]">${escapeHtml(r.nama)}</p>
             <p class="text-[11px] font-mono font-bold text-gray-600">${escapeHtml(r.nisn)}</p>
           </td>
           <td class="p-3">
-            <select id="manSt_${idx}" class="nb-input px-3 py-1.5 rounded-xl text-xs font-extrabold">
-              <option value="" ${!r.status ? 'selected' : ''}>-- Pilih --</option>
-              <option value="Hadir" ${r.status === 'Hadir' ? 'selected' : ''}>Hadir</option>
-              <option value="Terlambat" ${r.status === 'Terlambat' ? 'selected' : ''}>Terlambat</option>
-              <option value="Izin" ${r.status === 'Izin' ? 'selected' : ''}>Izin</option>
-              <option value="Sakit" ${r.status === 'Sakit' ? 'selected' : ''}>Sakit</option>
-              <option value="Alpa" ${r.status === 'Alpa' ? 'selected' : ''}>Alpa</option>
-            </select>
+            <div class="flex flex-wrap gap-1.5">
+              ${['Hadir', 'Izin', 'Sakit', 'Alpa'].map(st => `
+                <label class="cursor-pointer">
+                  <input type="radio" name="abs_${idx}" value="${st}" class="peer hidden" ${r.status === st ? 'checked' : ''}>
+                  <span class="inline-block px-3 py-1 rounded-xl border-2 border-[#111827] text-xs font-extrabold text-[#111827] bg-white peer-checked:bg-[#4ADE80] peer-checked:shadow-[2px_2px_0px_#111827] transition-all">${st}</span>
+                </label>
+              `).join('')}
+            </div>
           </td>
           <td class="p-3">
-            <input id="manKet_${idx}" value="${escapeHtml(r.keterangan)}" placeholder="Catatan..." class="nb-input w-full px-3 py-1.5 rounded-xl text-xs font-bold">
+            <input type="text" value="${escapeHtml(r.keterangan || '')}" placeholder="Catatan..." class="m-ket nb-input w-full px-3 py-1.5 rounded-xl text-xs font-bold">
           </td>
         </tr>
       `).join('');
@@ -4809,32 +5299,58 @@
   }
 
   function tandaiSemuaHadir() {
-    manualRowsCache.forEach((_, idx) => {
-      const sel = document.getElementById(`manSt_${idx}`);
-      if (sel && !sel.value) sel.value = 'Hadir';
-    });
+    document.querySelectorAll('#tbodyAbsenManual input[type="radio"][value="Hadir"]').forEach(r => { r.checked = true; });
   }
 
   async function simpanAbsenManual() {
     const tgl = document.getElementById('manualTanggal').value;
     const kls = document.getElementById('manualKelas').value;
-    if (!tgl || !kls) return;
-    const records = manualRowsCache.map((r, idx) => ({
-      nisn: r.nisn,
-      nama: r.nama,
-      status: document.getElementById(`manSt_${idx}`).value,
-      keterangan: document.getElementById(`manKet_${idx}`).value.trim()
-    }));
-    if (!records.some(r => r.status)) {
-      Swal.fire({ icon: 'warning', title: 'Belum Ada Status Dipilih', text: 'Pilih minimal satu status kehadiran siswa sebelum menyimpan.', confirmButtonColor: '#FACC15' });
+    if (!kls || !manualRowsCache.length) return;
+    const records = manualRowsCache.map((r, idx) => {
+      const checked = document.querySelector(`input[name="abs_${idx}"]:checked`);
+      const ket = document.querySelectorAll('#tbodyAbsenManual .m-ket')[idx]?.value || '';
+      return { nisn: r.nisn, nama: r.nama, status: checked ? checked.value : '', keterangan: ket };
+    });
+    const filledRecords = records.filter(r => r.status);
+    if (!filledRecords.length) {
+      Swal.fire({ icon: 'warning', title: 'Belum Ada Status Dipilih', text: 'Silakan pilih status kehadiran minimal 1 siswa.', confirmButtonColor: '#FACC15' });
       return;
     }
-    showLoading('Menyimpan daftar hadir...');
+
+    showLoading('Menyimpan presensi...');
     try {
-      await DB.submitAbsensiManual(tgl, kls, records, currentUser.nama || currentUser.username);
-      Swal.fire({ icon: 'success', title: 'Tersimpan!', text: 'Daftar hadir berhasil disimpan.', timer: 1300, showConfirmButton: false });
+      const petugas = currentUser.username || currentUser.nama || 'guru';
+      await DB.submitAbsensiManual(tgl, kls, records, petugas);
+
+      // Siapkan laporan WA rekap kelas
+      const waClassMsg = buildManualClassWaMessage(tgl, kls, filledRecords);
+
+      if (appSettings.wa_auto_send !== false) {
+        await dispatchMessageToWhatsAppGroup(waClassMsg, { kelas: kls });
+        Swal.fire({
+          icon: 'success',
+          title: 'Presensi Tersimpan & Dikirim ke Group WA!',
+          text: `Rekap absensi Kelas ${kls} telah disimpan dan diarahkan ke Group WhatsApp.`,
+          timer: 1800,
+          showConfirmButton: false
+        });
+      } else {
+        const ask = await Swal.fire({
+          icon: 'success',
+          title: 'Presensi Tersimpan!',
+          text: 'Apakah Anda ingin mengirim rekap absensi kelas ini ke Group WhatsApp sekarang?',
+          showCancelButton: true,
+          confirmButtonColor: '#25D366',
+          cancelButtonColor: '#FFFFFF',
+          confirmButtonText: '<i class="fab fa-whatsapp mr-1"></i> Kirim ke Group WA',
+          cancelButtonText: 'Tutup'
+        });
+        if (ask.isConfirmed) {
+          await dispatchMessageToWhatsAppGroup(waClassMsg, { force: true, kelas: kls });
+        }
+      }
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Menyimpan', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Menyimpan Presensi', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
@@ -4857,79 +5373,74 @@
     loadRekapSholatData();
   }
 
-  function loadAbsensiSholat() {
-    if (!document.getElementById('panelSholatInput').classList.contains('hidden')) onSholatFilterChange();
-    else loadRekapSholatData();
+  async function loadAbsensiSholat() {
+    showSholatInput();
   }
 
   async function onSholatFilterChange() {
     const tgl = document.getElementById('sholatTanggal').value;
     const kls = document.getElementById('sholatKelas').value;
     const wkt = document.getElementById('sholatWaktu').value;
-    if (!tgl || !kls) {
-      document.getElementById('tbodyAbsensiSholat').innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-500 font-extrabold">Pilih kelas dan tanggal terlebih dahulu.</td></tr>`;
+    if (!kls) {
+      document.getElementById('tbodyAbsensiSholat').innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-500 font-extrabold">Pilih kelas terlebih dahulu.</td></tr>`;
       return;
     }
-    showLoading('Memuat data sholat...');
+    showLoading('Memuat daftar sholat...');
     try {
       sholatRowsCache = await DB.getAbsensiSholat(tgl, kls, wkt);
       const tbody = document.getElementById('tbodyAbsensiSholat');
       if (!sholatRowsCache.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-500 font-extrabold">Tidak ada siswa di kelas ini.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-500 font-extrabold">Belum ada siswa di Kelas ${escapeHtml(kls)}.</td></tr>`;
         return;
       }
       tbody.innerHTML = sholatRowsCache.map((r, idx) => `
-        <tr class="hover:bg-[#FEF9C3]/50">
-          <td class="p-3 font-extrabold font-mono text-gray-600">${idx + 1}</td>
+        <tr class="hover:bg-[#FEF9C3]/40">
+          <td class="p-3 font-extrabold text-gray-600 font-mono">${idx + 1}</td>
           <td class="p-3">
             <p class="font-extrabold text-[#111827]">${escapeHtml(r.nama)}</p>
             <p class="text-[11px] font-mono font-bold text-gray-600">${escapeHtml(r.nisn)}</p>
           </td>
           <td class="p-3">
-            <select id="shSt_${idx}" class="nb-input px-3 py-1.5 rounded-xl text-xs font-extrabold">
-              <option value="" ${!r.status ? 'selected' : ''}>-- Pilih --</option>
-              <option value="Sholat" ${r.status === 'Sholat' ? 'selected' : ''}>Sholat</option>
-              <option value="Tidak Sholat" ${r.status === 'Tidak Sholat' ? 'selected' : ''}>Tidak Sholat</option>
-              <option value="Halangan" ${r.status === 'Halangan' ? 'selected' : ''}>Halangan</option>
-              <option value="Izin" ${r.status === 'Izin' ? 'selected' : ''}>Izin</option>
-            </select>
+            <div class="flex flex-wrap gap-1.5">
+              ${['Sholat', 'Tidak Sholat', 'Halangan', 'Izin'].map(st => `
+                <label class="cursor-pointer">
+                  <input type="radio" name="sh_${idx}" value="${st}" class="peer hidden" ${r.status === st ? 'checked' : ''}>
+                  <span class="inline-block px-3 py-1 rounded-xl border-2 border-[#111827] text-xs font-extrabold text-[#111827] bg-white peer-checked:bg-[#FACC15] peer-checked:shadow-[2px_2px_0px_#111827] transition-all">${st}</span>
+                </label>
+              `).join('')}
+            </div>
           </td>
-          <td class="p-3"><input id="shKet_${idx}" value="${escapeHtml(r.keterangan)}" placeholder="Keterangan..." class="nb-input w-full px-3 py-1.5 rounded-xl text-xs font-bold"></td>
+          <td class="p-3">
+            <input type="text" value="${escapeHtml(r.keterangan || '')}" placeholder="Keterangan..." class="sh-ket nb-input w-full px-3 py-1.5 rounded-xl text-xs font-bold">
+          </td>
         </tr>
       `).join('');
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Gagal Memuat Sholat', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'error', title: 'Gagal Memuat Absensi Sholat', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
       hideLoading();
     }
   }
 
   function sholatTandaiSemua() {
-    sholatRowsCache.forEach((_, idx) => {
-      const sel = document.getElementById(`shSt_${idx}`);
-      if (sel && !sel.value) sel.value = 'Sholat';
-    });
+    document.querySelectorAll('#tbodyAbsensiSholat input[type="radio"][value="Sholat"]').forEach(r => { r.checked = true; });
   }
 
   async function submitAbsensiSholatFront() {
     const tgl = document.getElementById('sholatTanggal').value;
     const kls = document.getElementById('sholatKelas').value;
     const wkt = document.getElementById('sholatWaktu').value;
-    if (!tgl || !kls) return;
-    const records = sholatRowsCache.map((r, idx) => ({
-      nisn: r.nisn,
-      nama: r.nama,
-      status: document.getElementById(`shSt_${idx}`).value,
-      keterangan: document.getElementById(`shKet_${idx}`).value.trim()
-    }));
-    if (!records.some(r => r.status)) {
-      Swal.fire({ icon: 'warning', title: 'Belum Ada Status Dipilih', text: 'Pilih minimal satu status sholat siswa sebelum menyimpan.', confirmButtonColor: '#FACC15' });
-      return;
-    }
+    if (!kls || !sholatRowsCache.length) return;
+    const records = sholatRowsCache.map((r, idx) => {
+      const checked = document.querySelector(`input[name="sh_${idx}"]:checked`);
+      const ket = document.querySelectorAll('#tbodyAbsensiSholat .sh-ket')[idx]?.value || '';
+      return { nisn: r.nisn, nama: r.nama, status: checked ? checked.value : '', keterangan: ket };
+    });
     showLoading('Menyimpan absensi sholat...');
     try {
-      await DB.submitAbsensiSholat(tgl, kls, wkt, records, currentUser.nama || currentUser.username);
-      Swal.fire({ icon: 'success', title: 'Tersimpan!', timer: 1200, showConfirmButton: false });
+      const petugas = currentUser.username || currentUser.nama || 'guru';
+      await DB.submitAbsensiSholat(tgl, kls, wkt, records, petugas);
+      Swal.fire({ icon: 'success', title: 'Absensi Sholat Disimpan!', timer: 1200, showConfirmButton: false });
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Gagal Menyimpan', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     } finally {
@@ -4942,24 +5453,24 @@
     const tahun = Number(document.getElementById('rekapSholatTahun').value);
     const kelas = document.getElementById('rekapSholatKelas').value;
     const waktu = document.getElementById('rekapSholatWaktu').value;
-    showLoading('Menghitung rekap sholat...');
+    showLoading('Memuat rekap sholat...');
     try {
       lastRekapSholatData = await DB.getRekapSholat(bulan, tahun, kelas, waktu);
       const tbody = document.getElementById('tbodyRekapSholat');
       if (!lastRekapSholatData.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="p-8 text-center text-gray-500 font-extrabold">Belum ada data rekap sholat.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="p-8 text-center text-gray-500 font-extrabold">Tidak ada data siswa.</td></tr>`;
         return;
       }
-      tbody.innerHTML = lastRekapSholatData.map((r, idx) => `
-        <tr class="hover:bg-[#FEF9C3]/50">
-          <td class="p-3 font-extrabold font-mono text-gray-600">${idx + 1}</td>
-          <td class="p-3 font-mono text-xs font-bold">${escapeHtml(r.nisn)}</td>
+      tbody.innerHTML = lastRekapSholatData.map((r, i) => `
+        <tr class="hover:bg-[#FEF9C3]/40">
+          <td class="p-3 font-extrabold text-gray-600 font-mono">${i + 1}</td>
+          <td class="p-3 font-mono text-xs font-bold text-gray-700">${escapeHtml(r.nisn)}</td>
           <td class="p-3 font-extrabold text-[#111827]">${escapeHtml(r.nama)}</td>
-          <td class="p-3 text-center font-mono font-extrabold text-[#15803D]">${r.sholat}</td>
-          <td class="p-3 text-center font-mono font-extrabold text-[#BE123C]">${r.tidak}</td>
-          <td class="p-3 text-center font-mono font-extrabold text-[#B45309]">${r.halangan}</td>
-          <td class="p-3 text-center font-mono font-extrabold text-[#0369A1]">${r.izin}</td>
-          <td class="p-3 text-center font-mono font-extrabold text-[#111827]">${r.persen}%</td>
+          <td class="p-3 text-center font-extrabold text-emerald-700 font-mono">${r.sholat}</td>
+          <td class="p-3 text-center font-extrabold text-rose-700 font-mono">${r.tidak}</td>
+          <td class="p-3 text-center font-extrabold text-pink-700 font-mono">${r.halangan}</td>
+          <td class="p-3 text-center font-extrabold text-sky-700 font-mono">${r.izin}</td>
+          <td class="p-3 text-center font-extrabold text-[#111827] font-mono">${r.persen}%</td>
         </tr>
       `).join('');
     } catch (err) {
@@ -4971,29 +5482,23 @@
 
   function exportRekapSholatExcel() {
     if (!lastRekapSholatData.length) {
-      Swal.fire({ icon: 'info', title: 'Data Kosong', text: 'Tampilkan data terlebih dahulu.', confirmButtonColor: '#FACC15' });
+      Swal.fire({ icon: 'info', title: 'Data Kosong', text: 'Tampilkan data rekap sholat terlebih dahulu.', confirmButtonColor: '#FACC15' });
       return;
     }
-    const ws = XLSX.utils.json_to_sheet(lastRekapSholatData);
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Rekap_Sholat');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(lastRekapSholatData), 'Rekap_Sholat');
     XLSX.writeFile(wb, `Rekap_Sholat_${getTodayStr()}.xlsx`);
   }
 
-  // ==================== KARTU SAYA (SISWA) ====================
+  // ==================== KARTU SAYA (PORTAL SISWA) ====================
   function renderKartuSaya() {
-    if (!currentUser || currentUser.role !== 'siswa') return;
     document.getElementById('cardSiswaNama').textContent = currentUser.nama;
     document.getElementById('cardSiswaNisn').textContent = `NISN: ${currentUser.nisn}`;
     document.getElementById('cardSiswaKelas').textContent = `Kelas ${currentUser.kelas}`;
-
     const btnDl = document.getElementById('btnDownloadMyCard');
-    if (btnDl) {
-      btnDl.classList.toggle('hidden', appSettings.allow_student_download === false);
-    }
-
+    if (btnDl) btnDl.classList.toggle('hidden', appSettings.allow_student_download === false);
     try {
-      renderQrToCanvas(document.getElementById('myQrCanvas'), String(currentUser.nisn), 210);
+      renderQrToCanvas(document.getElementById('myQrCanvas'), String(currentUser.nisn), 200);
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Gagal Membuat QR', text: formatFriendlyError(err), confirmButtonColor: '#FACC15' });
     }
@@ -5009,7 +5514,7 @@
     document.body.removeChild(a);
   }
 
-  // ==================== EXPOSE FUNCTIONS TO GLOBAL WINDOW FOR INLINE HANDLERS ====================
+  // ==================== EXPOSE FUNCTIONS TO GLOBAL WINDOW FOR INLINE EVENT HANDLERS ====================
   Object.assign(window, {
     switchLoginTab,
     togglePassword,
@@ -5021,12 +5526,13 @@
     navigateTo,
     refreshCurrentPage,
     loadDashboard,
-    setAbsenMode,
-    setQrType,
-    switchQrCamera,
-    startQrScanner,
-    stopQrScanner,
-    handleQuickNisnScan,
+    selectThemePreset,
+    handleCustomColorInput,
+    handleCustomHexInput,
+    resetThemeColors,
+    saveAppSettings,
+    exportBackupJson,
+    handleRestoreBackupJson,
     renderSiswaTable,
     openSiswaModal,
     saveSiswaForm,
@@ -5055,7 +5561,13 @@
     tambahHariLibur,
     hapusHariLibur,
     tambahKelasBaru,
-    hapusKelasConfirm,
+    hapusKelas,
+    setAbsenMode,
+    setQrType,
+    startQrScanner,
+    switchQrCamera,
+    stopQrScanner,
+    handleQuickNisnScan,
     loadAbsenManualList,
     tandaiSemuaHadir,
     simpanAbsenManual,
@@ -5067,20 +5579,19 @@
     loadRekapSholatData,
     exportRekapSholatExcel,
     downloadMyCardPng,
-    selectThemePreset,
-    handleCustomColorInput,
-    handleCustomHexInput,
-    resetThemeColors,
-    saveAppSettings,
-    exportBackupJson,
-    handleRestoreBackupJson,
-    closeModal
+    closeModal,
+    openWaGroupDirect,
+    joinSpecificWaGroup,
+    testSendWhatsAppGroup,
+    shareSingleScanLogToWa,
+    shareBatchScanLogToWa,
+    shareLaporanToWhatsAppGroup
   });
 
-  // ==================== INIT BOOTSTRAP ====================
+  // ==================== BOOTSTRAP ====================
   document.addEventListener('DOMContentLoaded', () => {
-    initPWA();
     applyAppSettingsToUI();
+    initPWA();
     checkSession();
   });
 </script>
